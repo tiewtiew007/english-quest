@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Quest — Day 1 (Full Edition)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8;
+      --accent: #38bdf8; --accent2: #818cf8;
+      --ok: #22c55e; --bad: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 24px 16px; }
+    .app { width: 100%; max-width: 740px; }
+    .header { background: linear-gradient(135deg, #4f46e5, #0284c7); padding: 22px 24px; border-radius: 18px; margin-bottom: 16px; }
+    .header h1 { margin: 0; font-size: 1.55rem; }
+    .header p { margin: 6px 0 0; opacity: .9; font-size: .92rem; }
+    .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .stage-pill { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; font-size: .82rem; color: var(--muted); }
+    .stage-pill.active { border-color: var(--accent); color: var(--text); font-weight: 700; box-shadow: 0 0 0 2px rgba(56,189,248,.2); }
+    .stage-pill.done { border-color: var(--ok); color: #86efac; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .badge { display: inline-block; background: rgba(56,189,248,.15); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; margin-bottom: 10px; }
+    .progress-bar { height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0%; transition: width .3s; }
+    .word-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; }
+    .word { font-size: 1.8rem; font-weight: 800; }
+    .speak-btn { background: rgba(56,189,248,.15); border: 1px solid var(--accent); color: var(--accent); border-radius: 10px; padding: 6px 12px; cursor: pointer; font-size: .9rem; font-weight: 600; }
+    .speak-btn:hover { background: rgba(56,189,248,.28); }
+    .options { display: grid; gap: 10px; }
+    .opt { background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 13px 16px; border-radius: 12px; text-align: left; font-size: 1rem; cursor: pointer; transition: .15s; }
+    .opt:hover:not(:disabled) { border-color: var(--accent); background: #172554; }
+    .opt.correct { border-color: var(--ok); background: rgba(34,197,94,.18); color: #bbf7d0; }
+    .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,.18); color: #fecaca; }
+    .opt:disabled { cursor: default; }
+    .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #0f172a; border-left: 4px solid var(--accent); display: none; line-height: 1.5; }
+    .btn { margin-top: 18px; width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #0284c7); color: white; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .lesson-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; line-height: 1.6; font-size: .95rem; }
+    .center { text-align: center; }
+    .score-big { font-size: 2.6rem; font-weight: 800; color: var(--accent); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>🎮 English Quest — Day 1</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar → ด่าน 3: ฝึกพูดจาก Practice Log → สรุปผล</p>
+    </div>
+
+    <div class="stages">
+      <div id="pill-1" class="stage-pill active">1. คำศัพท์</div>
+      <div id="pill-2" class="stage-pill">2. Grammar</div>
+      <div id="pill-3" class="stage-pill">3. Practice Log</div>
+      <div id="pill-4" class="stage-pill">4. สรุปผล</div>
+    </div>
+
+    <div id="screen" class="card"></div>
+  </div>
+
+  <script>
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    const vocabData = [
+      { word: "Report", level: "A1", opts: ["รายงาน / แจ้งความ", "ซ่อน", "ปฏิเสธ", "ลืม"], ans: 0, ex: "Please report the lost bag to the police." },
+      { word: "Evidence", level: "B1", opts: ["คำถาม", "หลักฐาน", "ความเร็ว", "สถานที่"], ans: 1, ex: "The CCTV video is important evidence." },
+      { word: "Investigate", level: "B2", opts: ["เดินทาง", "สอบสวน / สืบสวน", "ซื้อขาย", "พักผ่อน"], ans: 1, ex: "Police will investigate the case." },
+      { word: "Reliable", level: "B1", opts: ["อันตราย", "ช้า", "เชื่อถือได้", "ราคาแพง"], ans: 2, ex: "We need reliable data before investing." },
+      { word: "Strategy", level: "B2", opts: ["กลยุทธ์ / แผนการ", "ความผิดพลาด", "อารมณ์", "ประเพณี"], ans: 0, ex: "Grid trading is a popular strategy." },
+      { word: "Fluctuate", level: "C1", opts: ["คงที่", "ผันผวน / ขึ้นๆ ลงๆ", "หยุดนิ่ง", "พังทลาย"], ans: 1, ex: "Gold and BTC prices fluctuate every day." },
+      { word: "Consistent", level: "B2", opts: ["สม่ำเสมอ", "ประมาท", "สับสน", "รีบร้อน"], ans: 0, ex: "Consistent practice makes you fluent." },
+      { word: "Verify", level: "B2", opts: ["ยกเลิก", "ตรวจสอบยืนยัน", "คาดเดา", "ปิดบัง"], ans: 1, ex: "Always verify the facts first." },
+      { word: "Pragmatic", level: "C2", opts: ["เพ้อฝัน", "เน้นการปฏิบัติจริง", "โกรธง่าย", "ลังเล"], ans: 1, ex: "He takes a pragmatic approach to problems." },
+      { word: "Resilient", level: "C1", opts: ["เปราะบาง", "ฟื้นตัวเร็ว / ไม่ยอมแพ้ง่ายๆ", "เฉื่อยชา", "สิ้นหวัง"], ans: 1, ex: "Resilient people never give up." }
+    ];
+
+    const grammarData = [
+      { q: "I saw ___ suspect near the store. (พูดถึงครั้งแรก ไม่เจาะจง)", opts: ["a", "an", "the"], ans: 0, exp: "ใช้ a เพราะ suspect ขึ้นต้นด้วยเสียงพยัญชนะ และพูดถึงครั้งแรก" },
+      { q: "He is ___ honest officer. (คำว่า honest ออกเสียง ออ-เนิสต์)", opts: ["a", "an", "the"], ans: 1, exp: "ใช้ an เพราะ honest ออกเสียงสระ (h ไม่ออกเสียง)" },
+      { q: "Please look at ___ CCTV camera over there. (เจาะจงตัวนั้น)", opts: ["a", "an", "the"], ans: 2, exp: "ใช้ the เพราะชี้เจาะจงกล้องตัวนั้น (over there)" }
+    ];
+
+    // ดึงจาก 01_English/Practice_Log.md
+    const practiceLogData = [
+      { prompt: "แนะนำตัวว่า 'ฉันเป็นนักเรียนนายร้อยตำรวจ'", opts: ["I'm a police cadet.", "I'm law and police student.", "I am police learn."], ans: 0, tip: "ใช้ police cadet ตรงตัวและเป็นธรรมชาติที่สุด" },
+      { prompt: "บอกว่า 'เวลาว่างฉันชอบออกกำลังกายและเรียนรู้สิ่งใหม่ๆ'", opts: ["I'm exercise and learn.", "In my free time, I like to exercise and learn new things.", "Free time I exercise."], ans: 1, tip: "คำกริยา exercise/learn ใช้ I like to... แทน I'm" },
+      { prompt: "ถามนักท่องเที่ยวว่า 'คุณทำกระเป๋าหายเมื่อไหร่?'", opts: ["When you know the bag lost?", "When did you lose it?", "Where is time bag lost?"], ans: 1, tip: "ถามอดีตใช้ When did you + V1?" },
+      { prompt: "ถามว่า 'ในกระเป๋ามีอะไรอยู่ข้างใน?'", opts: ["What the bag have inside?", "What was inside the bag?", "Inside bag have what?"], ans: 1, tip: "ประโยคสั้น จำง่าย และถูกไวยากรณ์" },
+      { prompt: "เชิญนักท่องเที่ยวว่า 'เชิญนั่งรอตรงนี้สักครู่นะครับ'", opts: ["OK, you are wait on this chair.", "Okay, please sit here and wait a moment.", "Sit chair wait please."], ans: 1, tip: "ใช้ please + กริยาช่อง 1 จะสุภาพและเป็นธรรมชาติมาก" }
+    ];
+
+    let stage = 1, qIdx = 0, vocabScore = 0, grammarScore = 0, practiceScore = 0;
+
+    function updatePills() {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`pill-${i}`);
+        el.className = "stage-pill" + (i < stage ? " done" : i === stage ? " active" : "");
+      }
+    }
+
+    function renderVocab() {
+      updatePills();
+      const item = vocabData[qIdx];
+      const pct = Math.round((qIdx / vocabData.length) * 100);
+      const labels = ["A", "B", "C", "D"];
+      const keys = ["A", "S", "D", "F"];
+      document.getElementById("screen").innerHTML = `
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="badge">ด่าน 1 • คำศัพท์ข้อ ${qIdx + 1}/${vocabData.length} • ระดับ ${item.level} • กด A/S/D/F เพื่อตอบ</span>
+        <div class="word-row">
+          <div class="word">${item.word}</div>
+          <button class="speak-btn" onclick="speak('${item.word}')">🔊 ฟังเสียง</button>
+        </div>
+        <div class="options">
+          ${item.opts.map((o, i) => `<button class="opt" id="opt-${i}" onclick="answerVocab(${i})"><span style="color:var(--accent);font-weight:700">[${keys[i]}]</span> ${labels[i]}) ${o}</button>`).join("")}
+        </div>
+        <div id="fb" class="feedback"></div>
+        <button id="nextBtn" class="btn" style="display:none" onclick="nextVocab()">${qIdx + 1 < vocabData.length ? "ข้อต่อไป (Spacebar) →" : "ผ่านด่าน 1! ไปด่าน 2 (Spacebar) →"}</button>
+      `;
+    }
+
+    function answerVocab(choice) {
+      const item = vocabData[qIdx];
+      const isOk = choice === item.ans;
+      if (isOk) vocabScore++;
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById(`opt-${i}`);
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === choice) b.classList.add("wrong");
+      });
+      const fb = document.getElementById("fb");
+      fb.style.display = "block";
+      fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
+      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><br><span style="color:var(--muted)">ตัวอย่าง: ${item.ex}</span> <button class="speak-btn" style="margin-left:6px;padding:2px 8px;font-size:.8rem" onclick="speak('${item.ex.replace(/'/g, "\\'")}')">🔊</button>`;
+      document.getElementById("nextBtn").style.display = "block";
+    }
+
+    function nextVocab() {
+      qIdx++;
+      if (qIdx < vocabData.length) renderVocab();
+      else { stage = 2; qIdx = 0; renderGrammar(); }
+    }
+
+    function renderGrammar() {
+      updatePills();
+      const item = grammarData[qIdx];
+      const pct = Math.round((qIdx / grammarData.length) * 100);
+      document.getElementById("screen").innerHTML = `
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="badge">ด่าน 2 • Grammar: Articles (a, an, the) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <div class="lesson-box">
+          <b>สรุปสั้นๆ:</b><br>
+          • <b>a / an</b> = คำนามเอกพจน์ที่ยังไม่เจาะจง (<code>a</code> หน้าเสียงพยัญชนะ, <code>an</code> หน้าเสียงสระ เช่น <code>an hour</code>)<br>
+          • <b>the</b> = เจาะจง (รู้กันทั้งสองฝ่าย หรือพูดซ้ำครั้งที่ 2)
+        </div>
+        <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
+        <div class="options">
+          ${item.opts.map((o, i) => `<button class="opt" id="gopt-${i}" onclick="answerGrammar(${i})"><span style="color:var(--accent);font-weight:700">[${["A","S","D","F"][i]}]</span> ${o}</button>`).join("")}
+        </div>
+        <div id="gfb" class="feedback"></div>
+        <button id="gnextBtn" class="btn" style="display:none" onclick="nextGrammar()">${qIdx + 1 < grammarData.length ? "ข้อต่อไป (Spacebar) →" : "ผ่านด่าน 2! ไปด่าน 3 (Spacebar) →"}</button>
+      `;
+    }
+
+    function answerGrammar(choice) {
+      const item = grammarData[qIdx];
+      const isOk = choice === item.ans;
+      if (isOk) grammarScore++;
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById(`gopt-${i}`);
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === choice) b.classList.add("wrong");
+      });
+      const fb = document.getElementById("gfb");
+      fb.style.display = "block";
+      fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
+      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><br><span style="color:var(--muted)">${item.exp}</span>`;
+      document.getElementById("gnextBtn").style.display = "block";
+    }
+
+    function nextGrammar() {
+      qIdx++;
+      if (qIdx < grammarData.length) renderGrammar();
+      else { stage = 3; qIdx = 0; renderPractice(); }
+    }
+
+    function renderPractice() {
+      updatePills();
+      const item = practiceLogData[qIdx];
+      const pct = Math.round((qIdx / practiceLogData.length) * 100);
+      document.getElementById("screen").innerHTML = `
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="badge">ด่าน 3 • ทบทวนจาก Practice_Log.md • ข้อ ${qIdx + 1}/${practiceLogData.length}</span>
+        <div style="font-size:1.15rem; font-weight:700; margin-bottom:14px;">เลือกประโยคที่พูดได้เป็นธรรมชาติที่สุด:<br><span style="color:var(--accent)">${item.prompt}</span></div>
+        <div class="options">
+          ${item.opts.map((o, i) => `<button class="opt" id="popt-${i}" onclick="answerPractice(${i})"><span style="color:var(--accent);font-weight:700">[${["A","S","D","F"][i]}]</span> ${o}</button>`).join("")}
+        </div>
+        <div id="pfb" class="feedback"></div>
+        <button id="pnextBtn" class="btn" style="display:none" onclick="nextPractice()">${qIdx + 1 < practiceLogData.length ? "ข้อต่อไป (Spacebar) →" : "ผ่านด่าน 3! ดูสรุปคะแนน (Spacebar) →"}</button>
+      `;
+    }
+
+    function answerPractice(choice) {
+      const item = practiceLogData[qIdx];
+      const isOk = choice === item.ans;
+      if (isOk) practiceScore++;
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById(`popt-${i}`);
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === choice) b.classList.add("wrong");
+      });
+      const ansText = item.opts[item.ans];
+      const fb = document.getElementById("pfb");
+      fb.style.display = "block";
+      fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
+      fb.innerHTML = `<b>${isOk ? "✅ เยี่ยมมาก!" : "❌ ลองจำประโยคนี้ไว้นะครับ"}</b> <b>${ansText}</b> <button class="speak-btn" style="margin-left:6px;padding:2px 8px;font-size:.8rem" onclick="speak('${ansText.replace(/'/g, "\\'")}')">🔊 ฝึกพูดตาม</button><br><span style="color:var(--muted)">Tip: ${item.tip}</span>`;
+      speak(ansText);
+      document.getElementById("pnextBtn").style.display = "block";
+    }
+
+    function nextPractice() {
+      qIdx++;
+      if (qIdx < practiceLogData.length) renderPractice();
+      else { stage = 4; renderSummary(); }
+    }
+
+    function renderSummary() {
+      updatePills();
+      const total = vocabScore + grammarScore + practiceScore;
+      const max = vocabData.length + grammarData.length + practiceLogData.length;
+      document.getElementById("screen").innerHTML = `
+        <div class="center">
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 1 แล้ว!</span>
+          <div class="score-big">${total} / ${max}</div>
+          <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Practice Log: <b>${practiceScore}/${practiceLogData.length}</b></p>
+          <div class="lesson-box" style="text-align:left; margin-top:18px;">
+            <b>🎯 ก้าวต่อไป (Day 2):</b><br>
+            สั่ง Antigravity ว่า <i>"สร้างด่าน Day 2 ให้หน่อย"</i> เพื่อสุ่มคำศัพท์ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิมครับ!
+          </div>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 1 อีกรอบ</button>
+        </div>
+      `;
+    }
+
+    // คีย์ลัดแป้นพิมพ์: A/S/D/F (หรือ ฟ/ห/ก/ด) เลือกคำตอบ, E (หรือ ำ) ฟังเสียง, Spacebar ไปข้อต่อไป
+    document.addEventListener("keydown", (e) => {
+      const codeMap = { KeyA: 0, KeyS: 1, KeyD: 2, KeyF: 3 };
+      const prefix = stage === 1 ? "opt-" : stage === 2 ? "gopt-" : stage === 3 ? "popt-" : null;
+      const nextId = stage === 1 ? "nextBtn" : stage === 2 ? "gnextBtn" : stage === 3 ? "pnextBtn" : null;
+
+      if (prefix && e.code in codeMap) {
+        const btn = document.getElementById(prefix + codeMap[e.code]);
+        if (btn && !btn.disabled) btn.click();
+      } else if (e.code === "KeyE") {
+        if (stage === 1 && vocabData[qIdx]) {
+          const answered = document.getElementById("nextBtn")?.style.display !== "none";
+          speak(answered ? vocabData[qIdx].ex : vocabData[qIdx].word);
+        } else if (stage === 3 && practiceLogData[qIdx]) {
+          const answered = document.getElementById("pnextBtn")?.style.display !== "none";
+          if (answered) speak(practiceLogData[qIdx].opts[practiceLogData[qIdx].ans]);
+        }
+      } else if (e.code === "Space" && nextId) {
+        const nbtn = document.getElementById(nextId);
+        if (nbtn && nbtn.style.display !== "none") {
+          e.preventDefault();
+          nbtn.click();
+        }
+      }
+    });
+
+    renderVocab();
+  </script>
+</body>
+</html>
