@@ -70,16 +70,16 @@
     }
 
     const vocabData = [
+      { word: "Urgent", level: "A2", opts: ["ด่วน / เร่งด่วน", "ช้า", "ไม่สำคัญ", "ส่วนตัว"], ans: 0, ex: "This is an urgent case." },
       { word: "Witness", level: "B1", opts: ["พยาน", "ผู้ต้องหา", "ทนายความ", "ผู้พิพากษา"], ans: 0, ex: "The witness saw the thief clearly." },
       { word: "Suspect", level: "B1", opts: ["ผู้เสียหาย", "ผู้ต้องสงสัย", "ตำรวจ", "นักท่องเที่ยว"], ans: 1, ex: "Police questioned the suspect." },
       { word: "Statement", level: "B2", opts: ["คำให้การ / ถ้อยแถลง", "ใบเสร็จ", "แผนที่", "ลายเซ็น"], ans: 0, ex: "Please sign your statement here." },
+      { word: "Determine", level: "B2", opts: ["สงสัย", "กำหนด / ตัดสินใจ", "เลื่อนออกไป", "ปฏิเสธ"], ans: 1, ex: "Facts determine the outcome of the case." },
+      { word: "Discipline", level: "B2", opts: ["ความขี้เกียจ", "วินัย", "โชคช่วย", "อารมณ์"], ans: 1, ex: "Discipline is the key to success." },
+      { word: "Accurate", level: "B2", opts: ["ผิดพลาด", "แม่นยำ / ถูกต้อง", "คลุมเครือ", "รวดเร็ว"], ans: 1, ex: "We need accurate data for grid trading." },
       { word: "Allocate", level: "C1", opts: ["ยกเลิก", "จัดสรร / แบ่งส่วน", "กู้ยืม", "ซ่อนเร้น"], ans: 1, ex: "Allocate 20% of your fund for emergencies." },
       { word: "Volatile", level: "C1", opts: ["มั่นคง", "ผันผวนสูง", "ปลอดภัย", "ราคาถูก"], ans: 1, ex: "Crypto markets are very volatile." },
-      { word: "Determine", level: "B2", opts: ["สงสัย", "กำหนด / ตัดสินใจ", "เลื่อนออกไป", "ปฏิเสธ"], ans: 1, ex: "Facts determine the outcome of the case." },
-      { word: "Urgent", level: "A2", opts: ["ด่วน / เร่งด่วน", "ช้า", "ไม่สำคัญ", "ส่วนตัว"], ans: 0, ex: "This is an urgent case." },
-      { word: "Accurate", level: "B2", opts: ["ผิดพลาด", "แม่นยำ / ถูกต้อง", "คลุมเครือ", "รวดเร็ว"], ans: 1, ex: "We need accurate data for grid trading." },
-      { word: "Mitigate", level: "C2", opts: ["เพิ่มความรุนแรง", "บรรเทา / ลดความเสี่ยง", "เพิกเฉย", "ทำลาย"], ans: 1, ex: "Stop-loss helps mitigate financial risk." },
-      { word: "Discipline", level: "B2", opts: ["ความขี้เกียจ", "วินัย", "โชคช่วย", "อารมณ์"], ans: 1, ex: "Discipline is the key to success." }
+      { word: "Mitigate", level: "C2", opts: ["เพิ่มความรุนแรง", "บรรเทา / ลดความเสี่ยง", "เพิกเฉย", "ทำลาย"], ans: 1, ex: "Stop-loss helps mitigate financial risk." }
     ];
 
     const grammarData = [
@@ -89,19 +89,19 @@
       { q: "He ___ his patrol duty at 8 AM every day.", opts: ["starts", "started", "will start"], ans: 0, exp: "ประธานเอกพจน์ (He) ใน Present Simple กริยาต้องเติม -s (starts)" },
       { q: "They ___ the suspect near the market last night.", opts: ["arrest", "arrested", "will arrest"], ans: 1, exp: "มีคำว่า last night บอกอดีต จึงใช้ V2 (arrested)" },
       { q: "Look! The officer ___ to the tourists right now.", opts: ["talks", "talked", "is talking"], ans: 2, exp: "มีคำว่า Look! และ right now บอกเหตุการณ์ที่กำลังเกิดขึ้น ใช้ Present Continuous (is talking)" },
-      { q: "I ___ a new laptop next month for my AI project.", opts: ["buy", "bought", "will buy"], ans: 2, exp: "มีคำว่า next month บอกอนาคต จึงใช้ will buy" },
-      { q: "Did you ___ the CCTV footage this morning?", opts: ["check", "checked", "checking"], ans: 0, exp: "หลัง Did ต้องใช้กริยาช่อง 1 ไม่ผัน (check)" },
-      { q: "Bitcoin ___ very volatile last week.", opts: ["is", "was", "will be"], ans: 1, exp: "มีคำว่า last week บอกอดีต จึงใช้ was" },
-      { q: "She usually ___ coffee before studying.", opts: ["drink", "drinks", "drank"], ans: 1, exp: "มีคำว่า usually (กิจวัตร) และประธานเป็น She กริยาเติม -s (drinks)" }
+      { q: "I ___ three case files since this morning.", opts: ["reviewed", "have reviewed", "will review"], ans: 1, exp: "มีคำว่า since this morning (ตั้งแต่เช้าจนถึงตอนนี้) ต้องใช้ Present Perfect (have + V3)" },
+      { q: "While I ___ the report, the phone suddenly rang.", opts: ["wrote", "was writing", "am writing"], ans: 1, exp: "เหตุการณ์ที่กำลังทำค้างอยู่ในอดีต (While) แล้วมีอีกเหตุการณ์แทรกเข้ามา ใช้ Past Continuous (was writing)" },
+      { q: "By the time you arrive tomorrow, we ___ the meeting.", opts: ["finish", "will have finished", "finished"], ans: 1, exp: "มีคำว่า By the time + อนาคต (tomorrow) ใช้ Future Perfect (will have + V3) เพื่อบอกว่าทำเสร็จก่อนเวลานั้น" },
+      { q: "Please call me as soon as the suspect ___ at the station.", opts: ["arrives", "will arrive", "arrived"], ans: 0, exp: "หลังคำเชื่อมเวลา (as soon as, when, before) แม้จะหมายถึงอนาคต ให้ใช้ Present Simple (arrives) ห้ามใช้ will" }
     ];
 
-    // บทสนทนาจำลอง (Day 2: Helping a Tourist at a Coffee Shop)
+    // บทสนทนาจำลอง (Day 2: Helping a Tourist - ไล่ระดับจากง่ายไปยาก)
     const practiceLogData = [
       { prompt: "ทักทายและถามนักท่องเที่ยวว่า 'มีอะไรให้ผมช่วยไหมครับ?'", opts: ["What do you want?", "Hello, how can I help you?", "You have problem?"], ans: 1, tip: "ใช้ How can I help you? สุภาพและเป็นธรรมชาติที่สุด" },
       { prompt: "นักท่องเที่ยวบอกว่าหลงทาง คุณถามว่า 'คุณกำลังจะไปที่ไหนครับ?'", opts: ["Where are you going?", "Where you go?", "What place you want?"], ans: 0, tip: "ใช้ Present Continuous (Where are you going?) ถามจุดหมายที่กำลังจะไป" },
-      { prompt: "บอกทางว่า 'เดินตรงไปแล้วเลี้ยวซ้ายนะครับ'", opts: ["Walk straight and turn left.", "Go straight ahead and turn left.", "Straight and left please."], ans: 1, tip: "Go straight ahead and turn left. เป็นวลีบอกทางมาตรฐาน" },
-      { prompt: "นักท่องเที่ยวขอบคุณ คุณตอบกลับอย่างสุภาพว่า 'ด้วยความยินดีครับ'", opts: ["No problem, you are welcome.", "You're welcome. Have a nice day!", "Ok, thank you too."], ans: 1, tip: "You're welcome. Have a nice day! ฟังดูเป็นมิตรและมืออาชีพ" },
-      { prompt: "ถามปิดท้ายว่า 'มีอะไรให้ผมช่วยอีกไหมครับ?'", opts: ["Anything else I can help you with?", "More help?", "Finish or not?"], ans: 0, tip: "Anything else I can help you with? ใช้ปิดบทสนทนาได้ดีมาก" }
+      { prompt: "อธิบายเส้นทางให้ชัดเจนว่า 'เดินตรงไปประมาณ 200 เมตร แล้วเลี้ยวซ้ายตรงสี่แยกนะครับ'", opts: ["Walk straight 200 meters and left at cross.", "Go straight ahead for about 200 meters, then turn left at the intersection.", "Go straight then left at the road."], ans: 1, tip: "ใช้ for about 200 meters และ at the intersection จะสื่อสารได้แม่นยำระดับมืออาชีพ" },
+      { prompt: "นักท่องเที่ยวดูยังกังวล คุณพูดให้เขาสบายใจว่า 'ไม่ต้องกังวลนะครับ เดินตามทางนี้ไปถึงแน่นอน'", opts: ["Don't worry, just follow this way and you'll definitely get there.", "No worry, you walk this road and arrive.", "Please calm down, road is easy."], ans: 0, tip: "you'll definitely get there เป็นสำนวนธรรมชาติที่ช่วยให้คู่สนทนามั่นใจ" },
+      { prompt: "กล่าวปิดท้ายอย่างสุภาพว่า 'หากมีข้อสงสัยเพิ่มเติม สามารถติดต่อเจ้าหน้าที่ได้ตลอดเวลานะครับ'", opts: ["If you have question, ask police anytime.", "Should you need any further assistance, please feel free to contact an officer anytime.", "More problem, tell police okay?"], ans: 1, tip: "Should you need any further assistance... เป็นประโยคสุภาพระดับทางการที่ใช้ในงานบริการและงานตำรวจได้ดีมาก" }
     ];
 
     let stage = 1, qIdx = 0, vocabScore = 0, grammarScore = 0, practiceScore = 0;
