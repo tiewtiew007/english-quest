@@ -83,18 +83,25 @@
     ];
 
     const grammarData = [
-      { q: "She ___ to the police station yesterday. (เหตุการณ์ในอดีต)", opts: ["go", "went", "will go"], ans: 1, exp: "ใช้ went (V2) เพราะมีคำว่า yesterday บอกอดีต" },
-      { q: "I ___ English every night. (กิจวัตรประจำวัน)", opts: ["practice", "practiced", "will practice"], ans: 0, exp: "ใช้ V1 (practice) กับกิจวัตรที่ทำเป็นประจำ (every night)" },
-      { q: "We ___ the report tomorrow morning. (อนาคต)", opts: ["submit", "submitted", "will submit"], ans: 2, exp: "ใช้ will + V1 สำหรับเหตุการณ์ในอนาคต (tomorrow)" }
+      { q: "She ___ to the police station yesterday.", opts: ["go", "went", "will go"], ans: 1, exp: "ใช้ went (V2) เพราะมีคำว่า yesterday บอกอดีต" },
+      { q: "I ___ English every night.", opts: ["practice", "practiced", "will practice"], ans: 0, exp: "ใช้ V1 (practice) กับกิจวัตรที่ทำเป็นประจำ (every night)" },
+      { q: "We ___ the report tomorrow morning.", opts: ["submit", "submitted", "will submit"], ans: 2, exp: "ใช้ will + V1 สำหรับเหตุการณ์ในอนาคต (tomorrow)" },
+      { q: "He ___ his patrol duty at 8 AM every day.", opts: ["starts", "started", "will start"], ans: 0, exp: "ประธานเอกพจน์ (He) ใน Present Simple กริยาต้องเติม -s (starts)" },
+      { q: "They ___ the suspect near the market last night.", opts: ["arrest", "arrested", "will arrest"], ans: 1, exp: "มีคำว่า last night บอกอดีต จึงใช้ V2 (arrested)" },
+      { q: "Look! The officer ___ to the tourists right now.", opts: ["talks", "talked", "is talking"], ans: 2, exp: "มีคำว่า Look! และ right now บอกเหตุการณ์ที่กำลังเกิดขึ้น ใช้ Present Continuous (is talking)" },
+      { q: "I ___ a new laptop next month for my AI project.", opts: ["buy", "bought", "will buy"], ans: 2, exp: "มีคำว่า next month บอกอนาคต จึงใช้ will buy" },
+      { q: "Did you ___ the CCTV footage this morning?", opts: ["check", "checked", "checking"], ans: 0, exp: "หลัง Did ต้องใช้กริยาช่อง 1 ไม่ผัน (check)" },
+      { q: "Bitcoin ___ very volatile last week.", opts: ["is", "was", "will be"], ans: 1, exp: "มีคำว่า last week บอกอดีต จึงใช้ was" },
+      { q: "She usually ___ coffee before studying.", opts: ["drink", "drinks", "drank"], ans: 1, exp: "มีคำว่า usually (กิจวัตร) และประธานเป็น She กริยาเติม -s (drinks)" }
     ];
 
-    // ดึงจาก 01_English/Practice_Log.md
+    // บทสนทนาจำลอง (Day 2: Helping a Tourist at a Coffee Shop)
     const practiceLogData = [
-      { prompt: "แนะนำตัวว่า 'ฉันเป็นนักเรียนนายร้อยตำรวจ'", opts: ["I'm a police cadet.", "I'm law and police student.", "I am police learn."], ans: 0, tip: "ใช้ police cadet ตรงตัวและเป็นธรรมชาติที่สุด" },
-      { prompt: "บอกว่า 'เวลาว่างฉันชอบออกกำลังกายและเรียนรู้สิ่งใหม่ๆ'", opts: ["I'm exercise and learn.", "In my free time, I like to exercise and learn new things.", "Free time I exercise."], ans: 1, tip: "คำกริยา exercise/learn ใช้ I like to... แทน I'm" },
-      { prompt: "ถามนักท่องเที่ยวว่า 'คุณทำกระเป๋าหายเมื่อไหร่?'", opts: ["When you know the bag lost?", "When did you lose it?", "Where is time bag lost?"], ans: 1, tip: "ถามอดีตใช้ When did you + V1?" },
-      { prompt: "ถามว่า 'ในกระเป๋ามีอะไรอยู่ข้างใน?'", opts: ["What the bag have inside?", "What was inside the bag?", "Inside bag have what?"], ans: 1, tip: "ประโยคสั้น จำง่าย และถูกไวยากรณ์" },
-      { prompt: "เชิญนักท่องเที่ยวว่า 'เชิญนั่งรอตรงนี้สักครู่นะครับ'", opts: ["OK, you are wait on this chair.", "Okay, please sit here and wait a moment.", "Sit chair wait please."], ans: 1, tip: "ใช้ please + กริยาช่อง 1 จะสุภาพและเป็นธรรมชาติมาก" }
+      { prompt: "ทักทายและถามนักท่องเที่ยวว่า 'มีอะไรให้ผมช่วยไหมครับ?'", opts: ["What do you want?", "Hello, how can I help you?", "You have problem?"], ans: 1, tip: "ใช้ How can I help you? สุภาพและเป็นธรรมชาติที่สุด" },
+      { prompt: "นักท่องเที่ยวบอกว่าหลงทาง คุณถามว่า 'คุณกำลังจะไปที่ไหนครับ?'", opts: ["Where are you going?", "Where you go?", "What place you want?"], ans: 0, tip: "ใช้ Present Continuous (Where are you going?) ถามจุดหมายที่กำลังจะไป" },
+      { prompt: "บอกทางว่า 'เดินตรงไปแล้วเลี้ยวซ้ายนะครับ'", opts: ["Walk straight and turn left.", "Go straight ahead and turn left.", "Straight and left please."], ans: 1, tip: "Go straight ahead and turn left. เป็นวลีบอกทางมาตรฐาน" },
+      { prompt: "นักท่องเที่ยวขอบคุณ คุณตอบกลับอย่างสุภาพว่า 'ด้วยความยินดีครับ'", opts: ["No problem, you are welcome.", "You're welcome. Have a nice day!", "Ok, thank you too."], ans: 1, tip: "You're welcome. Have a nice day! ฟังดูเป็นมิตรและมืออาชีพ" },
+      { prompt: "ถามปิดท้ายว่า 'มีอะไรให้ผมช่วยอีกไหมครับ?'", opts: ["Anything else I can help you with?", "More help?", "Finish or not?"], ans: 0, tip: "Anything else I can help you with? ใช้ปิดบทสนทนาได้ดีมาก" }
     ];
 
     let stage = 1, qIdx = 0, vocabScore = 0, grammarScore = 0, practiceScore = 0;
@@ -156,11 +163,13 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: Articles (a, an, the) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: Tenses (Present / Past / Future) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          • <b>a / an</b> = คำนามเอกพจน์ที่ยังไม่เจาะจง (<code>a</code> หน้าเสียงพยัญชนะ, <code>an</code> หน้าเสียงสระ เช่น <code>an hour</code>)<br>
-          • <b>the</b> = เจาะจง (รู้กันทั้งสองฝ่าย หรือพูดซ้ำครั้งที่ 2)
+          • <b>Present Simple (V1 / V-s)</b> = กิจวัตรประจำวัน หรือความจริงทั่วไป (<code>every day</code>, <code>usually</code>)<br>
+          • <b>Present Continuous (is/am/are + V-ing)</b> = กำลังทำอยู่ตอนนี้ (<code>right now</code>, <code>Look!</code>)<br>
+          • <b>Past Simple (V2)</b> = เหตุการณ์ในอดีตที่จบไปแล้ว (<code>yesterday</code>, <code>last night</code>)<br>
+          • <b>Future Simple (will + V1)</b> = เหตุการณ์ในอนาคต (<code>tomorrow</code>, <code>next month</code>)
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -241,14 +250,14 @@
       const max = vocabData.length + grammarData.length + practiceLogData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 1 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 2 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Practice Log: <b>${practiceScore}/${practiceLogData.length}</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
-            <b>🎯 ก้าวต่อไป (Day 2):</b><br>
-            สั่ง Antigravity ว่า <i>"สร้างด่าน Day 2 ให้หน่อย"</i> เพื่อสุ่มคำศัพท์ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิมครับ!
+            <b>🎯 ก้าวต่อไป (Day 3):</b><br>
+            ระบบอัตโนมัติจะสร้างบทเรียน Day 3 ให้ในวันพรุ่งนี้ พร้อมคำศัพท์ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิมครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 1 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 2 อีกรอบ</button>
         </div>
       `;
     }
