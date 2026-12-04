@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 1 (Full Edition)</title>
+  <title>English Quest — Day 2</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 1</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar → ด่าน 3: ฝึกพูดจาก Practice Log → สรุปผล</p>
+      <h1>🎮 English Quest — Day 2</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (Tenses) → ด่าน 3: Practice Log → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -70,22 +70,22 @@
     }
 
     const vocabData = [
-      { word: "Report", level: "A1", opts: ["รายงาน / แจ้งความ", "ซ่อน", "ปฏิเสธ", "ลืม"], ans: 0, ex: "Please report the lost bag to the police." },
-      { word: "Evidence", level: "B1", opts: ["คำถาม", "หลักฐาน", "ความเร็ว", "สถานที่"], ans: 1, ex: "The CCTV video is important evidence." },
-      { word: "Investigate", level: "B2", opts: ["เดินทาง", "สอบสวน / สืบสวน", "ซื้อขาย", "พักผ่อน"], ans: 1, ex: "Police will investigate the case." },
-      { word: "Reliable", level: "B1", opts: ["อันตราย", "ช้า", "เชื่อถือได้", "ราคาแพง"], ans: 2, ex: "We need reliable data before investing." },
-      { word: "Strategy", level: "B2", opts: ["กลยุทธ์ / แผนการ", "ความผิดพลาด", "อารมณ์", "ประเพณี"], ans: 0, ex: "Grid trading is a popular strategy." },
-      { word: "Fluctuate", level: "C1", opts: ["คงที่", "ผันผวน / ขึ้นๆ ลงๆ", "หยุดนิ่ง", "พังทลาย"], ans: 1, ex: "Gold and BTC prices fluctuate every day." },
-      { word: "Consistent", level: "B2", opts: ["สม่ำเสมอ", "ประมาท", "สับสน", "รีบร้อน"], ans: 0, ex: "Consistent practice makes you fluent." },
-      { word: "Verify", level: "B2", opts: ["ยกเลิก", "ตรวจสอบยืนยัน", "คาดเดา", "ปิดบัง"], ans: 1, ex: "Always verify the facts first." },
-      { word: "Pragmatic", level: "C2", opts: ["เพ้อฝัน", "เน้นการปฏิบัติจริง", "โกรธง่าย", "ลังเล"], ans: 1, ex: "He takes a pragmatic approach to problems." },
-      { word: "Resilient", level: "C1", opts: ["เปราะบาง", "ฟื้นตัวเร็ว / ไม่ยอมแพ้ง่ายๆ", "เฉื่อยชา", "สิ้นหวัง"], ans: 1, ex: "Resilient people never give up." }
+      { word: "Witness", level: "B1", opts: ["พยาน", "ผู้ต้องหา", "ทนายความ", "ผู้พิพากษา"], ans: 0, ex: "The witness saw the thief clearly." },
+      { word: "Suspect", level: "B1", opts: ["ผู้เสียหาย", "ผู้ต้องสงสัย", "ตำรวจ", "นักท่องเที่ยว"], ans: 1, ex: "Police questioned the suspect." },
+      { word: "Statement", level: "B2", opts: ["คำให้การ / ถ้อยแถลง", "ใบเสร็จ", "แผนที่", "ลายเซ็น"], ans: 0, ex: "Please sign your statement here." },
+      { word: "Allocate", level: "C1", opts: ["ยกเลิก", "จัดสรร / แบ่งส่วน", "กู้ยืม", "ซ่อนเร้น"], ans: 1, ex: "Allocate 20% of your fund for emergencies." },
+      { word: "Volatile", level: "C1", opts: ["มั่นคง", "ผันผวนสูง", "ปลอดภัย", "ราคาถูก"], ans: 1, ex: "Crypto markets are very volatile." },
+      { word: "Determine", level: "B2", opts: ["สงสัย", "กำหนด / ตัดสินใจ", "เลื่อนออกไป", "ปฏิเสธ"], ans: 1, ex: "Facts determine the outcome of the case." },
+      { word: "Urgent", level: "A2", opts: ["ด่วน / เร่งด่วน", "ช้า", "ไม่สำคัญ", "ส่วนตัว"], ans: 0, ex: "This is an urgent case." },
+      { word: "Accurate", level: "B2", opts: ["ผิดพลาด", "แม่นยำ / ถูกต้อง", "คลุมเครือ", "รวดเร็ว"], ans: 1, ex: "We need accurate data for grid trading." },
+      { word: "Mitigate", level: "C2", opts: ["เพิ่มความรุนแรง", "บรรเทา / ลดความเสี่ยง", "เพิกเฉย", "ทำลาย"], ans: 1, ex: "Stop-loss helps mitigate financial risk." },
+      { word: "Discipline", level: "B2", opts: ["ความขี้เกียจ", "วินัย", "โชคช่วย", "อารมณ์"], ans: 1, ex: "Discipline is the key to success." }
     ];
 
     const grammarData = [
-      { q: "I saw ___ suspect near the store. (พูดถึงครั้งแรก ไม่เจาะจง)", opts: ["a", "an", "the"], ans: 0, exp: "ใช้ a เพราะ suspect ขึ้นต้นด้วยเสียงพยัญชนะ และพูดถึงครั้งแรก" },
-      { q: "He is ___ honest officer. (คำว่า honest ออกเสียง ออ-เนิสต์)", opts: ["a", "an", "the"], ans: 1, exp: "ใช้ an เพราะ honest ออกเสียงสระ (h ไม่ออกเสียง)" },
-      { q: "Please look at ___ CCTV camera over there. (เจาะจงตัวนั้น)", opts: ["a", "an", "the"], ans: 2, exp: "ใช้ the เพราะชี้เจาะจงกล้องตัวนั้น (over there)" }
+      { q: "She ___ to the police station yesterday. (เหตุการณ์ในอดีต)", opts: ["go", "went", "will go"], ans: 1, exp: "ใช้ went (V2) เพราะมีคำว่า yesterday บอกอดีต" },
+      { q: "I ___ English every night. (กิจวัตรประจำวัน)", opts: ["practice", "practiced", "will practice"], ans: 0, exp: "ใช้ V1 (practice) กับกิจวัตรที่ทำเป็นประจำ (every night)" },
+      { q: "We ___ the report tomorrow morning. (อนาคต)", opts: ["submit", "submitted", "will submit"], ans: 2, exp: "ใช้ will + V1 สำหรับเหตุการณ์ในอนาคต (tomorrow)" }
     ];
 
     // ดึงจาก 01_English/Practice_Log.md
