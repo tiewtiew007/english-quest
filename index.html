@@ -60,327 +60,139 @@
   </div>
 
   <script>
-    let preferredVoice = null;
-    function loadNativeVoice() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      const priority = [
-        v => /Google US English/i.test(v.name),
-        v => /Microsoft (Aria|Guy|Jenny|Ryan) Online/i.test(v.name),
-        v => /Samantha|Daniel|Alex|Karen/i.test(v.name),
-        v => v.lang === 'en-US' && !v.localService,
-        v => v.lang === 'en-US',
-        v => v.lang.startsWith('en-')
-      ];
-      for (const fn of priority) {
-        const found = voices.find(fn);
-        if (found) { preferredVoice = found; break; }
+    let currentAudio = null;
+    function playNativeAudio(audioPath, fallbackText) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
       }
-    }
-    if ('speechSynthesis' in window) {
-      loadNativeVoice();
-      window.speechSynthesis.onvoiceschanged = loadNativeVoice;
+      if (audioPath) {
+        currentAudio = new Audio(audioPath);
+        currentAudio.play().catch(() => speak(fallbackText));
+      } else {
+        speak(fallbackText);
+      }
     }
 
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      if (preferredVoice) u.voice = preferredVoice;
-      u.lang = preferredVoice?.lang || 'en-US';
+      u.lang = 'en-US';
       u.rate = 0.92;
       window.speechSynthesis.speak(u);
     }
 
     const vocabData = [
-  {
-    "word": "Schedule",
-    "level": "A2",
-    "opts": [
-      "ตารางเวลา",
-      "กระเป๋าสตางค์",
-      "แผนที่",
-      "ใบเสร็จ"
-    ],
-    "ans": 0,
-    "ex": "I have a busy schedule this week."
-  },
-  {
-    "word": "Purchase",
-    "level": "B1",
-    "opts": [
-      "คืนสินค้า",
-      "ซื้อ",
-      "ยืม",
-      "ซ่อมแซม"
-    ],
-    "ans": 1,
-    "ex": "You can purchase tickets online."
-  },
-  {
-    "word": "Convenient",
-    "level": "B1",
-    "opts": [
-      "อันตราย",
-      "สะดวกสบาย",
-      "ราคาแพง",
-      "ซับซ้อน"
-    ],
-    "ans": 1,
-    "ex": "The skytrain is very convenient."
-  },
-  {
-    "word": "Recommend",
-    "level": "B1",
-    "opts": [
-      "ปฏิเสธ",
-      "แนะนำ",
-      "ลืม",
-      "สงสัย"
-    ],
-    "ans": 1,
-    "ex": "Can you recommend a good restaurant?"
-  },
-  {
-    "word": "Essential",
-    "level": "B2",
-    "opts": [
-      "ไม่จำเป็น",
-      "จำเป็นอย่างยิ่ง",
-      "ชั่วคราว",
-      "ส่วนตัว"
-    ],
-    "ans": 1,
-    "ex": "Water is essential for life."
-  },
-  {
-    "word": "Accurate",
-    "level": "B2",
-    "opts": [
-      "ผิดพลาด",
-      "แม่นยำ / ถูกต้อง",
-      "คลุมเครือ",
-      "รวดเร็ว"
-    ],
-    "ans": 1,
-    "ex": "Please check if the information is accurate."
-  },
-  {
-    "word": "Substantial",
-    "level": "C1",
-    "opts": [
-      "เล็กน้อย",
-      "มาก / สำคัญอย่างยิ่ง",
-      "ว่างเปล่า",
-      "ชั่วคราว"
-    ],
-    "ans": 1,
-    "ex": "She made a substantial improvement in English."
-  },
-  {
-    "word": "Inevitable",
-    "level": "C1",
-    "opts": [
-      "หลีกเลี่ยงได้",
-      "หลีกเลี่ยงไม่ได้",
-      "ไม่แน่นอน",
-      "น่าเบื่อ"
-    ],
-    "ans": 1,
-    "ex": "Change is an inevitable part of life."
-  },
-  {
-    "word": "Ambiguous",
-    "level": "C2",
-    "opts": [
-      "ชัดเจน",
-      "กำกวม / ไม่ชัดเจน",
-      "เรียบง่าย",
-      "ตรงไปตรงมา"
-    ],
-    "ans": 1,
-    "ex": "His answer was rather ambiguous."
-  },
-  {
-    "word": "Pragmatic",
-    "level": "C2",
-    "opts": [
-      "เพ้อฝัน",
-      "เน้นการปฏิบัติจริง",
-      "อารมณ์ร้อน",
-      "ลังเล"
-    ],
-    "ans": 1,
-    "ex": "We need a pragmatic approach to solve this."
-  }
-];
+      { word: "Routine", level: "A2", opts: ["กิจวัตรประจำวัน", "วันหยุด", "การเดินทาง", "ความฝัน"], ans: 0, ex: "Exercise is part of my daily routine." },
+      { word: "Convenient", level: "B1", opts: ["ยุ่งยาก", "สะดวกสบาย", "อันตราย", "ราคาแพง"], ans: 1, ex: "Living near the train station is very convenient." },
+      { word: "Habit", level: "A2", opts: ["นิสัย / ความเคยชิน", "อาชีพ", "อาหาร", "สถานที่"], ans: 0, ex: "Reading before bed is a good habit." },
+      { word: "Apologize", level: "B1", opts: ["ขอบคุณ", "ขอโทษ", "ปฏิเสธ", "แนะนำ"], ans: 1, ex: "I want to apologize for being late." },
+      { word: "Recommend", level: "B1", opts: ["ห้ามปราม", "แนะนำ", "สงสัย", "ยกเลิก"], ans: 1, ex: "Can you recommend a good restaurant nearby?" },
+      { word: "Reliable", level: "B2", opts: ["เชื่อถือได้", "น่าเบื่อ", "เร่งรีบ", "ไม่แน่นอน"], ans: 0, ex: "He is a very reliable friend." },
+      { word: "Overwhelm", level: "C1", opts: ["ผ่อนคลาย", "ท่วมท้น / รับมือไม่ไหว", "เพิกเฉย", "สนับสนุน"], ans: 1, ex: "Too many tasks at once can overwhelm anyone." },
+      { word: "Inevitable", level: "C1", opts: ["หลีกเลี่ยงไม่ได้", "เป็นไปไม่ได้", "ไม่สำคัญ", "ชั่วคราว"], ans: 0, ex: "Change is an inevitable part of life." },
+      { word: "Ambiguous", level: "C2", opts: ["ชัดเจน", "กำกวม / คลุมเครือ", "แม่นยำ", "กระชับ"], ans: 1, ex: "His answer was too ambiguous to understand." },
+      { word: "Resilient", level: "C2", opts: ["เปราะบาง", "ฟื้นตัวเร็ว / ไม่ยอมแพ้ง่าย", "เฉื่อยชา", "ลังเล"], ans: 1, ex: "She is remarkably resilient after facing setbacks." }
+    ];
 
     const grammarData = [
-  {
-    "q": "She ___ to the office every morning.",
-    "opts": [
-      "go",
-      "goes",
-      "going"
-    ],
-    "ans": 1,
-    "th": "เธอไปที่สำนักงานทุกเช้า",
-    "exp": "ประธานคือ She (เอกพจน์บุรุษที่ 3) และมีคำว่า every morning บอกกิจวัตรประจำวัน (Present Simple) กริยาจึงต้องเติม -es เป็น goes ส่วน go ใช้กับพหูพจน์/I/You และ going ขาดกริยาช่วย",
-    "vocab_notes": "office = สำนักงาน, every morning = ทุกเช้า"
-  },
-  {
-    "q": "They ___ their project on time yesterday.",
-    "opts": [
-      "finish",
-      "finishes",
-      "finished"
-    ],
-    "ans": 2,
-    "th": "พวกเขาทำโปรเจกต์เสร็จตรงเวลาเมื่อวานนี้",
-    "exp": "มีคำว่า yesterday บอกเวลาในอดีตชัดเจน ต้องใช้ Past Simple (V2) คือ finished ส่วน finish/finishes เป็นรูปปัจจุบัน",
-    "vocab_notes": "project = โครงการ/โปรเจกต์, on time = ตรงเวลา"
-  },
-  {
-    "q": "The manager and owner ___ arrived at the meeting.",
-    "opts": [
-      "has",
-      "have",
-      "having"
-    ],
-    "ans": 0,
-    "th": "ผู้จัดการและเจ้าของ (คนเดียวกัน) ได้มาถึงที่ประชุมแล้ว",
-    "exp": "สังเกตว่าใช้ Article \"The\" เพียงตัวเดียวหน้า manager and owner แปลว่าผู้จัดการกับเจ้าของคือคนเดียวกัน จึงเป็นประธานเอกพจน์ ใช้ has + V3 (arrived)",
-    "vocab_notes": "manager = ผู้จัดการ, owner = เจ้าของ, arrive = มาถึง"
-  },
-  {
-    "q": "Everybody ___ ready for the investment seminar.",
-    "opts": [
-      "is",
-      "are",
-      "be"
-    ],
-    "ans": 0,
-    "th": "ทุกคนพร้อมสำหรับการสัมมนาเรื่องการลงทุนแล้ว",
-    "exp": "คำสรรพนามไม่ชี้เฉพาะ (Indefinite Pronouns) เช่น Everybody, Everyone, Someone, Nobody ถือเป็นเอกพจน์เสมอ แม้ความหมายจะดูหลายคน จึงต้องใช้ is",
-    "vocab_notes": "everybody = ทุกคน, seminar = การสัมมนา"
-  },
-  {
-    "q": "The books on the desk ___ interesting.",
-    "opts": [
-      "is",
-      "are",
-      "be"
-    ],
-    "ans": 1,
-    "th": "หนังสือหลายเล่มที่อยู่บนโต๊ะนั้นน่าสนใจ",
-    "exp": "ประธานหลักของประโยคคือ The books (พหูพจน์) ส่วน \"on the desk\" เป็นเพียงวลีขยายสถานที่ กริยาจึงต้องผันตาม books ใช้ are",
-    "vocab_notes": "desk = โต๊ะทำงาน, interesting = น่าสนใจ"
-  },
-  {
-    "q": "Neither the police officer nor the suspects ___ speaking.",
-    "opts": [
-      "is",
-      "are",
-      "am"
-    ],
-    "ans": 1,
-    "th": "ทั้งเจ้าหน้าที่ตำรวจและผู้ต้องสงสัยต่างก็ไม่ได้กำลังพูดอยู่",
-    "exp": "โครงสร้าง Neither A nor B ให้ผันกริยาตามประธานตัวที่อยู่ใกล้กริยามากที่สุด (ตัวหลัง) ในที่นี้คือ the suspects (พหูพจน์) จึงใช้ are",
-    "vocab_notes": "neither...nor = ไม่ทั้ง...และ..., suspect = ผู้ต้องสงสัย"
-  },
-  {
-    "q": "Ten thousand dollars ___ a lot of money to invest.",
-    "opts": [
-      "is",
-      "are",
-      "were"
-    ],
-    "ans": 0,
-    "th": "เงินจำนวนหนึ่งหมื่นดอลลาร์ถือเป็นเงินจำนวนมากสำหรับการลงทุน",
-    "exp": "จำนวนเงิน ระยะทาง เวลา หรือน้ำหนัก เมื่อพูดถึงเป็นยอดรวมก้อนเดียว ถือเป็นเอกพจน์เสมอ จึงใช้ is (ไม่ใช่ are)",
-    "vocab_notes": "thousand = พัน, invest = ลงทุน"
-  },
-  {
-    "q": "The number of participants in the course ___ increasing.",
-    "opts": [
-      "is",
-      "are",
-      "have"
-    ],
-    "ans": 0,
-    "th": "จำนวนของผู้เข้าร่วมในคอร์สนี้กำลังเพิ่มขึ้น",
-    "exp": "โครงสร้าง \"The number of + นามพหูพจน์\" แปลว่า \"จำนวนของ...\" เน้นที่คำว่าจำนวน จึงถือเป็นเอกพจน์ ใช้ is (ต่างจาก A number of ที่แปลว่า หลาย... ซึ่งใช้พหูพจน์)",
-    "vocab_notes": "participant = ผู้เข้าร่วม, increasing = กำลังเพิ่มขึ้น"
-  },
-  {
-    "q": "Each of the students ___ a different learning style.",
-    "opts": [
-      "has",
-      "have",
-      "are having"
-    ],
-    "ans": 0,
-    "th": "นักเรียนแต่ละคนมีรูปแบบการเรียนรู้ที่แตกต่างกัน",
-    "exp": "คำว่า Each of + นามพหูพจน์ ประธานที่แท้จริงคือ Each (แต่ละคน) ซึ่งถือเป็นเอกพจน์เสมอ กริยาจึงต้องใช้ has",
-    "vocab_notes": "each = แต่ละ, learning style = รูปแบบการเรียนรู้"
-  },
-  {
-    "q": "Not only the CEO but also the employees ___ satisfied with the results.",
-    "opts": [
-      "was",
-      "were",
-      "is"
-    ],
-    "ans": 1,
-    "th": "ไม่เพียงแต่ซีอีโอเท่านั้น แต่พนักงานทุกคนก็พึงพอใจกับผลลัพธ์ด้วย",
-    "exp": "โครงสร้าง Not only A but also B ให้ผันกริยาตามประธานตัวหลัง (ใกล้กริยาที่สุด) คือ the employees (พหูพจน์) จึงใช้ were",
-    "vocab_notes": "employee = พนักงาน, satisfied = พึงพอใจ, result = ผลลัพธ์"
-  }
-];
+      {
+        q: "She ___ to the office every morning.",
+        opts: ["go", "goes", "going"],
+        ans: 1,
+        exp: "ประธานคือ She (เอกพจน์) และมีคำบอกกิจวัตร every morning จึงใช้ Present Simple โดยกริยาที่ลงท้ายด้วย -o ต้องเติม -es เป็น goes (ส่วน go ใช้กับพหูพจน์ และ going ต้องมี is นำหน้า)",
+        th: "เธอไปที่สำนักงานทุกเช้า",
+        vocab: "office = สำนักงาน, every morning = ทุกเช้า"
+      },
+      {
+        q: "They ___ their project on time yesterday.",
+        opts: ["finish", "finishes", "finished"],
+        ans: 2,
+        exp: "มีคำว่า yesterday บอกเวลาในอดีตที่จบไปแล้ว จึงต้องใช้ Past Simple (กริยาช่อง 2) คือ finished ซึ่งใช้เหมือนกันกับทุกประธานไม่ว่าจะเป็นเอกพจน์หรือพหูพจน์",
+        th: "พวกเขาทำโปรเจกต์เสร็จตรงเวลาเมื่อวานนี้",
+        vocab: "project = โครงการ/โปรเจกต์, on time = ตรงเวลา, yesterday = เมื่อวานนี้"
+      },
+      {
+        q: "The manager and owner ___ arrived at the meeting.",
+        opts: ["has", "have", "having"],
+        ans: 0,
+        exp: "สังเกตว่ามีคำว่า The แค่ตัวเดียวหน้า manager and owner แปลว่าผู้จัดการและเจ้าของคือ 'คนคนเดียวกัน' (เอกพจน์) จึงต้องใช้ has + V3 (Present Perfect) หากเป็น 2 คนจะต้องเขียนว่า The manager and the owner",
+        th: "ผู้จัดการซึ่งเป็นเจ้าของด้วยได้มาถึงที่ประชุมแล้ว",
+        vocab: "manager = ผู้จัดการ, owner = เจ้าของ, arrive = มาถึง, meeting = การประชุม"
+      },
+      {
+        q: "Everybody ___ ready for the trip tomorrow.",
+        opts: ["is", "are", "be"],
+        ans: 0,
+        exp: "คำสรรพนามไม่ชี้เฉพาะ (Indefinite Pronouns) เช่น Everybody, Everyone, Someone, Nobody ถือเป็นประธานเอกพจน์เสมอในภาษาอังกฤษ แม้ความหมายจะดูเหมือนหลายคน จึงต้องใช้กริยาเอกพจน์ is",
+        th: "ทุกคนพร้อมสำหรับการเดินทางในวันพรุ่งนี้แล้ว",
+        vocab: "everybody = ทุกคน, ready = พร้อม, trip = การเดินทาง/ทริป"
+      },
+      {
+        q: "The books on the desk ___ interesting.",
+        opts: ["is", "are", "be"],
+        ans: 1,
+        exp: "ประธานที่แท้จริงของประโยคคือ The books (พหูพจน์) ส่วนวลี on the desk เป็นเพียงส่วนขยายที่บอกตำแหน่ง ไม่ใช่ประธานของประโยค กริยาจึงต้องผันตาม The books เป็น are",
+        th: "หนังสือที่อยู่บนโต๊ะทำงานนั้นน่าสนใจ",
+        vocab: "desk = โต๊ะทำงาน, interesting = น่าสนใจ"
+      },
+      {
+        q: "Neither the teacher nor the students ___ in the classroom.",
+        opts: ["is", "are", "am"],
+        ans: 1,
+        exp: "โครงสร้าง Neither A nor B (ไม่ทั้ง A และ B) กฎคือให้ผันกริยาตามประธานตัวที่อยู่ใกล้กริยามากที่สุด (ตัวหลัง) ในที่นี้คือ the students (พหูพจน์) จึงต้องใช้ are",
+        th: "ทั้งครูและนักเรียนไม่ได้อยู่ในห้องเรียน",
+        vocab: "neither... nor... = ไม่ทั้ง...และ..., classroom = ห้องเรียน"
+      },
+      {
+        q: "Ten thousand baht ___ enough for a weekend trip.",
+        opts: ["is", "are", "be"],
+        ans: 0,
+        exp: "จำนวนเงิน ระยะทาง เวลา หรือน้ำหนัก แม้จะมีรูปเป็นพหูพจน์ แต่เมื่อพูดถึงในฐานะ 'จำนวนรวมก้อนเดียว' ให้ถือเป็นประธานเอกพจน์เสมอ จึงใช้ is",
+        th: "เงินหนึ่งหมื่นบาทเพียงพอสำหรับทริปวันหยุดสุดสัปดาห์",
+        vocab: "enough = เพียงพอ, weekend = วันหยุดสุดสัปดาห์"
+      },
+      {
+        q: "The committee ___ divided in their opinions about the plan.",
+        opts: ["is", "are", "be"],
+        ans: 1,
+        exp: "คำนามรวมหมู่ (Collective Noun) เช่น committee, team, family ปกติเป็นเอกพจน์ แต่ในประโยคนี้มีคำว่า divided (แตกแยก) และ their opinions (ความเห็นของแต่ละคน) แสดงว่ามองแยกเป็นรายบุคคล จึงต้องใช้กริยาพหูพจน์ are",
+        th: "คณะกรรมการมีความคิดเห็นแตกแยกกันเกี่ยวกับแผนการนี้",
+        vocab: "committee = คณะกรรมการ, divided = แตกแยก/แบ่งออก, opinion = ความคิดเห็น"
+      },
+      {
+        q: "Not only the staff but also the manager ___ responsible for the mistake.",
+        opts: ["is", "are", "were"],
+        ans: 0,
+        exp: "โครงสร้าง Not only A but also B (ไม่เพียงแต่ A แต่ยังรวมถึง B) ให้ผันกริยาตามประธานตัวหลังที่อยู่ใกล้กริยา ในที่นี้คือ the manager (เอกพจน์) จึงต้องใช้ is",
+        th: "ไม่เพียงแต่พนักงาน แต่ผู้จัดการก็ต้องรับผิดชอบต่อความผิดพลาดนี้ด้วย",
+        vocab: "staff = พนักงาน, responsible for = รับผิดชอบต่อ, mistake = ความผิดพลาด"
+      },
+      {
+        q: "Each of the daily habits ___ a big difference over time.",
+        opts: ["make", "makes", "making"],
+        ans: 1,
+        exp: "โครงสร้าง Each of + คำนามพหูพจน์ (habits) ประธานที่แท้จริงคือคำว่า Each (แต่ละอัน = เอกพจน์) ไม่ใช่ habits กริยาจึงต้องผันเป็นเอกพจน์เติม -s คือ makes",
+        th: "กิจวัตรประจำวันแต่ละอย่างสร้างความแตกต่างอย่างมากเมื่อเวลาผ่านไป",
+        vocab: "each = แต่ละ, difference = ความแตกต่าง, over time = เมื่อเวลาผ่านไป"
+      }
+    ];
 
-    // บทสนทนาจำลอง (Day 2: Helping a Tourist - ไล่ระดับจากง่ายไปยาก)
+    // ด่าน 3: Conversation (10 ประโยคต่อวัน จากหมวดชีวิตประจำวัน)
+    const conversationCategory = "หมวดที่ 28: Talking about Habits and Routines (การพูดคุยเกี่ยวกับนิสัยและกิจวัตรประจำวัน)";
     const conversationData = [
-  {
-    "en": "What time do you usually wake up?",
-    "th": "คุณมักจะตื่นนอนเวลากี่โมง"
-  },
-  {
-    "en": "Do you always make your bed in the morning?",
-    "th": "คุณเก็บที่นอนในตอนเช้าเป็นประจำไหม"
-  },
-  {
-    "en": "I normally have cereal and scrambled eggs for breakfast.",
-    "th": "ฉันมักจะทานซีเรียลและไข่คนเป็นอาหารเช้า"
-  },
-  {
-    "en": "My uncle goes jogging every morning.",
-    "th": "ลุงของฉันไปวิ่งจ็อกกิงทุกเช้า"
-  },
-  {
-    "en": "Melody goes to the gym after work every day.",
-    "th": "เมโลดี้ไปฟิตเนสหลังเลิกงานทุกวัน"
-  },
-  {
-    "en": "We go to Bondi Beach every summer.",
-    "th": "พวกเราไปหาดบอนไดทุกหน้าร้อน"
-  },
-  {
-    "en": "Leo visits his grandparents in the countryside every Christmas.",
-    "th": "ลีโอไปเยี่ยมปู่ย่า/ตายายของเขาแถวชนบททุกวันคริสต์มาส"
-  },
-  {
-    "en": "I usually get off work at 6:30 p.m.",
-    "th": "ฉันมักจะเลิกงานเวลา 6 โมงครึ่ง"
-  },
-  {
-    "en": "I often hang out with my friends on weekends.",
-    "th": "ฉันไปเที่ยวกับเพื่อน ๆ ในวันหยุดสุดสัปดาห์บ่อย ๆ"
-  },
-  {
-    "en": "I try to practice speaking English for at least 15 minutes before bed.",
-    "th": "ฉันพยายามฝึกพูดภาษาอังกฤษอย่างน้อย 15 นาทีก่อนนอน"
-  }
-];
+      { en: "What time do you usually wake up?", pron: "ว็อท-ทายมฺ-ดู-ยู-ยูชัวลี-เวค-อัพ", th: "คุณมักจะตื่นนอนเวลากี่โมง", audio: "audio/conv_0.mp3" },
+      { en: "Do you always make your bed in the morning?", pron: "ดู-ยู-ออลเวสฺ-เมค-ยัวร์-เบด-อิน-เดอะ-มอร์นิง", th: "คุณเก็บที่นอนในตอนเช้าเป็นประจำไหม", audio: "audio/conv_1.mp3" },
+      { en: "I normally have cereal and scrambled eggs for breakfast.", pron: "อาย-นอร์เมอะลี-แฮฟ-ซิเรียล-แอนดฺ-สแกรมเบิลดฺ-เอกสฺ-ฟอร์-เบร็คเฟสทฺ", th: "ฉันมักจะทานซีเรียลและไข่คนเป็นอาหารเช้า", audio: "audio/conv_2.mp3" },
+      { en: "My uncle goes jogging every morning.", pron: "มาย-อังเคิล-โกส-จอกกิง-เอฟวรี-มอร์นิง", th: "ลุงของฉันไปวิ่งจ็อกกิงทุกเช้า", audio: "audio/conv_3.mp3" },
+      { en: "Melody goes to the gym after work every day.", pron: "เมเลอะดี-โกส-ทู-เดอะ-จิม-แอฟเทอร์-เวิร์ค-เอฟวรี-เด", th: "เมโลดี้ไปฟิตเนสหลังเลิกงานทุกวัน", audio: "audio/conv_4.mp3" },
+      { en: "We go to Bondi Beach every summer.", pron: "วี-โก-ทู-บอนได-บีช-เอฟวรี-ซัมเมอร์", th: "พวกเราไปหาดบอนไดทุกหน้าร้อน", audio: "audio/conv_5.mp3" },
+      { en: "Leo visits his grandparents in the countryside every Christmas.", pron: "ลีโอ-วิซิทสฺ-ฮิส-แกรนดฺแพเรินทสฺ-อิน-เดอะ-คันทรีซายดฺ-เอฟวรี-คริสเมิส", th: "ลีโอไปเยี่ยมปู่ย่า/ตายายของเขาแถวชนบททุกวันคริสต์มาส", audio: "audio/conv_6.mp3" },
+      { en: "I usually get off work at 6:30 p.m.", pron: "อาย-ยูชัวลี-เก็ท-ออฟ-เวิร์ค-แอท-ซิคสฺ-เธอร์ตี-พีเอ็ม", th: "ฉันมักจะเลิกงานเวลา 6 โมงครึ่ง", audio: "audio/conv_7.mp3" },
+      { en: "I often hang out with my friends on weekends.", pron: "อาย-ออฟเฟิน-แฮง-เอาทฺ-วิธ-มาย-เฟรนดสฺ-ออน-วีคเอ็นดสฺ", th: "ฉันไปเที่ยวกับเพื่อน ๆ ในวันหยุดสุดสัปดาห์บ่อย ๆ", audio: "audio/conv_8.mp3" },
+      { en: "I always brush my teeth before going to bed.", pron: "อาย-ออลเวสฺ-บรัช-มาย-ทีธ-บิฟอร์-โกอิง-ทู-เบด", th: "ฉันแปรงฟันก่อนเข้านอนเสมอ", audio: "audio/conv_9.mp3" }
+    ];
 
     let stage = 1, qIdx = 0, vocabScore = 0, grammarScore = 0, practiceScore = 0;
 
@@ -468,12 +280,9 @@
       const fb = document.getElementById("gfb");
       fb.style.display = "block";
       fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
-      fb.innerHTML = `
-        <b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b>
-        ${item.th ? `<div style="margin-top:8px;"><b>แปลประโยค:</b> ${item.th}</div>` : ""}
-        <div style="margin-top:6px;color:var(--muted)"><b>คำอธิบายละเอียด:</b> ${item.exp}</div>
-        ${item.vocab_notes ? `<div style="margin-top:6px;color:var(--accent)"><b>คำศัพท์สำคัญ:</b> ${item.vocab_notes}</div>` : ""}
-      `;
+      const thHtml = item.th ? `<div style="margin-top:8px; color:#e2e8f0;"><b>📖 แปลโจทย์:</b> ${item.th}</div>` : "";
+      const vocabHtml = item.vocab ? `<div style="margin-top:6px; color:#93c5fd; font-size:.92rem;"><b>💡 คำศัพท์สำคัญ:</b> ${item.vocab}</div>` : "";
+      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><div style="margin-top:6px; color:var(--muted);">${item.exp}</div>${thHtml}${vocabHtml}`;
       document.getElementById("gnextBtn").style.display = "block";
     }
 
@@ -483,37 +292,30 @@
       else { stage = 3; qIdx = 0; renderConversation(); }
     }
 
-    function speakAllConversation() {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      conversationData.forEach((item) => {
-        const u = new SpeechSynthesisUtterance(item.en);
-        if (preferredVoice) u.voice = preferredVoice;
-        u.lang = preferredVoice?.lang || 'en-US';
-        u.rate = 0.92;
-        window.speechSynthesis.speak(u);
-      });
-    }
-
     function renderConversation() {
       updatePills();
       document.getElementById("screen").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <span class="badge" style="margin:0;">ด่าน 3 • Conversation (${conversationData.length} ประโยคใช้จริง • Native Audio)</span>
-          <button class="speak-btn" onclick="speakAllConversation()">🔊 ฟังทั้งหมด</button>
+        <span class="badge">ด่าน 3 • Conversation ประจำวัน (${conversationData.length} ประโยค) • เสียง Native Speaker</span>
+        <div class="lesson-box" style="margin-bottom:16px;">
+          <b>🗣️ ${conversationCategory}</b><br>
+          <span style="color:var(--muted); font-size:.9rem;">กดปุ่ม 🔊 เพื่อฟังสำเนียง Native Speaker แล้วฝึกพูดออกเสียงตามให้คล่องปากครับ</span>
         </div>
-        <div style="display:grid;gap:10px;">
+        <div style="display:grid; gap:12px;">
           ${conversationData.map((item, i) => `
-            <div class="lesson-box" style="margin:0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-              <div>
-                <div style="font-weight:700;font-size:1rem;">${i + 1}. ${item.en}</div>
-                <div style="color:var(--muted);font-size:.9rem;margin-top:4px;">${item.th}</div>
+            <div style="background:#0f172a; border:1px solid var(--border); border-radius:14px; padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                <div>
+                  <span style="color:var(--accent); font-weight:700; font-size:.85rem;">ประโยคที่ ${i + 1}</span>
+                  <div style="font-size:1.15rem; font-weight:700; margin-top:4px; color:#f8fafc;">${item.en}</div>
+                  <div style="color:#f472b6; font-size:.92rem; margin-top:4px;">${item.pron}</div>
+                  <div style="color:#cbd5e1; font-size:.95rem; margin-top:4px;">${item.th}</div>
+                </div>
+                <button class="speak-btn" style="flex-shrink:0;" onclick="playNativeAudio('${item.audio || ""}', '${item.en.replace(/'/g, "\\'")}')">🔊 ฟังเสียง</button>
               </div>
-              <button class="speak-btn" style="flex-shrink:0;" onclick="speak('${item.en.replace(/'/g, "\\'")}')">🔊 ฟัง</button>
             </div>
           `).join("")}
         </div>
-        <button id="cnextBtn" class="btn" onclick="stage=4;renderSummary()">ฝึกครบ 10 ประโยคแล้ว! ดูสรุปผล (Spacebar) →</button>
+        <button id="cnextBtn" class="btn" onclick="stage=4;renderSummary()">ฝึกครบทั้ง ${conversationData.length} ประโยคแล้ว! ดูสรุปผล (Spacebar) →</button>
       `;
     }
 
@@ -525,10 +327,10 @@
         <div class="center">
           <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 3 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
-          <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>${conversationData.length} ประโยค</b></p>
+          <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>ฝึกครบ ${conversationData.length} ประโยค ✅</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
-            <b>🎯 ก้าวต่อไป (Day 4):</b><br>
-            ระบบอัตโนมัติจะสร้างบทเรียน Day 4 ให้ในวันพรุ่งนี้ พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิม + Conversation 10 ประโยคครับ!
+            <b>🎯 ก้าวต่อไป:</b><br>
+            ระบบอัตโนมัติจะสร้างบทเรียนวันถัดไปให้พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar 10 ข้อ + Conversation 10 ประโยคพร้อมเสียง Native Speaker ครับ!
           </div>
           <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 3 อีกรอบ</button>
         </div>
