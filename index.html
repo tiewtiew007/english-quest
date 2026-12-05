@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 2</title>
+  <title>English Quest — Day 3</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 2</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (Tenses) → ด่าน 3: Practice Log → สรุปผล</p>
+      <h1>🎮 English Quest — Day 3</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (3. Subject-Verb Agreement) → ด่าน 3: Practice Log → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -70,39 +70,284 @@
     }
 
     const vocabData = [
-      { word: "Urgent", level: "A2", opts: ["ด่วน / เร่งด่วน", "ช้า", "ไม่สำคัญ", "ส่วนตัว"], ans: 0, ex: "This is an urgent case." },
-      { word: "Witness", level: "B1", opts: ["พยาน", "ผู้ต้องหา", "ทนายความ", "ผู้พิพากษา"], ans: 0, ex: "The witness saw the thief clearly." },
-      { word: "Suspect", level: "B1", opts: ["ผู้เสียหาย", "ผู้ต้องสงสัย", "ตำรวจ", "นักท่องเที่ยว"], ans: 1, ex: "Police questioned the suspect." },
-      { word: "Statement", level: "B2", opts: ["คำให้การ / ถ้อยแถลง", "ใบเสร็จ", "แผนที่", "ลายเซ็น"], ans: 0, ex: "Please sign your statement here." },
-      { word: "Determine", level: "B2", opts: ["สงสัย", "กำหนด / ตัดสินใจ", "เลื่อนออกไป", "ปฏิเสธ"], ans: 1, ex: "Facts determine the outcome of the case." },
-      { word: "Discipline", level: "B2", opts: ["ความขี้เกียจ", "วินัย", "โชคช่วย", "อารมณ์"], ans: 1, ex: "Discipline is the key to success." },
-      { word: "Accurate", level: "B2", opts: ["ผิดพลาด", "แม่นยำ / ถูกต้อง", "คลุมเครือ", "รวดเร็ว"], ans: 1, ex: "We need accurate data for grid trading." },
-      { word: "Allocate", level: "C1", opts: ["ยกเลิก", "จัดสรร / แบ่งส่วน", "กู้ยืม", "ซ่อนเร้น"], ans: 1, ex: "Allocate 20% of your fund for emergencies." },
-      { word: "Volatile", level: "C1", opts: ["มั่นคง", "ผันผวนสูง", "ปลอดภัย", "ราคาถูก"], ans: 1, ex: "Crypto markets are very volatile." },
-      { word: "Mitigate", level: "C2", opts: ["เพิ่มความรุนแรง", "บรรเทา / ลดความเสี่ยง", "เพิกเฉย", "ทำลาย"], ans: 1, ex: "Stop-loss helps mitigate financial risk." }
-    ];
+  {
+    "word": "Budget",
+    "level": "A2",
+    "opts": [
+      "งบประมาณ",
+      "กำไร",
+      "การลงทุน",
+      "หนี้สิน"
+    ],
+    "ans": 0,
+    "ex": "We need to plan our monthly budget carefully."
+  },
+  {
+    "word": "Salary",
+    "level": "A2",
+    "opts": [
+      "ภาษี",
+      "เงินเดือน",
+      "ใบเสร็จ",
+      "เงินออม"
+    ],
+    "ans": 1,
+    "ex": "He gets his salary on the last day of the month."
+  },
+  {
+    "word": "Invest",
+    "level": "B1",
+    "opts": [
+      "กู้ยืม",
+      "ลงทุน",
+      "ใช้จ่าย",
+      "ประหยัด"
+    ],
+    "ans": 1,
+    "ex": "It is wise to invest money in stocks and real estate."
+  },
+  {
+    "word": "Meeting",
+    "level": "A1",
+    "opts": [
+      "การประชุม",
+      "การเดินทาง",
+      "การจ้างงาน",
+      "การพักผ่อน"
+    ],
+    "ans": 0,
+    "ex": "I have an important meeting with my boss at 10 AM."
+  },
+  {
+    "word": "Profit",
+    "level": "B1",
+    "opts": [
+      "ขาดทุน",
+      "ราคา",
+      "กำไร",
+      "ต้นทุน"
+    ],
+    "ans": 2,
+    "ex": "Our small business made a good profit this year."
+  },
+  {
+    "word": "Schedule",
+    "level": "B1",
+    "opts": [
+      "ตารางเวลา",
+      "แผนที่",
+      "สัญญา",
+      "ข้อความ"
+    ],
+    "ans": 0,
+    "ex": "Please check your schedule before booking the flight."
+  },
+  {
+    "word": "Prudent",
+    "level": "C1",
+    "opts": [
+      "ใจร้อน",
+      "รอบคอบ",
+      "ฟุ่มเฟือย",
+      "ซับซ้อน"
+    ],
+    "ans": 1,
+    "ex": "Making a prudent financial decision requires deep analysis."
+  },
+  {
+    "word": "Volatile",
+    "level": "C1",
+    "opts": [
+      "มั่นคง",
+      "ผันผวน",
+      "ปลอดภัย",
+      "ถาวร"
+    ],
+    "ans": 1,
+    "ex": "The cryptocurrency market is extremely volatile right now."
+  },
+  {
+    "word": "Recession",
+    "level": "C2",
+    "opts": [
+      "ภาวะเศรษฐกิจตกต่ำ",
+      "การเติบโตทางเศรษฐกิจ",
+      "ภาวะเงินเฟ้อ",
+      "ตลาดกระทิง"
+    ],
+    "ans": 0,
+    "ex": "Many economists fear a global recession next year."
+  },
+  {
+    "word": "Moneylender",
+    "level": "C2",
+    "opts": [
+      "นักลงทุนสถาบัน",
+      "นายทุนเงินกู้",
+      "พนักงานธนาคาร",
+      "ผู้ตรวจสอบบัญชี"
+    ],
+    "ans": 1,
+    "ex": "Borrowing money from an illegal moneylender is dangerous."
+  }
+];
 
     const grammarData = [
-      { q: "She ___ to the police station yesterday.", opts: ["go", "went", "will go"], ans: 1, exp: "ใช้ went (V2) เพราะมีคำว่า yesterday บอกอดีต" },
-      { q: "I ___ English every night.", opts: ["practice", "practiced", "will practice"], ans: 0, exp: "ใช้ V1 (practice) กับกิจวัตรที่ทำเป็นประจำ (every night)" },
-      { q: "We ___ the report tomorrow morning.", opts: ["submit", "submitted", "will submit"], ans: 2, exp: "ใช้ will + V1 สำหรับเหตุการณ์ในอนาคต (tomorrow)" },
-      { q: "He ___ his patrol duty at 8 AM every day.", opts: ["starts", "started", "will start"], ans: 0, exp: "ประธานเอกพจน์ (He) ใน Present Simple กริยาต้องเติม -s (starts)" },
-      { q: "They ___ the suspect near the market last night.", opts: ["arrest", "arrested", "will arrest"], ans: 1, exp: "มีคำว่า last night บอกอดีต จึงใช้ V2 (arrested)" },
-      { q: "Look! The officer ___ to the tourists right now.", opts: ["talks", "talked", "is talking"], ans: 2, exp: "มีคำว่า Look! และ right now บอกเหตุการณ์ที่กำลังเกิดขึ้น ใช้ Present Continuous (is talking)" },
-      { q: "I ___ three case files since this morning.", opts: ["reviewed", "have reviewed", "will review"], ans: 1, exp: "มีคำว่า since this morning (ตั้งแต่เช้าจนถึงตอนนี้) ต้องใช้ Present Perfect (have + V3)" },
-      { q: "While I ___ the report, the phone suddenly rang.", opts: ["wrote", "was writing", "am writing"], ans: 1, exp: "เหตุการณ์ที่กำลังทำค้างอยู่ในอดีต (While) แล้วมีอีกเหตุการณ์แทรกเข้ามา ใช้ Past Continuous (was writing)" },
-      { q: "By the time you arrive tomorrow, we ___ the meeting.", opts: ["finish", "will have finished", "finished"], ans: 1, exp: "มีคำว่า By the time + อนาคต (tomorrow) ใช้ Future Perfect (will have + V3) เพื่อบอกว่าทำเสร็จก่อนเวลานั้น" },
-      { q: "Please call me as soon as the suspect ___ at the station.", opts: ["arrives", "will arrive", "arrived"], ans: 0, exp: "หลังคำเชื่อมเวลา (as soon as, when, before) แม้จะหมายถึงอนาคต ให้ใช้ Present Simple (arrives) ห้ามใช้ will" }
-    ];
+  {
+    "q": "She ___ to the office every morning.",
+    "opts": [
+      "go",
+      "goes",
+      "going"
+    ],
+    "ans": 1,
+    "exp": "She เป็นประธานเอกพจน์ กริยาใน Present Simple จึงต้องเติม -s (goes)"
+  },
+  {
+    "q": "They ___ their project on time yesterday.",
+    "opts": [
+      "finish",
+      "finishes",
+      "finished"
+    ],
+    "ans": 2,
+    "exp": "คำว่า yesterday บ่งบอกอดีต (Past Simple) ใช้ finished กับทุกประธาน"
+  },
+  {
+    "q": "The manager and owner ___ arrived at the meeting.",
+    "opts": [
+      "has",
+      "have",
+      "having"
+    ],
+    "ans": 0,
+    "exp": "สังเกตคำว่า The manager and owner ใช้ Article ตัวเดียว หมายถึงคนเดียวกัน จึงถือเป็นเอกพจน์ ใช้ has"
+  },
+  {
+    "q": "Everybody ___ ready for the investment seminar.",
+    "opts": [
+      "is",
+      "are",
+      "be"
+    ],
+    "ans": 0,
+    "exp": "คำสรรพนามบอกปริมาณ เช่น Everybody, Someone, Nobody ถือเป็นเอกพจน์เสมอ ใช้ is"
+  },
+  {
+    "q": "The books on the desk ___ interesting.",
+    "opts": [
+      "is",
+      "are",
+      "be"
+    ],
+    "ans": 1,
+    "exp": "ประธานที่แท้จริงคือ The books (พหูพจน์) ไม่ใช่ desk คำบุพบท on... เป็นส่วนขยาย"
+  },
+  {
+    "q": "Neither the police officer nor the suspects ___ speaking.",
+    "opts": [
+      "is",
+      "are",
+      "am"
+    ],
+    "ans": 1,
+    "exp": "Neither... nor... ให้ผันกริยาตามประธานตัวที่อยู่ใกล้ที่สุด คือ suspects (พหูพจน์) จึงใช้ are"
+  },
+  {
+    "q": "Ten thousand dollars ___ a lot of money to invest.",
+    "opts": [
+      "is",
+      "are",
+      "be"
+    ],
+    "ans": 0,
+    "exp": "จำนวนเงิน ระยะทาง หรือเวลา แม้รูปเป็นพหูพจน์ แต่ถือเป็นก้อนเดียว (เอกพจน์) ใช้ is"
+  },
+  {
+    "q": "The committee ___ divided in their opinions about the budget.",
+    "opts": [
+      "is",
+      "are",
+      "be"
+    ],
+    "ans": 1,
+    "exp": "Nouns แบบ Collective (เช่น committee) หากสมาชิกมีความเห็นแยกกัน (divided) จะถือเป็นพหูพจน์ ใช้ are"
+  },
+  {
+    "q": "Not only the employees but also the manager ___ responsible for this loss.",
+    "opts": [
+      "is",
+      "are",
+      "were"
+    ],
+    "ans": 0,
+    "exp": "โครงสร้าง Not only... but also... ให้ผันกริยาตามประธานตัวหลัง คือ the manager (เอกพจน์) จึงใช้ is"
+  },
+  {
+    "q": "Each of the investment plans ___ its own risks.",
+    "opts": [
+      "have",
+      "has",
+      "having"
+    ],
+    "ans": 1,
+    "exp": "คำว่า Each of ตามด้วยคำนามพหูพจน์ แต่ประธานหลักคือ Each ซึ่งเป็นเอกพจน์ จึงต้องใช้ has"
+  }
+];
 
     // บทสนทนาจำลอง (Day 2: Helping a Tourist - ไล่ระดับจากง่ายไปยาก)
     const practiceLogData = [
-      { prompt: "ทักทายและถามนักท่องเที่ยวว่า 'มีอะไรให้ผมช่วยไหมครับ?'", opts: ["What do you want?", "Hello, how can I help you?", "You have problem?"], ans: 1, tip: "ใช้ How can I help you? สุภาพและเป็นธรรมชาติที่สุด" },
-      { prompt: "นักท่องเที่ยวบอกว่าหลงทาง คุณถามว่า 'คุณกำลังจะไปที่ไหนครับ?'", opts: ["Where are you going?", "Where you go?", "What place you want?"], ans: 0, tip: "ใช้ Present Continuous (Where are you going?) ถามจุดหมายที่กำลังจะไป" },
-      { prompt: "อธิบายเส้นทางให้ชัดเจนว่า 'เดินตรงไปประมาณ 200 เมตร แล้วเลี้ยวซ้ายตรงสี่แยกนะครับ'", opts: ["Walk straight 200 meters and left at cross.", "Go straight ahead for about 200 meters, then turn left at the intersection.", "Go straight then left at the road."], ans: 1, tip: "ใช้ for about 200 meters และ at the intersection จะสื่อสารได้แม่นยำระดับมืออาชีพ" },
-      { prompt: "นักท่องเที่ยวดูยังกังวล คุณพูดให้เขาสบายใจว่า 'ไม่ต้องกังวลนะครับ เดินตามทางนี้ไปถึงแน่นอน'", opts: ["Don't worry, just follow this way and you'll definitely get there.", "No worry, you walk this road and arrive.", "Please calm down, road is easy."], ans: 0, tip: "you'll definitely get there เป็นสำนวนธรรมชาติที่ช่วยให้คู่สนทนามั่นใจ" },
-      { prompt: "กล่าวปิดท้ายอย่างสุภาพว่า 'หากมีข้อสงสัยเพิ่มเติม สามารถติดต่อเจ้าหน้าที่ได้ตลอดเวลานะครับ'", opts: ["If you have question, ask police anytime.", "Should you need any further assistance, please feel free to contact an officer anytime.", "More problem, tell police okay?"], ans: 1, tip: "Should you need any further assistance... เป็นประโยคสุภาพระดับทางการที่ใช้ในงานบริการและงานตำรวจได้ดีมาก" }
-    ];
+  {
+    "prompt": "ทักทายเพื่อนร่วมงานในตอนเช้าและถามว่าเป็นอย่างไรบ้าง",
+    "opts": [
+      "Good morning! How are you doing today?",
+      "Goodbye! See you tomorrow.",
+      "What is your salary?"
+    ],
+    "ans": 0,
+    "tip": "ใช้ประโยค 'Good morning! How are you doing today?' เพื่อทักทายยามเช้าอย่างเป็นกันเอง"
+  },
+  {
+    "prompt": "สอบถามเวลาเริ่มประชุมงาน",
+    "opts": [
+      "Where is the coffee shop?",
+      "What time does the meeting start?",
+      "Who are you?"
+    ],
+    "ans": 1,
+    "tip": "การถามเวลาเริ่มประชุมใช้ 'What time does the meeting start?'"
+  },
+  {
+    "prompt": "พูดคุยกับตำรวจเมื่อไปแจ้งความเรื่องเอกสารหายที่โรงพัก",
+    "opts": [
+      "I want to buy a new car.",
+      "I would like to report a missing document, officer.",
+      "How much is this investment?"
+    ],
+    "ans": 1,
+    "tip": "การแจ้งความกับเจ้าหน้าที่ตำรวจใช้ 'I would like to report a missing document, officer.'"
+  },
+  {
+    "prompt": "ปรึกษาเพื่อนร่วมงานเกี่ยวกับการกระจายความเสี่ยงในการลงทุน",
+    "opts": [
+      "We should diversify our investment portfolio to minimize risks.",
+      "Let us spend all money on food.",
+      "Why do you sleep all day?"
+    ],
+    "ans": 0,
+    "tip": "การพูดถึงการกระจายความเสี่ยงใช้คำว่า 'diversify our investment portfolio'"
+  },
+  {
+    "prompt": "สอบถามรายละเอียดเพิ่มเติมจากเจ้าหน้าที่ตำรวจเกี่ยวกับคดีฉ้อโกงออนไลน์",
+    "opts": [
+      "Could you please update me on the progress of this online scam case?",
+      "Do you like playing football?",
+      "What is for lunch today?"
+    ],
+    "ans": 0,
+    "tip": "การถามความคืบหน้าคดีอย่างสุภาพใช้ 'Could you please update me on the progress of...'"
+  }
+];
 
     let stage = 1, qIdx = 0, vocabScore = 0, grammarScore = 0, practiceScore = 0;
 
@@ -163,13 +408,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: Tenses (Present / Past / Future) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 3. Subject-Verb Agreement • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          • <b>Present Simple (V1 / V-s)</b> = กิจวัตรประจำวัน หรือความจริงทั่วไป (<code>every day</code>, <code>usually</code>)<br>
-          • <b>Present Continuous (is/am/are + V-ing)</b> = กำลังทำอยู่ตอนนี้ (<code>right now</code>, <code>Look!</code>)<br>
-          • <b>Past Simple (V2)</b> = เหตุการณ์ในอดีตที่จบไปแล้ว (<code>yesterday</code>, <code>last night</code>)<br>
-          • <b>Future Simple (will + V1)</b> = เหตุการณ์ในอนาคต (<code>tomorrow</code>, <code>next month</code>)
+          <b>Subject-Verb Agreement</b> คือ กฎการใช้กริยาให้สอดคล้องกับประธานในประโยค<br><br>1. <b>ประธานเอกพจน์</b> (คนเดียว, สิ่งเดียว, นับไม่ได้ เช่น He, She, It, John) ต้องใช้กริยาเอกพจน์ (เติม <code>-s</code> หรือ <code>-es</code> สำหรับ Present Simple)<br><i>ตัวอย่าง:</i> <code>He works hard.</code><br><br>2. <b>ประธานพหูพจน์</b> (หลายคน, หลายสิ่ง เช่น They, We, You, John and Mary) ต้องใช้กริยาพหูพจน์ (รูปปกติ ไม่เติม <code>-s</code>)<br><i>ตัวอย่าง:</i> <code>They work hard.</code><br><br>3. <b>คำเชื่อม เช่น together with, as well as</b> กริยาจะผันตามประธานตัวหน้าเสมอ
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -250,14 +492,14 @@
       const max = vocabData.length + grammarData.length + practiceLogData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 2 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 3 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Practice Log: <b>${practiceScore}/${practiceLogData.length}</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
             <b>🎯 ก้าวต่อไป (Day 3):</b><br>
             ระบบอัตโนมัติจะสร้างบทเรียน Day 3 ให้ในวันพรุ่งนี้ พร้อมคำศัพท์ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิมครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 2 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 3 อีกรอบ</button>
         </div>
       `;
     }
