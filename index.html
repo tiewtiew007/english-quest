@@ -46,13 +46,13 @@
   <div class="app">
     <div class="header">
       <h1>🎮 English Quest — Day 3</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (3. Subject-Verb Agreement) → ด่าน 3: Practice Log → สรุปผล</p>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (3. Subject-Verb Agreement) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
       <div id="pill-1" class="stage-pill active">1. คำศัพท์</div>
       <div id="pill-2" class="stage-pill">2. Grammar</div>
-      <div id="pill-3" class="stage-pill">3. Practice Log</div>
+      <div id="pill-3" class="stage-pill">3. Conversation</div>
       <div id="pill-4" class="stage-pill">4. สรุปผล</div>
     </div>
 
@@ -60,135 +60,158 @@
   </div>
 
   <script>
+    let preferredVoice = null;
+    function loadNativeVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const priority = [
+        v => /Google US English/i.test(v.name),
+        v => /Microsoft (Aria|Guy|Jenny|Ryan) Online/i.test(v.name),
+        v => /Samantha|Daniel|Alex|Karen/i.test(v.name),
+        v => v.lang === 'en-US' && !v.localService,
+        v => v.lang === 'en-US',
+        v => v.lang.startsWith('en-')
+      ];
+      for (const fn of priority) {
+        const found = voices.find(fn);
+        if (found) { preferredVoice = found; break; }
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadNativeVoice();
+      window.speechSynthesis.onvoiceschanged = loadNativeVoice;
+    }
+
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
+      if (preferredVoice) u.voice = preferredVoice;
+      u.lang = preferredVoice?.lang || 'en-US';
       u.rate = 0.92;
       window.speechSynthesis.speak(u);
     }
 
     const vocabData = [
   {
-    "word": "Budget",
-    "level": "A2",
-    "opts": [
-      "งบประมาณ",
-      "กำไร",
-      "การลงทุน",
-      "หนี้สิน"
-    ],
-    "ans": 0,
-    "ex": "We need to plan our monthly budget carefully."
-  },
-  {
-    "word": "Salary",
-    "level": "A2",
-    "opts": [
-      "ภาษี",
-      "เงินเดือน",
-      "ใบเสร็จ",
-      "เงินออม"
-    ],
-    "ans": 1,
-    "ex": "He gets his salary on the last day of the month."
-  },
-  {
-    "word": "Invest",
-    "level": "B1",
-    "opts": [
-      "กู้ยืม",
-      "ลงทุน",
-      "ใช้จ่าย",
-      "ประหยัด"
-    ],
-    "ans": 1,
-    "ex": "It is wise to invest money in stocks and real estate."
-  },
-  {
-    "word": "Meeting",
-    "level": "A1",
-    "opts": [
-      "การประชุม",
-      "การเดินทาง",
-      "การจ้างงาน",
-      "การพักผ่อน"
-    ],
-    "ans": 0,
-    "ex": "I have an important meeting with my boss at 10 AM."
-  },
-  {
-    "word": "Profit",
-    "level": "B1",
-    "opts": [
-      "ขาดทุน",
-      "ราคา",
-      "กำไร",
-      "ต้นทุน"
-    ],
-    "ans": 2,
-    "ex": "Our small business made a good profit this year."
-  },
-  {
     "word": "Schedule",
-    "level": "B1",
+    "level": "A2",
     "opts": [
       "ตารางเวลา",
+      "กระเป๋าสตางค์",
       "แผนที่",
-      "สัญญา",
-      "ข้อความ"
+      "ใบเสร็จ"
     ],
     "ans": 0,
-    "ex": "Please check your schedule before booking the flight."
+    "ex": "I have a busy schedule this week."
   },
   {
-    "word": "Prudent",
-    "level": "C1",
+    "word": "Purchase",
+    "level": "B1",
     "opts": [
-      "ใจร้อน",
-      "รอบคอบ",
-      "ฟุ่มเฟือย",
+      "คืนสินค้า",
+      "ซื้อ",
+      "ยืม",
+      "ซ่อมแซม"
+    ],
+    "ans": 1,
+    "ex": "You can purchase tickets online."
+  },
+  {
+    "word": "Convenient",
+    "level": "B1",
+    "opts": [
+      "อันตราย",
+      "สะดวกสบาย",
+      "ราคาแพง",
       "ซับซ้อน"
     ],
     "ans": 1,
-    "ex": "Making a prudent financial decision requires deep analysis."
+    "ex": "The skytrain is very convenient."
   },
   {
-    "word": "Volatile",
+    "word": "Recommend",
+    "level": "B1",
+    "opts": [
+      "ปฏิเสธ",
+      "แนะนำ",
+      "ลืม",
+      "สงสัย"
+    ],
+    "ans": 1,
+    "ex": "Can you recommend a good restaurant?"
+  },
+  {
+    "word": "Essential",
+    "level": "B2",
+    "opts": [
+      "ไม่จำเป็น",
+      "จำเป็นอย่างยิ่ง",
+      "ชั่วคราว",
+      "ส่วนตัว"
+    ],
+    "ans": 1,
+    "ex": "Water is essential for life."
+  },
+  {
+    "word": "Accurate",
+    "level": "B2",
+    "opts": [
+      "ผิดพลาด",
+      "แม่นยำ / ถูกต้อง",
+      "คลุมเครือ",
+      "รวดเร็ว"
+    ],
+    "ans": 1,
+    "ex": "Please check if the information is accurate."
+  },
+  {
+    "word": "Substantial",
     "level": "C1",
     "opts": [
-      "มั่นคง",
-      "ผันผวน",
-      "ปลอดภัย",
-      "ถาวร"
+      "เล็กน้อย",
+      "มาก / สำคัญอย่างยิ่ง",
+      "ว่างเปล่า",
+      "ชั่วคราว"
     ],
     "ans": 1,
-    "ex": "The cryptocurrency market is extremely volatile right now."
+    "ex": "She made a substantial improvement in English."
   },
   {
-    "word": "Recession",
-    "level": "C2",
+    "word": "Inevitable",
+    "level": "C1",
     "opts": [
-      "ภาวะเศรษฐกิจตกต่ำ",
-      "การเติบโตทางเศรษฐกิจ",
-      "ภาวะเงินเฟ้อ",
-      "ตลาดกระทิง"
-    ],
-    "ans": 0,
-    "ex": "Many economists fear a global recession next year."
-  },
-  {
-    "word": "Moneylender",
-    "level": "C2",
-    "opts": [
-      "นักลงทุนสถาบัน",
-      "นายทุนเงินกู้",
-      "พนักงานธนาคาร",
-      "ผู้ตรวจสอบบัญชี"
+      "หลีกเลี่ยงได้",
+      "หลีกเลี่ยงไม่ได้",
+      "ไม่แน่นอน",
+      "น่าเบื่อ"
     ],
     "ans": 1,
-    "ex": "Borrowing money from an illegal moneylender is dangerous."
+    "ex": "Change is an inevitable part of life."
+  },
+  {
+    "word": "Ambiguous",
+    "level": "C2",
+    "opts": [
+      "ชัดเจน",
+      "กำกวม / ไม่ชัดเจน",
+      "เรียบง่าย",
+      "ตรงไปตรงมา"
+    ],
+    "ans": 1,
+    "ex": "His answer was rather ambiguous."
+  },
+  {
+    "word": "Pragmatic",
+    "level": "C2",
+    "opts": [
+      "เพ้อฝัน",
+      "เน้นการปฏิบัติจริง",
+      "อารมณ์ร้อน",
+      "ลังเล"
+    ],
+    "ans": 1,
+    "ex": "We need a pragmatic approach to solve this."
   }
 ];
 
@@ -201,7 +224,9 @@
       "going"
     ],
     "ans": 1,
-    "exp": "She เป็นประธานเอกพจน์ กริยาใน Present Simple จึงต้องเติม -s (goes)"
+    "th": "เธอไปที่สำนักงานทุกเช้า",
+    "exp": "ประธานคือ She (เอกพจน์บุรุษที่ 3) และมีคำว่า every morning บอกกิจวัตรประจำวัน (Present Simple) กริยาจึงต้องเติม -es เป็น goes ส่วน go ใช้กับพหูพจน์/I/You และ going ขาดกริยาช่วย",
+    "vocab_notes": "office = สำนักงาน, every morning = ทุกเช้า"
   },
   {
     "q": "They ___ their project on time yesterday.",
@@ -211,7 +236,9 @@
       "finished"
     ],
     "ans": 2,
-    "exp": "คำว่า yesterday บ่งบอกอดีต (Past Simple) ใช้ finished กับทุกประธาน"
+    "th": "พวกเขาทำโปรเจกต์เสร็จตรงเวลาเมื่อวานนี้",
+    "exp": "มีคำว่า yesterday บอกเวลาในอดีตชัดเจน ต้องใช้ Past Simple (V2) คือ finished ส่วน finish/finishes เป็นรูปปัจจุบัน",
+    "vocab_notes": "project = โครงการ/โปรเจกต์, on time = ตรงเวลา"
   },
   {
     "q": "The manager and owner ___ arrived at the meeting.",
@@ -221,7 +248,9 @@
       "having"
     ],
     "ans": 0,
-    "exp": "สังเกตคำว่า The manager and owner ใช้ Article ตัวเดียว หมายถึงคนเดียวกัน จึงถือเป็นเอกพจน์ ใช้ has"
+    "th": "ผู้จัดการและเจ้าของ (คนเดียวกัน) ได้มาถึงที่ประชุมแล้ว",
+    "exp": "สังเกตว่าใช้ Article \"The\" เพียงตัวเดียวหน้า manager and owner แปลว่าผู้จัดการกับเจ้าของคือคนเดียวกัน จึงเป็นประธานเอกพจน์ ใช้ has + V3 (arrived)",
+    "vocab_notes": "manager = ผู้จัดการ, owner = เจ้าของ, arrive = มาถึง"
   },
   {
     "q": "Everybody ___ ready for the investment seminar.",
@@ -231,7 +260,9 @@
       "be"
     ],
     "ans": 0,
-    "exp": "คำสรรพนามบอกปริมาณ เช่น Everybody, Someone, Nobody ถือเป็นเอกพจน์เสมอ ใช้ is"
+    "th": "ทุกคนพร้อมสำหรับการสัมมนาเรื่องการลงทุนแล้ว",
+    "exp": "คำสรรพนามไม่ชี้เฉพาะ (Indefinite Pronouns) เช่น Everybody, Everyone, Someone, Nobody ถือเป็นเอกพจน์เสมอ แม้ความหมายจะดูหลายคน จึงต้องใช้ is",
+    "vocab_notes": "everybody = ทุกคน, seminar = การสัมมนา"
   },
   {
     "q": "The books on the desk ___ interesting.",
@@ -241,7 +272,9 @@
       "be"
     ],
     "ans": 1,
-    "exp": "ประธานที่แท้จริงคือ The books (พหูพจน์) ไม่ใช่ desk คำบุพบท on... เป็นส่วนขยาย"
+    "th": "หนังสือหลายเล่มที่อยู่บนโต๊ะนั้นน่าสนใจ",
+    "exp": "ประธานหลักของประโยคคือ The books (พหูพจน์) ส่วน \"on the desk\" เป็นเพียงวลีขยายสถานที่ กริยาจึงต้องผันตาม books ใช้ are",
+    "vocab_notes": "desk = โต๊ะทำงาน, interesting = น่าสนใจ"
   },
   {
     "q": "Neither the police officer nor the suspects ___ speaking.",
@@ -251,101 +284,101 @@
       "am"
     ],
     "ans": 1,
-    "exp": "Neither... nor... ให้ผันกริยาตามประธานตัวที่อยู่ใกล้ที่สุด คือ suspects (พหูพจน์) จึงใช้ are"
+    "th": "ทั้งเจ้าหน้าที่ตำรวจและผู้ต้องสงสัยต่างก็ไม่ได้กำลังพูดอยู่",
+    "exp": "โครงสร้าง Neither A nor B ให้ผันกริยาตามประธานตัวที่อยู่ใกล้กริยามากที่สุด (ตัวหลัง) ในที่นี้คือ the suspects (พหูพจน์) จึงใช้ are",
+    "vocab_notes": "neither...nor = ไม่ทั้ง...และ..., suspect = ผู้ต้องสงสัย"
   },
   {
     "q": "Ten thousand dollars ___ a lot of money to invest.",
     "opts": [
       "is",
       "are",
-      "be"
-    ],
-    "ans": 0,
-    "exp": "จำนวนเงิน ระยะทาง หรือเวลา แม้รูปเป็นพหูพจน์ แต่ถือเป็นก้อนเดียว (เอกพจน์) ใช้ is"
-  },
-  {
-    "q": "The committee ___ divided in their opinions about the budget.",
-    "opts": [
-      "is",
-      "are",
-      "be"
-    ],
-    "ans": 1,
-    "exp": "Nouns แบบ Collective (เช่น committee) หากสมาชิกมีความเห็นแยกกัน (divided) จะถือเป็นพหูพจน์ ใช้ are"
-  },
-  {
-    "q": "Not only the employees but also the manager ___ responsible for this loss.",
-    "opts": [
-      "is",
-      "are",
       "were"
     ],
     "ans": 0,
-    "exp": "โครงสร้าง Not only... but also... ให้ผันกริยาตามประธานตัวหลัง คือ the manager (เอกพจน์) จึงใช้ is"
+    "th": "เงินจำนวนหนึ่งหมื่นดอลลาร์ถือเป็นเงินจำนวนมากสำหรับการลงทุน",
+    "exp": "จำนวนเงิน ระยะทาง เวลา หรือน้ำหนัก เมื่อพูดถึงเป็นยอดรวมก้อนเดียว ถือเป็นเอกพจน์เสมอ จึงใช้ is (ไม่ใช่ are)",
+    "vocab_notes": "thousand = พัน, invest = ลงทุน"
   },
   {
-    "q": "Each of the investment plans ___ its own risks.",
+    "q": "The number of participants in the course ___ increasing.",
     "opts": [
-      "have",
+      "is",
+      "are",
+      "have"
+    ],
+    "ans": 0,
+    "th": "จำนวนของผู้เข้าร่วมในคอร์สนี้กำลังเพิ่มขึ้น",
+    "exp": "โครงสร้าง \"The number of + นามพหูพจน์\" แปลว่า \"จำนวนของ...\" เน้นที่คำว่าจำนวน จึงถือเป็นเอกพจน์ ใช้ is (ต่างจาก A number of ที่แปลว่า หลาย... ซึ่งใช้พหูพจน์)",
+    "vocab_notes": "participant = ผู้เข้าร่วม, increasing = กำลังเพิ่มขึ้น"
+  },
+  {
+    "q": "Each of the students ___ a different learning style.",
+    "opts": [
       "has",
-      "having"
+      "have",
+      "are having"
+    ],
+    "ans": 0,
+    "th": "นักเรียนแต่ละคนมีรูปแบบการเรียนรู้ที่แตกต่างกัน",
+    "exp": "คำว่า Each of + นามพหูพจน์ ประธานที่แท้จริงคือ Each (แต่ละคน) ซึ่งถือเป็นเอกพจน์เสมอ กริยาจึงต้องใช้ has",
+    "vocab_notes": "each = แต่ละ, learning style = รูปแบบการเรียนรู้"
+  },
+  {
+    "q": "Not only the CEO but also the employees ___ satisfied with the results.",
+    "opts": [
+      "was",
+      "were",
+      "is"
     ],
     "ans": 1,
-    "exp": "คำว่า Each of ตามด้วยคำนามพหูพจน์ แต่ประธานหลักคือ Each ซึ่งเป็นเอกพจน์ จึงต้องใช้ has"
+    "th": "ไม่เพียงแต่ซีอีโอเท่านั้น แต่พนักงานทุกคนก็พึงพอใจกับผลลัพธ์ด้วย",
+    "exp": "โครงสร้าง Not only A but also B ให้ผันกริยาตามประธานตัวหลัง (ใกล้กริยาที่สุด) คือ the employees (พหูพจน์) จึงใช้ were",
+    "vocab_notes": "employee = พนักงาน, satisfied = พึงพอใจ, result = ผลลัพธ์"
   }
 ];
 
     // บทสนทนาจำลอง (Day 2: Helping a Tourist - ไล่ระดับจากง่ายไปยาก)
-    const practiceLogData = [
+    const conversationData = [
   {
-    "prompt": "ทักทายเพื่อนร่วมงานในตอนเช้าและถามว่าเป็นอย่างไรบ้าง",
-    "opts": [
-      "Good morning! How are you doing today?",
-      "Goodbye! See you tomorrow.",
-      "What is your salary?"
-    ],
-    "ans": 0,
-    "tip": "ใช้ประโยค 'Good morning! How are you doing today?' เพื่อทักทายยามเช้าอย่างเป็นกันเอง"
+    "en": "What time do you usually wake up?",
+    "th": "คุณมักจะตื่นนอนเวลากี่โมง"
   },
   {
-    "prompt": "สอบถามเวลาเริ่มประชุมงาน",
-    "opts": [
-      "Where is the coffee shop?",
-      "What time does the meeting start?",
-      "Who are you?"
-    ],
-    "ans": 1,
-    "tip": "การถามเวลาเริ่มประชุมใช้ 'What time does the meeting start?'"
+    "en": "Do you always make your bed in the morning?",
+    "th": "คุณเก็บที่นอนในตอนเช้าเป็นประจำไหม"
   },
   {
-    "prompt": "พูดคุยกับตำรวจเมื่อไปแจ้งความเรื่องเอกสารหายที่โรงพัก",
-    "opts": [
-      "I want to buy a new car.",
-      "I would like to report a missing document, officer.",
-      "How much is this investment?"
-    ],
-    "ans": 1,
-    "tip": "การแจ้งความกับเจ้าหน้าที่ตำรวจใช้ 'I would like to report a missing document, officer.'"
+    "en": "I normally have cereal and scrambled eggs for breakfast.",
+    "th": "ฉันมักจะทานซีเรียลและไข่คนเป็นอาหารเช้า"
   },
   {
-    "prompt": "ปรึกษาเพื่อนร่วมงานเกี่ยวกับการกระจายความเสี่ยงในการลงทุน",
-    "opts": [
-      "We should diversify our investment portfolio to minimize risks.",
-      "Let us spend all money on food.",
-      "Why do you sleep all day?"
-    ],
-    "ans": 0,
-    "tip": "การพูดถึงการกระจายความเสี่ยงใช้คำว่า 'diversify our investment portfolio'"
+    "en": "My uncle goes jogging every morning.",
+    "th": "ลุงของฉันไปวิ่งจ็อกกิงทุกเช้า"
   },
   {
-    "prompt": "สอบถามรายละเอียดเพิ่มเติมจากเจ้าหน้าที่ตำรวจเกี่ยวกับคดีฉ้อโกงออนไลน์",
-    "opts": [
-      "Could you please update me on the progress of this online scam case?",
-      "Do you like playing football?",
-      "What is for lunch today?"
-    ],
-    "ans": 0,
-    "tip": "การถามความคืบหน้าคดีอย่างสุภาพใช้ 'Could you please update me on the progress of...'"
+    "en": "Melody goes to the gym after work every day.",
+    "th": "เมโลดี้ไปฟิตเนสหลังเลิกงานทุกวัน"
+  },
+  {
+    "en": "We go to Bondi Beach every summer.",
+    "th": "พวกเราไปหาดบอนไดทุกหน้าร้อน"
+  },
+  {
+    "en": "Leo visits his grandparents in the countryside every Christmas.",
+    "th": "ลีโอไปเยี่ยมปู่ย่า/ตายายของเขาแถวชนบททุกวันคริสต์มาส"
+  },
+  {
+    "en": "I usually get off work at 6:30 p.m.",
+    "th": "ฉันมักจะเลิกงานเวลา 6 โมงครึ่ง"
+  },
+  {
+    "en": "I often hang out with my friends on weekends.",
+    "th": "ฉันไปเที่ยวกับเพื่อน ๆ ในวันหยุดสุดสัปดาห์บ่อย ๆ"
+  },
+  {
+    "en": "I try to practice speaking English for at least 15 minutes before bed.",
+    "th": "ฉันพยายามฝึกพูดภาษาอังกฤษอย่างน้อย 15 นาทีก่อนนอน"
   }
 ];
 
@@ -435,71 +468,69 @@
       const fb = document.getElementById("gfb");
       fb.style.display = "block";
       fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
-      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><br><span style="color:var(--muted)">${item.exp}</span>`;
+      fb.innerHTML = `
+        <b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b>
+        ${item.th ? `<div style="margin-top:8px;"><b>แปลประโยค:</b> ${item.th}</div>` : ""}
+        <div style="margin-top:6px;color:var(--muted)"><b>คำอธิบายละเอียด:</b> ${item.exp}</div>
+        ${item.vocab_notes ? `<div style="margin-top:6px;color:var(--accent)"><b>คำศัพท์สำคัญ:</b> ${item.vocab_notes}</div>` : ""}
+      `;
       document.getElementById("gnextBtn").style.display = "block";
     }
 
     function nextGrammar() {
       qIdx++;
       if (qIdx < grammarData.length) renderGrammar();
-      else { stage = 3; qIdx = 0; renderPractice(); }
+      else { stage = 3; qIdx = 0; renderConversation(); }
     }
 
-    function renderPractice() {
-      updatePills();
-      const item = practiceLogData[qIdx];
-      const pct = Math.round((qIdx / practiceLogData.length) * 100);
-      document.getElementById("screen").innerHTML = `
-        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 3 • ทบทวนจาก Practice_Log.md • ข้อ ${qIdx + 1}/${practiceLogData.length}</span>
-        <div style="font-size:1.15rem; font-weight:700; margin-bottom:14px;">เลือกประโยคที่พูดได้เป็นธรรมชาติที่สุด:<br><span style="color:var(--accent)">${item.prompt}</span></div>
-        <div class="options">
-          ${item.opts.map((o, i) => `<button class="opt" id="popt-${i}" onclick="answerPractice(${i})"><span style="color:var(--accent);font-weight:700">[${["A","S","D","F"][i]}]</span> ${o}</button>`).join("")}
-        </div>
-        <div id="pfb" class="feedback"></div>
-        <button id="pnextBtn" class="btn" style="display:none" onclick="nextPractice()">${qIdx + 1 < practiceLogData.length ? "ข้อต่อไป (Spacebar) →" : "ผ่านด่าน 3! ดูสรุปคะแนน (Spacebar) →"}</button>
-      `;
-    }
-
-    function answerPractice(choice) {
-      const item = practiceLogData[qIdx];
-      const isOk = choice === item.ans;
-      if (isOk) practiceScore++;
-      item.opts.forEach((_, i) => {
-        const b = document.getElementById(`popt-${i}`);
-        b.disabled = true;
-        if (i === item.ans) b.classList.add("correct");
-        else if (i === choice) b.classList.add("wrong");
+    function speakAllConversation() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      conversationData.forEach((item) => {
+        const u = new SpeechSynthesisUtterance(item.en);
+        if (preferredVoice) u.voice = preferredVoice;
+        u.lang = preferredVoice?.lang || 'en-US';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
       });
-      const ansText = item.opts[item.ans];
-      const fb = document.getElementById("pfb");
-      fb.style.display = "block";
-      fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
-      fb.innerHTML = `<b>${isOk ? "✅ เยี่ยมมาก!" : "❌ ลองจำประโยคนี้ไว้นะครับ"}</b> <b>${ansText}</b> <button class="speak-btn" style="margin-left:6px;padding:2px 8px;font-size:.8rem" onclick="speak('${ansText.replace(/'/g, "\\'")}')">🔊 ฝึกพูดตาม</button><br><span style="color:var(--muted)">Tip: ${item.tip}</span>`;
-      speak(ansText);
-      document.getElementById("pnextBtn").style.display = "block";
     }
 
-    function nextPractice() {
-      qIdx++;
-      if (qIdx < practiceLogData.length) renderPractice();
-      else { stage = 4; renderSummary(); }
+    function renderConversation() {
+      updatePills();
+      document.getElementById("screen").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <span class="badge" style="margin:0;">ด่าน 3 • Conversation (${conversationData.length} ประโยคใช้จริง • Native Audio)</span>
+          <button class="speak-btn" onclick="speakAllConversation()">🔊 ฟังทั้งหมด</button>
+        </div>
+        <div style="display:grid;gap:10px;">
+          ${conversationData.map((item, i) => `
+            <div class="lesson-box" style="margin:0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="font-weight:700;font-size:1rem;">${i + 1}. ${item.en}</div>
+                <div style="color:var(--muted);font-size:.9rem;margin-top:4px;">${item.th}</div>
+              </div>
+              <button class="speak-btn" style="flex-shrink:0;" onclick="speak('${item.en.replace(/'/g, "\\'")}')">🔊 ฟัง</button>
+            </div>
+          `).join("")}
+        </div>
+        <button id="cnextBtn" class="btn" onclick="stage=4;renderSummary()">ฝึกครบ 10 ประโยคแล้ว! ดูสรุปผล (Spacebar) →</button>
+      `;
     }
 
     function renderSummary() {
       updatePills();
-      const total = vocabScore + grammarScore + practiceScore;
-      const max = vocabData.length + grammarData.length + practiceLogData.length;
+      const total = vocabScore + grammarScore;
+      const max = vocabData.length + grammarData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
           <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 3 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
-          <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Practice Log: <b>${practiceScore}/${practiceLogData.length}</b></p>
+          <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>${conversationData.length} ประโยค</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
-            <b>🎯 ก้าวต่อไป (Day 3):</b><br>
-            ระบบอัตโนมัติจะสร้างบทเรียน Day 3 ให้ในวันพรุ่งนี้ พร้อมคำศัพท์ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิมครับ!
+            <b>🎯 ก้าวต่อไป (Day 4):</b><br>
+            ระบบอัตโนมัติจะสร้างบทเรียน Day 4 ให้ในวันพรุ่งนี้ พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar เรื่องใหม่ที่ไม่ซ้ำเดิม + Conversation 10 ประโยคครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;practiceScore=0;renderVocab()">🔄 เล่น Day 3 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 3 อีกรอบ</button>
         </div>
       `;
     }
@@ -507,8 +538,8 @@
     // คีย์ลัดแป้นพิมพ์: A/S/D/F (หรือ ฟ/ห/ก/ด) เลือกคำตอบ, E (หรือ ำ) ฟังเสียง, Spacebar ไปข้อต่อไป
     document.addEventListener("keydown", (e) => {
       const codeMap = { KeyA: 0, KeyS: 1, KeyD: 2, KeyF: 3 };
-      const prefix = stage === 1 ? "opt-" : stage === 2 ? "gopt-" : stage === 3 ? "popt-" : null;
-      const nextId = stage === 1 ? "nextBtn" : stage === 2 ? "gnextBtn" : stage === 3 ? "pnextBtn" : null;
+      const prefix = stage === 1 ? "opt-" : stage === 2 ? "gopt-" : null;
+      const nextId = stage === 1 ? "nextBtn" : stage === 2 ? "gnextBtn" : stage === 3 ? "cnextBtn" : null;
 
       if (prefix && e.code in codeMap) {
         const btn = document.getElementById(prefix + codeMap[e.code]);
@@ -517,9 +548,6 @@
         if (stage === 1 && vocabData[qIdx]) {
           const answered = document.getElementById("nextBtn")?.style.display !== "none";
           speak(answered ? vocabData[qIdx].ex : vocabData[qIdx].word);
-        } else if (stage === 3 && practiceLogData[qIdx]) {
-          const answered = document.getElementById("pnextBtn")?.style.display !== "none";
-          if (answered) speak(practiceLogData[qIdx].opts[practiceLogData[qIdx].ans]);
         }
       } else if (e.code === "Space" && nextId) {
         const nbtn = document.getElementById(nextId);
