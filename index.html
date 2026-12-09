@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 6</title>
+  <title>English Quest — Day 7</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 6</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (6. Adjectives vs. Adverbs) → ด่าน 3: Conversation (10) → สรุปผล</p>
+      <h1>🎮 English Quest — Day 7</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (7. Modals (can, could, should, must, would)) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -85,83 +85,83 @@
 
     const vocabData = [
   {
-    "word": "family",
+    "word": "always",
     "level": "A1",
     "opts": [
-      "ครอบครัว",
-      "เพื่อน",
-      "โรงเรียน",
-      "บ้าน"
-    ],
-    "ans": 0,
-    "ex": "I love my family very much."
-  },
-  {
-    "word": "brother",
-    "level": "A1",
-    "opts": [
-      "น้องสาว",
-      "พี่ชายหรือน้องชาย",
-      "พ่อ",
-      "แม่"
+      "ไม่เคย",
+      "เสมอ",
+      "บางครั้ง",
+      "หายาก"
     ],
     "ans": 1,
-    "ex": "My brother plays football every weekend."
+    "ex": "I always drink coffee in the morning."
   },
   {
-    "word": "happy",
+    "word": "friend",
     "level": "A1",
     "opts": [
-      "เศร้า",
-      "โกรธ",
-      "มีความสุข",
+      "ศัตรู",
+      "เพื่อน",
+      "ครอบครัว",
+      "เพื่อนบ้าน"
+    ],
+    "ans": 1,
+    "ex": "She is my best friend."
+  },
+  {
+    "word": "hungry",
+    "level": "A2",
+    "opts": [
+      "หิว",
+      "อิ่ม",
+      "กระหาย",
       "เหนื่อย"
     ],
-    "ans": 2,
-    "ex": "They look happy together."
+    "ans": 0,
+    "ex": "I am hungry, let's eat lunch."
   },
   {
-    "word": "quickly",
+    "word": "weather",
     "level": "A2",
     "opts": [
-      "อย่างช้าๆ",
-      "อย่างรวดเร็ว",
-      "อย่างเงียบๆ",
-      "อย่างระมัดระวัง"
+      "เวลา",
+      "สภาพอากาศ",
+      "การเดินทาง",
+      "สุขภาพ"
     ],
     "ans": 1,
-    "ex": "She walked quickly to catch the bus."
+    "ex": "The weather is very nice today."
   },
   {
-    "word": "careful",
-    "level": "A2",
-    "opts": [
-      "ประมาท",
-      "รอบคอบ ระมัดระวัง",
-      "อันตราย",
-      "รวดเร็ว"
-    ],
-    "ans": 1,
-    "ex": "Be careful when you cross the road."
-  },
-  {
-    "word": "fluent",
+    "word": "decide",
     "level": "B1",
     "opts": [
-      "พูดคล่องแคล่ว",
-      "ติดขัด",
-      "เงียบ",
-      "เสียงดัง"
+      "ตัดสินใจ",
+      "ปฏิเสธ",
+      "ยอมรับ",
+      "ลืม"
     ],
     "ans": 0,
-    "ex": "He is fluent in English."
+    "ex": "He needs to decide what to do next."
+  },
+  {
+    "word": "experience",
+    "level": "B2",
+    "opts": [
+      "การทดลอง",
+      "ประสบการณ์",
+      "ราคา",
+      "ความคาดหวัง"
+    ],
+    "ans": 1,
+    "ex": "She has a lot of experience in teaching."
   },
   {
     "word": "ubiquitous",
     "level": "C1",
     "opts": [
       "หายาก",
-      "มีอยู่ทั่วไป ทุกหนทุกแห่ง",
+      "มีอยู่ทั่วไป",
       "อันตราย",
       "มีประโยชน์"
     ],
@@ -169,227 +169,227 @@
     "ex": "Smartphones have become ubiquitous in modern society."
   },
   {
-    "word": "ephemeral",
+    "word": "pragmatic",
     "level": "C1",
     "opts": [
-      "ถาวร",
-      "ชั่วคราว มีอายุสั้น",
-      "สำคัญ",
-      "ลึกลับ"
-    ],
-    "ans": 1,
-    "ex": "Fame in the digital age can be quite ephemeral."
-  },
-  {
-    "word": "mitigate",
-    "level": "C1",
-    "opts": [
-      "บรรเทา ทำให้เบาลง",
-      "ทำให้แย่ลง",
-      "สร้างขึ้นใหม่",
-      "ทำลาย"
+      "ที่เน้นการปฏิบัติจริง",
+      "เพ้อฝัน",
+      "ซับซ้อน",
+      "มีความสุข"
     ],
     "ans": 0,
-    "ex": "The company took steps to mitigate the risks."
+    "ex": "We need a pragmatic approach to solve this problem."
   },
   {
-    "word": "pulchritude",
+    "word": "obfuscate",
     "level": "C2",
     "opts": [
-      "ความน่าเกลียด",
-      "ความฉลาด",
-      "ความงาม",
-      "ความเศร้า"
+      "ทำให้ชัดเจน",
+      "ทำให้สับสนมืดมน",
+      "เปิดเผย",
+      "สนับสนุน"
     ],
-    "ans": 2,
-    "ex": "The artist tried to capture the pulchritude of the landscape."
+    "ans": 1,
+    "ex": "The politician tried to obfuscate the real issue."
+  },
+  {
+    "word": "recalcitrant",
+    "level": "C2",
+    "opts": [
+      "ว่าง่าย",
+      "ดื้อรั้นหัวแข็ง",
+      "รวดเร็ว",
+      "ชาญฉลาด"
+    ],
+    "ans": 1,
+    "ex": "The teacher struggled to control the recalcitrant student."
   }
 ];
 
     const grammarData = [
   {
-    "q": "She sings ___.",
+    "q": "You ___ wash your hands before eating.",
     "opts": [
-      "beautiful",
-      "beautifully",
-      "beauty"
-    ],
-    "ans": 1,
-    "exp": "ต้องใช้ Adverb (beautifully) ไปขยายคำกริยา sings (ร้องเพลง) ว่าร้องอย่างไพเราะ",
-    "th": "เธอร้องเพลงได้อย่างไพเราะ",
-    "vocab": "sing = ร้องเพลง"
-  },
-  {
-    "q": "He is a ___ driver.",
-    "opts": [
-      "careful",
-      "carefully",
-      "care"
+      "should",
+      "can",
+      "would"
     ],
     "ans": 0,
-    "exp": "ต้องใช้ Adjective (careful) มาขยายคำนาม driver (ผู้ขับขี่) อยู่หน้าคำนามเสมอ",
-    "th": "เขาเป็นคนขับรถที่รอบคอบระมัดระวัง",
-    "vocab": "driver = ผู้ขับรถ"
+    "exp": "ตอบ <b>should</b> เพราะเป็นการให้คำแนะนำที่ดีว่าควรล้างมือก่อนกินข้าว ข้ออื่นความหมายไม่เหมาะสม",
+    "th": "คุณควรล้างมือก่อนรับประทานอาหาร",
+    "vocab": "wash = ล้าง, hands = มือ, before = ก่อน, eating = การกิน"
   },
   {
-    "q": "The soup tastes ___.",
+    "q": "___ you help me carry this box, please?",
     "opts": [
-      "good",
-      "well",
-      "goodness"
+      "Must",
+      "Could",
+      "Should"
+    ],
+    "ans": 1,
+    "exp": "ตอบ <b>Could</b> เพราะใช้ขึ้นต้นประโยคเพื่อขอร้องอย่างสุภาพ",
+    "th": "คุณช่วยถือกล่องนี้ให้ฉันหน่อยได้ไหม?",
+    "vocab": "help = ช่วยเหลือ, carry = ถือ/แบก, box = กล่อง"
+  },
+  {
+    "q": "She is sick, so she ___ go to work today.",
+    "opts": [
+      "can",
+      "must not",
+      "should"
+    ],
+    "ans": 1,
+    "exp": "ตอบ <b>must not</b> (หรือใช้ must'nt) เพื่อบอกข้อห้ามหรือไม่ควรทำอย่างยิ่งเนื่องจากป่วย",
+    "th": "เธอป่วย ดังนั้นเธอจึงต้องไม่ไปทำงานวันนี้",
+    "vocab": "sick = ป่วย, go to work = ไปทำงาน, today = วันนี้"
+  },
+  {
+    "q": "I ___ swim very well when I was five years old.",
+    "opts": [
+      "could",
+      "can",
+      "must"
     ],
     "ans": 0,
-    "exp": "Taste เป็น Linking Verb ตามด้วย Adjective (good) ไม่ใช้ Adverb",
-    "th": "ซุปนี้รสชาติดี",
-    "vocab": "soup = ซุป, taste = มีรสชาติ"
+    "exp": "ตอบ <b>could</b> เพราะเป็นเหตุการณ์ในอดีต (when I was five years old) บอกความสามารถในอดีต",
+    "th": "ฉันว่ายน้ำเก่งมากตอนที่ฉันอายุห้าขวบ",
+    "vocab": "swim = ว่ายน้ำ, very well = ได้ดีมาก, years old = ปีเก่า(อายุ)"
   },
   {
-    "q": "They finished the work ___.",
+    "q": "We ___ finish this project by tomorrow. It's an urgent task.",
     "opts": [
-      "quick",
-      "quickly",
-      "quickness"
+      "should",
+      "must",
+      "can"
     ],
     "ans": 1,
-    "exp": "ต้องใช้ Adverb (quickly) ขยายคำกริยา finished ว่าทำงานเสร็จอย่างรวดเร็ว",
-    "th": "พวกเขาทำงานเสร็จอย่างรวดเร็ว",
-    "vocab": "finish = ทำให้เสร็จ, work = งาน"
+    "exp": "ตอบ <b>must</b> เพราะเป็นงานเร่งด่วน (urgent task) มีความจำเป็นต้องทำให้เสร็จ",
+    "th": "พวกเราต้องทำให้โปรเจกต์นี้เสร็จภายในพรุ่งนี้ มันคืองานเร่งด่วน",
+    "vocab": "finish = ทำให้เสร็จ, project = โครงงาน, tomorrow = พรุ่งนี้, urgent = เร่งด่วน"
   },
   {
-    "q": "Please speak ___.",
+    "q": "If I had more money, I ___ buy a new car.",
     "opts": [
-      "quiet",
-      "quietly",
-      "quietness"
+      "will",
+      "would",
+      "can"
     ],
     "ans": 1,
-    "exp": "ต้องใช้ Adverb (quietly) ขยายกริยา speak เพื่อบอกวิธีการพูด",
-    "th": "กรุณาพูดเบาๆ ด้วย",
-    "vocab": "speak = พูด"
+    "exp": "ตอบ <b>would</b> เพราะเป็นโครงสร้าง Second Conditional (If + Past Simple, Subject + would + V.1)",
+    "th": "ถ้าฉันมีเงินมากกว่านี้ ฉันคงจะซื้อรถใหม่",
+    "vocab": "more = มากขึ้น, money = เงิน, buy = ซื้อ, new = ใหม่, car = รถยนต์"
   },
   {
-    "q": "My mother looks ___ today.",
+    "q": "John wasn't at the meeting. He ___ have missed the train, but I'm not entirely sure.",
     "opts": [
-      "happy",
-      "happily",
-      "happiness"
+      "must",
+      "might",
+      "should"
+    ],
+    "ans": 1,
+    "exp": "ตอบ <b>might</b> (หรืออาจใช้ could/may ในกลุ่มความน่าจะเป็น) เนื่องจากผู้พูดไม่มั่นใจเต็มร้อย (not entirely sure) ต่างจาก must ที่แปลว่าต้องใช่แน่ๆ",
+    "th": "จอห์นไม่ได้อยู่ที่ประชุม เขาอาจจะพลาดรถไฟ แต่ฉันไม่แน่ใจนักหรอก",
+    "vocab": "meeting = การประชุม, miss = พลาด, train = รถไฟ, entirely sure = มั่นใจโดยสิ้นเชิง"
+  },
+  {
+    "q": "Had she known about the traffic, she ___ taken another route.",
+    "opts": [
+      "would have",
+      "should have",
+      "must have"
     ],
     "ans": 0,
-    "exp": "Look ในที่นี้เป็น Linking Verb แปลว่า 'ดูเหมือนว่า' ต้องตามด้วย Adjective (happy)",
-    "th": "แม่ของฉันดูมีความสุขในวันนี้",
-    "vocab": "today = วันนี้"
+    "exp": "ตอบ <b>would have</b> เพราะเป็นโครงสร้าง Third Conditional แบบละ If (Inversion: Had she known...) ใช้พูดถึงเหตุการณ์สมมติในอดีตที่ตรงข้ามกับความจริง",
+    "th": "หากว่าเธอรู้เรื่องการจราจร เธอคงจะใช้เส้นทางอื่นไปแล้ว",
+    "vocab": "known = รู้ (V.3), traffic = การจราจร, taken = ใช้/พาไป (V.3), route = เส้นทาง"
   },
   {
-    "q": "She performed ___ than anyone else in the competition.",
+    "q": "The report ___ submitted by Friday afternoon, no exceptions allowed.",
     "opts": [
-      "good",
-      "better",
-      "best"
-    ],
-    "ans": 1,
-    "exp": "เป็นการเปรียบเทียบขั้นกว่า (Comparative) ของ Adverb (well เปลี่ยนเป็น better) เพราะขยายกริยา performed และมี than",
-    "th": "เธอแสดงได้ดีกว่าคนอื่นๆ ในการแข่งขัน",
-    "vocab": "perform = แสดง, competition = การแข่งขัน"
-  },
-  {
-    "q": "The manager seemed ___ with the new proposal.",
-    "opts": [
-      "satisfy",
-      "satisfied",
-      "satisfying"
-    ],
-    "ans": 1,
-    "exp": "Seemed เป็น Linking Verb ตามด้วย Participle ที่ทำหน้าที่เป็น Adjective โดยใช้ -ed เพื่อบอกความรู้สึกของประธาน (manager)",
-    "th": "ผู้จัดการดูเหมือนจะพอใจกับข้อเสนอใหม่นี้",
-    "vocab": "manager = ผู้จัดการ, proposal = ข้อเสนอ"
-  },
-  {
-    "q": "Hardly ___ when the phone rang.",
-    "opts": [
-      "had I arrived",
-      "I had arrived",
-      "did I arrive"
+      "is to be",
+      "might be",
+      "could be"
     ],
     "ans": 0,
-    "exp": "โครงสร้าง Inversion เมื่อขึ้นต้นประโยคด้วยคำปฏิเสธกึ่งหนึ่งอย่าง Hardly ต้องสลับกริยาช่วยขึ้นก่อนประธาน (Hardly had I arrived...)",
-    "th": "ฉันแทบจะยังไม่ทันถึงบ้านเลยตอนที่โทรศัพท์ดังขึ้น",
-    "vocab": "hardly = แทบจะไม่, phone rang = โทรศัพท์ดัง"
+    "exp": "ตอบ <b>is to be</b> (Modal phrase เทียบเท่า must/have to) ใช้แสดงคำสั่งหรือข้อบังคับที่เป็นทางการและเด็ดขาด",
+    "th": "รายงานฉบับนี้จะต้องถูกส่งภายในบ่ายวันศุกร์ ไม่อนุญาตให้มีข้อยกเว้นใดๆ ทั้งสิ้น",
+    "vocab": "report = รายงาน, submitted = ส่ง, Friday afternoon = บ่ายวันศุกร์, exceptions = ข้อยกเว้น"
   },
   {
-    "q": "It was ___ cold that we decided to stay indoors.",
+    "q": "You ___ bothered cooking so much food; nobody was really hungry.",
     "opts": [
-      "such",
-      "so",
-      "too"
+      "needn't have",
+      "must not have",
+      "shouldn't have"
     ],
-    "ans": 1,
-    "exp": "ใช้ So ตามด้วย Adjective (cold) แล้วตามด้วยโครงสร้าง that... เพื่อบอกผลลัพธ์ (So + Adj + that)",
-    "th": "อากาศหนาวมากจนพวกเราตัดสินใจอยู่แต่ในบ้าน",
-    "vocab": "decided = ตัดสินใจ, indoors = ในร่ม ในอาคาร"
+    "ans": 0,
+    "exp": "ตอบ <b>needn't have</b> เพราะสื่อว่า \"คุณไม่จำเป็นต้องทำเลย (แต่ดันทำไปแล้ว)\" ต่างจาก mustn't have ที่แปลว่าต้องไม่ได้ทำ ซึ่งผิดบริบท",
+    "th": "เธอไม่เห็นจำเป็นต้องทำอาหารไว้เยอะขนาดนั้นเลย ไม่มีใครหิวจริงๆ สักหน่อย",
+    "vocab": "bothered = ใส่ใจ/อุตส่าห์, cooking = การทำอาหาร, food = อาหาร, nobody = ไม่มีใคร"
   }
 ];
 
     // ด่าน 3: Conversation (10 ประโยคต่อวัน จากหมวดชีวิตประจำวัน)
-    const conversationCategory = "หมวดที่ 6: Talking about Family (การพูดคุยเกี่ยวกับครอบครัว)";
+    const conversationCategory = "หมวดที่ 7: Talking about Likes and Dislikes (การพูดคุยเกี่ยวกับสิ่งที่ชอบและไม่ชอบ)";
     const conversationData = [
   {
-    "en": "How many people are there in your family?",
-    "pron": "ฮาว-เมเนีย-พีเพิล-อาร์-แธร์-อิน-ยัวร์-แฟมิลี",
-    "th": "มีคนในครอบครัวของคุณกี่คน?",
+    "en": "I'm really into cooking Italian food on weekends.",
+    "pron": "ไอมฺ-ริออลลี-อินทู-คุกคิง-อิทาเลียน-ฟูด-อน-วีคเอนด์ส",
+    "th": "ฉันชอบทำอาหารอิตาลีมากๆ ในช่วงวันหยุดสุดสัปดาห์",
     "audio": "audio/conv_0.mp3"
   },
   {
-    "en": "I have one older brother and a younger sister.",
-    "pron": "ไอ-แฮฟ-วัน-โอลเดอร์-บราเธอร์-แอนด์-อะ-ยังเกอร์-ซิสเตอร์",
-    "th": "ฉันมีพี่ชายหนึ่งคนและน้องสาวหนึ่งคน",
+    "en": "What kind of music are you into?",
+    "pron": "ว็อท-ไคด์-ออฟ-มิวสิค-อาร์-ยู-อินทู",
+    "th": "คุณชอบดนตรีแนวไหนเหรอ?",
     "audio": "audio/conv_1.mp3"
   },
   {
-    "en": "Do you look like your parents?",
-    "pron": "ดู-ยู-ลุค-ไลค์-ยัวร์-แพเร็นทส์",
-    "th": "คุณหน้าตาเหมือนพ่อแม่ของคุณไหม?",
+    "en": "I can't stand waking up early in the morning.",
+    "pron": "แคนท์-สแตนด์-เวคคิง-อัพ-เออร์ลี-อิน-เดอะ-มอร์นิง",
+    "th": "ฉันเกลียดการตื่นนอนแต่เช้าตรู่มากๆ",
     "audio": "audio/conv_2.mp3"
   },
   {
-    "en": "People say I take after my mother.",
-    "pron": "พีเพิล-เซย์-ไอ-เทค-อาฟเตอร์-มาย-มาเธอร์",
-    "th": "ผู้คนบอกว่าฉันถอดแบบ(หน้าตา/นิสัย)มาจากแม่",
+    "en": "Coffee is my absolute favorite drink.",
+    "pron": "คอฟฟี-อีส-มาย-แอบโซลูท-เฟโวริท-ดริทงคฺ",
+    "th": "กาแฟคือเครื่องดื่มโปรดที่สุดของฉันเลย",
     "audio": "audio/conv_3.mp3"
   },
   {
-    "en": "What do your parents do for a living?",
-    "pron": "ว็อท-ดู-ยัวร์-แพเร็นทส์-ดู-ฟอร์-อะ-ลิฟวิง",
-    "th": "พ่อแม่ของคุณทำงานอะไร?",
+    "en": "To be honest, I'm not a big fan of horror movies.",
+    "pron": "ทู-บี-โฮเนสท์-ไอมฺ-น็อต-อะ-บิ๊ก-แฟน-ออฟ-ฮอร์เรอร์-มูฟวี่สฺ",
+    "th": "พูดตามตรงนะ ฉันไม่ใช่แฟนตัวยงของหนังผีสักเท่าไหร่",
     "audio": "audio/conv_4.mp3"
   },
   {
-    "en": "My father is an engineer and my mother is a teacher.",
-    "pron": "มาย-ฟาเธอร์-อิส-แอน-เอนจิเนียร์-แอนด์-มาย-มาเธอร์-อิส-อะ-ทีเชอร์",
-    "th": "พ่อของฉันเป็นวิศวกรและแม่ของฉันเป็นครู",
+    "en": "Nothing beats a cold glass of beer on a hot day.",
+    "pron": "นัททิง-บีทส์-อะ-โคลด์-กลาส-ออฟ-เบียร์-อน-อะ-ฮ็อต-เดย์",
+    "th": "ไม่มีอะไรจะดีไปกว่าเบียร์เย็นๆ สักแก้วในวันที่อากาศร้อนอีกแล้ว",
     "audio": "audio/conv_5.mp3"
   },
   {
-    "en": "We always spend holidays together.",
-    "pron": "วี-ออลเวส์-สเพนด์-ฮอลิเดย์ส-ทูเก็ทเธอร์",
-    "th": "พวกเราใช้เวลาวันหยุดร่วมกันเสมอ",
+    "en": "Are you fond of traveling abroad?",
+    "pron": "อาร์-ยู-ฟอนด์-ออฟ-ทราเวลลิง-อะบรอด",
+    "th": "คุณชอบเที่ยวต่างประเทศไหม?",
     "audio": "audio/conv_6.mp3"
   },
   {
-    "en": "My grandparents live with us too.",
-    "pron": "มาย-แกรนด์พาเร็นทส์-ไลฟ์-วิท-อัส-ทู",
-    "th": "ปู่ย่า/ตายายของฉันอาศัยอยู่กับพวกเราด้วย",
+    "en": "I'd rather stay home and read a book than go to a noisy party.",
+    "pron": "ไอทฺ-ราเธอร์-สเตย์-โฮม-แอนด์-รีด-อะ-บุ๊ค-แธน-โก-ทู-อะ-นอยซี-ปาร์ตี้",
+    "th": "ฉันยอมอยู่บ้านอ่านหนังสือดีกว่าไปงานปาร์ตี้ที่เสียงดัง",
     "audio": "audio/conv_7.mp3"
   },
   {
-    "en": "I am the youngest child in my family.",
-    "pron": "ไอ-แอม-เดอะ-ยังเกสท์-ไชลด์-อิน-มาย-แฟมิลี",
-    "th": "ฉันเป็นลูกคนเล็กในครอบครัว",
+    "en": "That's not really my cup of tea.",
+    "pron": "แดทส์-น็อต-ริออลลี-มาย-คัพ-ออฟ-ที",
+    "th": "นั่นไม่ใช่แนวที่ฉันชอบเท่าไหร่เลย (สำนวน)",
     "audio": "audio/conv_8.mp3"
   },
   {
-    "en": "Family is the most important thing in my life.",
-    "pron": "แฟมิลี-อิส-เดอะ-โมสต์-อิมพอร์ทแอนทส์-ทิง-อิน-มาย-ไลฟ์",
-    "th": "ครอบครัวคือสิ่งสำคัญที่สุดในชีวิตของฉัน",
+    "en": "I'm crazy about playing video games with my friends.",
+    "pron": "ไอมฺ-เครซี-อ่าวเทาต์-เพลย์อิง-วิดีโอ-เกมส์-วิท-มาย-เฟรนด์สฺ",
+    "th": "ฉันคลั่งไคล้การเล่นวิดีโอเกมกับเพื่อนๆ มาก",
     "audio": "audio/conv_9.mp3"
   }
 ];
@@ -453,10 +453,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: 6. Adjectives vs. Adverbs • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 7. Modals (can, could, should, must, would) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          <b>6. Adjectives vs. Adverbs</b><br>• <b>Adjective (คำคุณศัพท์)</b> ใช้ขยาย Noun (คำนาม) เพื่อบอกลักษณะของคน สัตว์ สิ่งของ<br><i>โครงสร้าง:</i> <code>Adjective + Noun</code> หรือ <code>Linking Verb + Adjective</code> (เช่น be, look, sound, feel)<br>• <b>Adverb (คำกริยาวิเศษณ์)</b> ส่วนใหญ่ลงท้ายด้วย <code>-ly</code> ใช้ขยาย Verb (คำกริยา), Adjective ตัวอื่น หรือ Adverb ด้วยกัน เพื่อบอกว่าทำอย่างไร ที่ไหน เมื่อไหร่<br><i>โครงสร้าง:</i> <code>Verb + Adverb</code><br><b>ข้อควรระวัง:</b> คำบางคำรูปเดิมแต่ทำหน้าที่ได้ทั้งสองอย่าง เช่น <code>fast</code>, <code>hard</code>, <code>late</code> (เช่น He runs fast = Adverb / He is a fast runner = Adjective)
+          <b>7. Modals (can, could, should, must, would)</b><br>Modal Verbs คือกริยาช่วยที่ใช้บอกความสามารถ ความจำเป็น คำแนะนำ หรือความสุภาพ โดยกริยาแท้ที่ตามหลัง Modal ต้องเป็น Verb ช่องที่ 1 เสมอ (ไม่เติม s, ed, ing)<br><br><code>Can / Could</code> = สามารถ (Could เป็นอดีตหรือใช้ขอร้องแบบสุภาพ)<br><code>Should</code> = ควรจะ (ใช้แนะนำ)<br><code>Must</code> = ต้อง (บังคับ, จำเป็นอย่างยิ่ง)<br><code>Would</code> = จะ, มักจะ (ใช้ในประโยคเงื่อนไขหรือความสุภาพ)
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -525,14 +525,14 @@
       const max = vocabData.length + grammarData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 6 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 7 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>ฝึกครบ ${conversationData.length} ประโยค ✅</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
             <b>🎯 ก้าวต่อไป:</b><br>
             ระบบอัตโนมัติจะสร้างบทเรียนวันถัดไปให้พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar 10 ข้อ + Conversation 10 ประโยคพร้อมเสียง Native Speaker ครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 6 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 7 อีกรอบ</button>
         </div>
       `;
     }
