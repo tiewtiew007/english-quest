@@ -80,6 +80,11 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
       u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => /Natural|Google US English/i.test(v.name) && v.lang.startsWith('en-US'))
+        || voices.find(v => v.lang === 'en-US')
+        || voices.find(v => v.lang.startsWith('en'));
+      if (preferred) u.voice = preferred;
       window.speechSynthesis.speak(u);
     }
 
@@ -336,61 +341,61 @@
     "en": "I was born and raised in a small coastal town in the south.",
     "pron": "ไอ-วอส-บอร์น-แอนด์-เรซิด-อิน-อะ-สมอลล์-โคสทัล-ทาวน์-อิน-เดอะ-เซาท์",
     "th": "ฉันเกิดและโตที่เมืองชายทะเลเล็กๆ ทางภาคใต้",
-    "audio": "audio/conv_0.mp3"
+    "audio": "audio/conv_0.mp3?v=day11"
   },
   {
     "en": "What is your hometown famous for?",
     "pron": "ว็อท-อีส-ยัวร์-โฮมทาวน์-เฟมัส-ฟอร์",
     "th": "บ้านเกิดของคุณมีชื่อเสียงเรื่องอะไร",
-    "audio": "audio/conv_1.mp3"
+    "audio": "audio/conv_1.mp3?v=day11"
   },
   {
     "en": "It's well known for its beautiful beaches and delicious seafood.",
     "pron": "อิทส์-เวลล์-โนวน์-ฟอร์-อิทส์-บิวทิฟูล-บีชเชส-แอนด์-ดิลิเชียส-ซีฟู้ด",
     "th": "เป็นที่รู้จักกันดีในเรื่องชายหาดที่สวยงามและอาหารทะเลที่อร่อย",
-    "audio": "audio/conv_2.mp3"
+    "audio": "audio/conv_2.mp3?v=day11"
   },
   {
     "en": "How long have you lived away from your hometown?",
     "pron": "ฮาว-ลอง-แฮฟ-ยู-ลิฟทด์-อะเวย์-ฟอร์ม-ยัวร์-โฮมทาวน์",
     "th": "คุณย้ายออกจากบ้านเกิดมานานแค่ไหนแล้ว",
-    "audio": "audio/conv_3.mp3"
+    "audio": "audio/conv_3.mp3?v=day11"
   },
   {
     "en": "I moved to Bangkok about five years ago for university.",
     "pron": "ไอ-มูฟด์-ทู-แบงคอก-อะเบาท์-ไฟฟ์-เยียร์ส-อะโก-ฟอร์-ยูนิเวอร์ซิตี้",
     "th": "ฉันย้ายมาอยู่กรุงเทพฯ ประมาณ 5 ปีแล้วเพื่อเรียนมหาวิทยาลัย",
-    "audio": "audio/conv_4.mp3"
+    "audio": "audio/conv_4.mp3?v=day11"
   },
   {
     "en": "Do you miss your family and friends back home?",
     "pron": "ดู-ยู-มิส-ยัวร์-แฟมิลี่-แอนด์-เฟรนด์ส-แบ็ค-โฮม",
     "th": "คุณคิดถึงครอบครัวและเพื่อนๆ ที่บ้านเกิดบ้างไหม",
-    "audio": "audio/conv_5.mp3"
+    "audio": "audio/conv_5.mp3?v=day11"
   },
   {
     "en": "Yes, I do, especially during the holidays.",
     "pron": "เยส-ไอ-ดู-เอสเปเชียลลี-ดูริง-เดอะ-ฮอลิเดย์ส",
     "th": "คิดถึงสิ โดยเฉพาะช่วงวันหยุดต่างๆ",
-    "audio": "audio/conv_6.mp3"
+    "audio": "audio/conv_6.mp3?v=day11"
   },
   {
     "en": "How often do you go back to visit?",
     "pron": "ฮาว-ออฟเฟ่น-ดู-ยู-โก-แบ็ค-ทู-วิสิท",
     "th": "คุณกลับไปเยี่ยมบ้านบ่อยแค่ไหน",
-    "audio": "audio/conv_7.mp3"
+    "audio": "audio/conv_7.mp3?v=day11"
   },
   {
     "en": "I try to go back at least twice a year.",
     "pron": "ไอ-ทราย-ทู-โก-แบ็ค-แอท-ลีสท์-ทไวซ์-อะ-เยียร์",
     "th": "ฉันพยายามกลับไปอย่างน้อยปีละสองครั้ง",
-    "audio": "audio/conv_8.mp3"
+    "audio": "audio/conv_8.mp3?v=day11"
   },
   {
     "en": "My hometown has changed a lot over the past few years.",
     "pron": "มาย-โฮมทาวน์-แฮส-チェンジド-อะ-ล็อต-โอเวอร์-เดอะ-พาสท-ฟิว-เยียร์ส",
     "th": "บ้านเกิดของฉันเปลี่ยนไปเยอะมากในช่วงไม่กี่ปีที่ผ่านมา",
-    "audio": "audio/conv_9.mp3"
+    "audio": "audio/conv_9.mp3?v=day11"
   }
 ];
 
@@ -437,7 +442,12 @@
       const fb = document.getElementById("fb");
       fb.style.display = "block";
       fb.style.borderLeftColor = isOk ? "var(--ok)" : "var(--bad)";
-      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><br><span style="color:var(--muted)">ตัวอย่าง: ${item.ex}</span> <button class="speak-btn" style="margin-left:6px;padding:2px 8px;font-size:.8rem" onclick="speak('${item.ex.replace(/'/g, "\\'")}')">🔊</button>`;
+      const detail = [
+        item.pron ? `คำอ่าน: ${item.pron}` : "",
+        item.th ? `ความหมาย: ${item.th}` : ""
+      ].filter(Boolean).join(" • ");
+      const detailLine = detail ? `<span style="color:var(--accent)">${detail}</span><br>` : "";
+      fb.innerHTML = `<b>${isOk ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกครับ"}</b> คำตอบคือ <b>${item.opts[item.ans]}</b><br>${detailLine}<span style="color:var(--muted)">ตัวอย่าง: ${item.ex}</span> <button class="speak-btn" style="margin-left:6px;padding:2px 8px;font-size:.8rem" onclick="speak('${item.ex.replace(/'/g, "\\'")}')">🔊</button>`;
       document.getElementById("nextBtn").style.display = "block";
     }
 
