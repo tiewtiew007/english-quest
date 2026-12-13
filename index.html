@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 10</title>
+  <title>English Quest — Day 11</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 10</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (10. Conditional Sentences (If-clauses)) → ด่าน 3: Conversation (10) → สรุปผล</p>
+      <h1>🎮 English Quest — Day 11</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (11. Relative Clauses (who, which, that, where)) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -85,311 +85,311 @@
 
     const vocabData = [
   {
-    "word": "country",
+    "word": "always",
     "level": "A1",
     "opts": [
-      "ประเทศ",
-      "เมือง",
-      "หมู่บ้าน",
-      "ทวีป"
+      "เสมอ",
+      "ไม่เคย",
+      "บางครั้ง",
+      "หายาก"
     ],
     "ans": 0,
-    "ex": "Thailand is a beautiful country."
+    "ex": "I always drink coffee in the morning."
   },
   {
-    "word": "nationality",
-    "level": "A2",
+    "word": "market",
+    "level": "A1",
     "opts": [
-      "ศาสนา",
-      "สัญชาติ",
-      "ภาษา",
-      "วัฒนธรรม"
+      "โรงพยาบาล",
+      "ตลาด",
+      "ห้องสมุด",
+      "สถานีตำรวจ"
     ],
     "ans": 1,
-    "ex": "What is your nationality?"
+    "ex": "She buys fresh fruit at the market."
+  },
+  {
+    "word": "friend",
+    "level": "A1",
+    "opts": [
+      "ศัตรู",
+      "เพื่อน",
+      "ครู",
+      "หมอ"
+    ],
+    "ans": 1,
+    "ex": "He is my best friend from school."
   },
   {
     "word": "travel",
     "level": "A2",
     "opts": [
       "ทำงาน",
-      "เดินทาง",
-      "เรียน",
-      "พักผ่อน"
+      "เดินทาง/ท่องเที่ยว",
+      "นอนหลับ",
+      "ทำอาหาร"
     ],
     "ans": 1,
-    "ex": "I like to travel to Japan."
+    "ex": "They love to travel around the world."
   },
   {
-    "word": "speak",
-    "level": "A1",
-    "opts": [
-      "ฟัง",
-      "เขียน",
-      "พูด",
-      "อ่าน"
-    ],
-    "ans": 2,
-    "ex": "She can speak English very well."
-  },
-  {
-    "word": "capital",
+    "word": "weather",
     "level": "A2",
     "opts": [
-      "เมืองหลวง",
-      "เงินทุน",
-      "ประชากร",
-      "ชายแดน"
+      "สภาพอากาศ",
+      "นาฬิกา",
+      "รองเท้า",
+      "กระเป๋าเดินทาง"
     ],
     "ans": 0,
-    "ex": "Bangkok is the capital of Thailand."
+    "ex": "The weather today is very nice."
   },
   {
-    "word": "global",
+    "word": "important",
     "level": "B1",
     "opts": [
-      "ท้องถิ่น",
-      "ระดับโลก",
-      "ส่วนตัว",
-      "ภาวะโลกร้อน"
+      "ยาก",
+      "สำคัญ",
+      "ราคาถูก",
+      "อันตราย"
     ],
     "ans": 1,
-    "ex": "English is a global language."
+    "ex": "This meeting is very important."
   },
   {
-    "word": "cosmopolitan",
+    "word": "ubiquitous",
     "level": "C1",
     "opts": [
-      "ซึ่งมีความหลากหลายทางวัฒนธรรม",
-      "ชนบท",
-      "เงียบสงบ",
-      "ล้าสมัย"
+      "มีอยู่ทั่วไปทุกหนทุกแห่ง",
+      "หายากยิ่ง",
+      "เป็นความลับ",
+      "รวดเร็ว"
     ],
     "ans": 0,
-    "ex": "London is a truly cosmopolitan city."
+    "ex": "Smartphones have become ubiquitous in modern society."
   },
   {
-    "word": "indigenous",
-    "level": "C1",
-    "opts": [
-      "ต่างชาติ",
-      "พื้นเมือง",
-      "อพยพ",
-      "สมัยใหม่"
-    ],
-    "ans": 1,
-    "ex": "They learned about the indigenous people of Australia."
-  },
-  {
-    "word": "xenophobia",
+    "word": "ephemeral",
     "level": "C2",
     "opts": [
-      "ความกลัวความสูง",
-      "ความกลัวชาวต่างชาติ",
-      "ความกลัวที่แคบ",
-      "ความกลัวความมืด"
+      "ถาวร",
+      "ชั่วคราว/มีอายุสั้น",
+      "มีพลังมาก",
+      "ซับซ้อน"
     ],
     "ans": 1,
-    "ex": "Education helps to reduce xenophobia in society."
+    "ex": "Fame in the digital age can be quite ephemeral."
   },
   {
-    "word": "repatriate",
+    "word": "pusillanimous",
     "level": "C2",
     "opts": [
-      "ส่งกลับประเทศบ้านเกิด",
-      "ลี้ภัย",
-      "ย้ายถิ่นฐาน",
-      "ขอวีซ่า"
+      "กล้าหาญ",
+      "ขลาดกลัว/ใจเสาะ",
+      "ชาญฉลาด",
+      "ใจกว้าง"
+    ],
+    "ans": 1,
+    "ex": "His pusillanimous response to the crisis disappointed everyone."
+  },
+  {
+    "word": "perspicacious",
+    "level": "C2",
+    "opts": [
+      "มองการณ์ไกล/เฉียบแหลม",
+      "สับสนวุ่นวาย",
+      "ดื้อรั้น",
+      "เกียจคร้าน"
     ],
     "ans": 0,
-    "ex": "The government decided to repatriate the refugees."
+    "ex": "The perspicacious investor anticipated the market crash."
   }
 ];
 
     const grammarData = [
   {
-    "q": "If it rains tomorrow, I ___ at home.",
+    "q": "The woman ___ lives next door is a teacher.",
     "opts": [
-      "staying",
-      "will stay",
-      "stayed"
-    ],
-    "ans": 1,
-    "exp": "นี่คือ First Conditional (เหตุการณ์น่าจะเกิดขึ้นจริงในอนาคต) โครงสร้างคือ If + Present Simple, will + V.1 ดังนั้นจึงต้องใช้ will stay",
-    "th": "ถ้าฝนตกพรุ่งนี้ ฉันจะอยู่บ้าน",
-    "vocab": "rains = ฝนตก, tomorrow = พรุ่งนี้, stay = อยู่"
-  },
-  {
-    "q": "If you heat water to 100 degrees, it ___.",
-    "opts": [
-      "boils",
-      "boiled",
-      "will boil"
+      "who",
+      "which",
+      "where"
     ],
     "ans": 0,
-    "exp": "นี่คือ Zero Conditional (ความจริงตามธรรมชาติ) โครงสร้างคือ If + Present Simple, Present Simple ประธาน it เป็นเอกพจน์ กริยาจึงต้องเติม -s คือ boils",
-    "th": "ถ้าคุณต้มน้ำจนถึง 100 องศา น้ำจะเดือด",
-    "vocab": "heat = ให้ความร้อน, water = น้ำ, degrees = องศา, boil = เดือด"
+    "exp": "ตอบ 'who' เพราะต้องการคำสรรพนามเชื่อมความที่แทนคน (woman) และทำหน้าที่เป็นประธานของกริยา 'lives'",
+    "th": "ผู้หญิงคนที่อาศัยอยู่บ้านถัดไปเป็นครู",
+    "vocab": "woman = ผู้หญิง, next door = บ้านถัดไป, teacher = ครู"
   },
   {
-    "q": "If I were rich, I ___ a big house.",
+    "q": "This is the car ___ I bought last week.",
     "opts": [
-      "buy",
-      "will buy",
-      "would buy"
+      "who",
+      "where",
+      "which"
     ],
     "ans": 2,
-    "exp": "นี่คือ Second Conditional (สมมติในปัจจุบันที่ไม่จริง) โครงสร้างคือ If + Past Simple (were), would + V.1 ดังนั้นต้องใช้ would buy",
-    "th": "ถ้าฉันรวย ฉันจะซื้อบ้านหลังใหญ่",
-    "vocab": "rich = รวย, big = ใหญ่, house = บ้าน"
+    "exp": "ตอบ 'which' เพราะใช้แทนสิ่งของ (car)",
+    "th": "นี่คือรถยนต์ที่ฉันซื้อเมื่อสัปดาห์ที่แล้ว",
+    "vocab": "car = รถยนต์, bought = ซื้อ (ช่อง 2), last week = สัปดาห์ที่แล้ว"
   },
   {
-    "q": "If she studied hard, she ___ the exam.",
+    "q": "Show me the book ___ you are reading.",
     "opts": [
-      "passes",
-      "would pass",
-      "will pass"
-    ],
-    "ans": 1,
-    "exp": "นี่คือ Second Conditional สังเกตจาก studied (Past Simple) ใน If-clause ฝั่ง Main clause จึงต้องใช้ would + V.1 คือ would pass",
-    "th": "ถ้าเธอตั้งใจเรียน เธอคงจะสอบผ่าน",
-    "vocab": "studied = เรียน, hard = หนัก/ตั้งใจ, exam = ข้อสอบ"
-  },
-  {
-    "q": "If I had seen him, I ___ him the news.",
-    "opts": [
-      "would tell",
-      "would have told",
-      "will tell"
-    ],
-    "ans": 1,
-    "exp": "นี่คือ Third Conditional สังเกตจาก had seen (Past Perfect) ฝั่ง Main clause จึงต้องใช้ would have + V.3 คือ would have told",
-    "th": "ถ้าฉันเห็นเขาตอนนั้น ฉันคงจะบอกข่าวเขาไปแล้ว",
-    "vocab": "seen = เห็น, news = ข่าว"
-  },
-  {
-    "q": "Water freezes if the temperature ___ below zero.",
-    "opts": [
-      "drops",
-      "dropped",
-      "will drop"
-    ],
-    "ans": 0,
-    "exp": "นี่คือ Zero Conditional สลับเอา Main clause ไว้หน้า ตามด้วย if + Present Simple ประธาน the temperature เป็นเอกพจน์ กริยาจึงต้องเติม -s คือ drops",
-    "th": "น้ำจะกลายเป็นน้ำแข็งถ้าอุณหภูมิลดลงต่ำกว่าศูนย์",
-    "vocab": "freeze = กลายเป็นน้ำแข็ง, temperature = อุณหภูมิ, below = ใต้/ต่ำกว่า"
-  },
-  {
-    "q": "Had I known about the traffic, I ___ another route.",
-    "opts": [
-      "would choose",
-      "would have chosen",
-      "will choose"
-    ],
-    "ans": 1,
-    "exp": "ประโยคนี้เป็นการละคำว่า If (Inversion) ซึ่งเท่ากับประโยค Third Conditional (If I had known...) ดังนั้นฝั่ง Main clause ต้องใช้ would have + V.3 คือ would have chosen ข้ออื่นจึงผิด",
-    "th": "ถ้าฉันรู้เรื่องการจราจรตั้งแต่แรก ฉันคงเลือกเส้นทางอื่นไปแล้ว",
-    "vocab": "known = รู้, traffic = การจราจร, route = เส้นทาง"
-  },
-  {
-    "q": "Should you require any further assistance, please ___ us know.",
-    "opts": [
-      "let",
-      "lets",
-      "letting"
-    ],
-    "ans": 0,
-    "exp": "ประโยคนี้เป็นการละ If ของ First Conditional (แทนที่จะพูดว่า If you should require...) เมื่อขึ้นต้นด้วย Should ตามด้วยประธานและ V.1 ในฝั่งคำสั่งหรือขอร้องจะใช้ Verb infinitive (base form) คือ let",
-    "th": "หากท่านต้องการความช่วยเหลือเพิ่มเติม โปรดแจ้งให้เราทราบ",
-    "vocab": "require = ต้องการ, assistance = ความช่วยเหลือ, further = เพิ่มเติม"
-  },
-  {
-    "q": "Were she more experienced, she ___ for the manager position.",
-    "opts": [
-      "will apply",
-      "would apply",
-      "would have applied"
-    ],
-    "ans": 1,
-    "exp": "นี่คือ Second Conditional แบบละ if (Inversion) จากประโยค 'If she were more experienced' เปลี่ยนเป็น 'Were she...' ฝั่ง Main clause จึงต้องใช้ would + V.1 คือ would apply",
-    "th": "ถ้าเธอมีประสบการณ์มากกว่านี้ เธอก็คงจะสมัครตำแหน่งผู้จัดการ",
-    "vocab": "experienced = มีประสบการณ์, apply = สมัคร, position = ตำแหน่ง"
-  },
-  {
-    "q": "If it hadn't been for your help, we ___ the project on time.",
-    "opts": [
-      "wouldn't finish",
-      "won't finish",
-      "wouldn't have finished"
+      "who",
+      "where",
+      "that"
     ],
     "ans": 2,
-    "exp": "สำนวน 'If it hadn't been for...' แปลว่า 'ถ้าไม่ใช่เพราะ...' ใช้โครงสร้าง Third Conditional สื่อถึงอดีตที่จบไปแล้ว ฝั่งผลลัพธ์จึงต้องใช้ wouldn't have + V.3 คือ wouldn't have finished",
-    "th": "ถ้าไม่ใช่เพราะความช่วยเหลือของคุณ พวกเราคงทำงานเสร็จไม่ทันเวลา",
-    "vocab": "help = ความช่วยเหลือ, project = โครงการ, on time = ตรงเวลา"
+    "exp": "ตอบ 'that' เพราะสามารถใช้แทนสิ่งของ (book) ได้ และในกรณีนี้ละไว้ในฐานที่เข้าใจได้หรือใช้ that ได้ถูกต้องตามหลักไวยากรณ์",
+    "th": "เอาหนังสือที่คุณกำลังอ่านให้ฉันดูหน่อย",
+    "vocab": "book = หนังสือ, reading = กำลังอ่าน"
+  },
+  {
+    "q": "I want to visit the city ___ my parents were born.",
+    "opts": [
+      "where",
+      "which",
+      "who"
+    ],
+    "ans": 0,
+    "exp": "ตอบ 'where' เพราะใช้แทนสถานที่ (city) ที่ระบุว่าเกิดเหตุการณ์ขึ้นที่นั่น",
+    "th": "ฉันอยากไปเยี่ยมเมืองที่พ่อแม่ของฉันเกิด",
+    "vocab": "city = เมือง, parents = พ่อแม่, born = เกิด"
+  },
+  {
+    "q": "The boy ___ won the competition is my cousin.",
+    "opts": [
+      "which",
+      "who",
+      "where"
+    ],
+    "ans": 1,
+    "exp": "ตอบ 'who' เพราะ 'boy' เป็นคน และทำหน้าที่เป็นประธานของคำว่า 'won'",
+    "th": "เด็กชายคนที่ชนะการแข่งขันคือลูกพี่ลูกน้องของฉัน",
+    "vocab": "boy = เด็กชาย, won = ชนะ, competition = การแข่งขัน, cousin = ลูกพี่ลูกน้อง"
+  },
+  {
+    "q": "Is this the restaurant ___ we ate delicious sushi?",
+    "opts": [
+      "which",
+      "that",
+      "where"
+    ],
+    "ans": 2,
+    "exp": "ตอบ 'where' เพราะแทนสถานที่ (restaurant) และเป็นจุดที่พวกเราไปทำกิจกรรมกินซูชิ",
+    "th": "นี่คือร้านอาหารที่เรากินซูชิอร่อยๆ ใช่ไหม",
+    "vocab": "restaurant = ร้านอาหาร, ate = กิน, delicious = อร่อย"
+  },
+  {
+    "q": "The artist, ___ paintings are world-famous, is visiting Bangkok today.",
+    "opts": [
+      "whose",
+      "whom",
+      "who"
+    ],
+    "ans": 0,
+    "exp": "โจทย์หลอกระดับสูง! ข้อนี้แม้ไม่ได้อยู่ในตัวเลือกหลักเบื้องต้น แต่ต้องใช้ 'whose' แสดงความเป็นเจ้าของ (ภาพวาดของศิลปินท่านนั้น) ส่วนตัวเลือกอื่นๆ ผิดหลักไวยากรณ์ในกรณีนี้",
+    "th": "ศิลปินผู้ซึ่งมีผลงานภาพวาดโด่งดังระดับโลก กำลังมาเยือนกรุงเทพฯ วันนี้",
+    "vocab": "artist = ศิลปิน, paintings = ภาพวาด, world-famous = โด่งดังระดับโลก, visiting = เยือน"
+  },
+  {
+    "q": "The umbrella ___ I left on the bus this morning has gone.",
+    "opts": [
+      "where",
+      "who",
+      "that"
+    ],
+    "ans": 2,
+    "exp": "ถึงแม้ 'which' จะใช้ได้ แต่ในตัวเลือกมี 'that' ซึ่งถูกต้องตามหลักไวยากรณ์เช่นกัน (ใช้แทน umbrella) และคำว่า where/who ผิดประเภท",
+    "th": "ร่มคันที่ฉันลืมไว้บนรถเมล์เมื่อเชห้านี้หายไปแล้ว",
+    "vocab": "umbrella = ร่ม, left = ทิ้งไว้/ลืมไว้, bus = รถเมล์, gone = หายไป"
+  },
+  {
+    "q": "Only the students ___ completed the assignment can join the field trip.",
+    "opts": [
+      "who",
+      "whose",
+      "where"
+    ],
+    "ans": 0,
+    "exp": "ตอบ 'who' เนื่องจากขยาย 'students' (บุคคล) และทำหน้าที่เป็นประธานของ 'completed'",
+    "th": "เฉพาะนักเรียนผู้ซึ่งทำรายงานเสร็จแล้วเท่านั้นที่สามารถร่วมทัศนศึกษาได้",
+    "vocab": "students = นักเรียน, completed = ทำเสร็จ, assignment = การบ้าน/งานที่ได้รับมอบหมาย, field trip = ทัศนศึกษา"
+  },
+  {
+    "q": "The laboratory ___ they conduct experiments is strictly confidential.",
+    "opts": [
+      "which",
+      "where",
+      "that"
+    ],
+    "ans": 1,
+    "exp": "ตอบ 'where' เพราะเป็นสถานที่ (laboratory) ที่ใช้ทำกิจกรรมการทดลอง (conduct experiments) หากใช้ which ต้องมีคำบุพบทเช่น 'in which' แต่นี่ไม่มี in จึงต้องใช้ where",
+    "th": "ห้องปฏิบัติการที่พวกเขาทำการทดลองนั้นเป็นความลับสุดยอด",
+    "vocab": "laboratory = ห้องปฏิบัติการ, conduct experiments = ทำการทดลอง, strictly confidential = เป็นความลับสุดยอด"
   }
 ];
 
     // ด่าน 3: Conversation (10 ประโยคต่อวัน จากหมวดชีวิตประจำวัน)
-    const conversationCategory = "หมวดที่ 10: Talking about Countries and Nationalities (การพูดคุยเกี่ยวกับประเทศและสัญชาติ)";
+    const conversationCategory = "หมวดที่ 11: Talking about Your Hometown (การพูดคุยเกี่ยวกับบ้านเกิดของตนเอง)";
     const conversationData = [
   {
-    "en": "Where are you from?",
-    "pron": "แวร์-อาร์-ยู-ฟรอม?",
-    "th": "คุณมาจากไหน?",
+    "en": "I was born and raised in a small coastal town in the south.",
+    "pron": "ไอ-วอส-บอร์น-แอนด์-เรซิด-อิน-อะ-สมอลล์-โคสทัล-ทาวน์-อิน-เดอะ-เซาท์",
+    "th": "ฉันเกิดและโตที่เมืองชายทะเลเล็กๆ ทางภาคใต้",
     "audio": "audio/conv_0.mp3"
   },
   {
-    "en": "I am from Thailand.",
-    "pron": "ไอ-แอม-ฟรอม-ไทย-แลนด์.",
-    "th": "ฉันมาจากประเทศไทย",
+    "en": "What is your hometown famous for?",
+    "pron": "ว็อท-อีส-ยัวร์-โฮมทาวน์-เฟมัส-ฟอร์",
+    "th": "บ้านเกิดของคุณมีชื่อเสียงเรื่องอะไร",
     "audio": "audio/conv_1.mp3"
   },
   {
-    "en": "What is your nationality?",
-    "pron": "ว็อท-อีส-ยัวร์-แน-ชัน-นอลิ-ที?",
-    "th": "สัญชาติของคุณคืออะไร?",
+    "en": "It's well known for its beautiful beaches and delicious seafood.",
+    "pron": "อิทส์-เวลล์-โนวน์-ฟอร์-อิทส์-บิวทิฟูล-บีชเชส-แอนด์-ดิลิเชียส-ซีฟู้ด",
+    "th": "เป็นที่รู้จักกันดีในเรื่องชายหาดที่สวยงามและอาหารทะเลที่อร่อย",
     "audio": "audio/conv_2.mp3"
   },
   {
-    "en": "I am Thai.",
-    "pron": "ไอ-แอม-ไทย.",
-    "th": "ฉันเป็นคนไทย",
+    "en": "How long have you lived away from your hometown?",
+    "pron": "ฮาว-ลอง-แฮฟ-ยู-ลิฟทด์-อะเวย์-ฟอร์ม-ยัวร์-โฮมทาวน์",
+    "th": "คุณย้ายออกจากบ้านเกิดมานานแค่ไหนแล้ว",
     "audio": "audio/conv_3.mp3"
   },
   {
-    "en": "What languages do you speak?",
-    "pron": "ว็อท-แลง-กวิด-เจส-ดู-ยู-สปีค?",
-    "th": "คุณพูดภาษาอะไรได้บ้าง?",
+    "en": "I moved to Bangkok about five years ago for university.",
+    "pron": "ไอ-มูฟด์-ทู-แบงคอก-อะเบาท์-ไฟฟ์-เยียร์ส-อะโก-ฟอร์-ยูนิเวอร์ซิตี้",
+    "th": "ฉันย้ายมาอยู่กรุงเทพฯ ประมาณ 5 ปีแล้วเพื่อเรียนมหาวิทยาลัย",
     "audio": "audio/conv_4.mp3"
   },
   {
-    "en": "I speak Thai and a little bit of English.",
-    "pron": "ไอ-สปีค-ไทย-แอนด์-อะ-ลิท-เทิล-บิท-ออฟ-อิง-กลิช.",
-    "th": "ฉันพูดภาษาไทยและภาษาอังกฤษได้นิดหน่อย",
+    "en": "Do you miss your family and friends back home?",
+    "pron": "ดู-ยู-มิส-ยัวร์-แฟมิลี่-แอนด์-เฟรนด์ส-แบ็ค-โฮม",
+    "th": "คุณคิดถึงครอบครัวและเพื่อนๆ ที่บ้านเกิดบ้างไหม",
     "audio": "audio/conv_5.mp3"
   },
   {
-    "en": "Have you ever traveled abroad?",
-    "pron": "แฮฟ-ยู-เอฟ-เวอร์-ทรา-เวลด์-อะ-บรอท?",
-    "th": "คุณเคยเดินทางไปต่างประเทศไหม?",
+    "en": "Yes, I do, especially during the holidays.",
+    "pron": "เยส-ไอ-ดู-เอสเปเชียลลี-ดูริง-เดอะ-ฮอลิเดย์ส",
+    "th": "คิดถึงสิ โดยเฉพาะช่วงวันหยุดต่างๆ",
     "audio": "audio/conv_6.mp3"
   },
   {
-    "en": "Yes, I have been to Japan twice.",
-    "pron": "เยส,-ไอ-แฮฟ-บีน-ทู-แจ-แพน-ทไวซ์.",
-    "th": "ใช่ ฉันเคยไปญี่ปุ่นมาสองครั้งแล้ว",
+    "en": "How often do you go back to visit?",
+    "pron": "ฮาว-ออฟเฟ่น-ดู-ยู-โก-แบ็ค-ทู-วิสิท",
+    "th": "คุณกลับไปเยี่ยมบ้านบ่อยแค่ไหน",
     "audio": "audio/conv_7.mp3"
   },
   {
-    "en": "What is the capital of your country?",
-    "pron": "ว็อท-อีส-เดอะ-แคพ-ปิ-ทัล-ออฟ-ยัวร์-คัน-ทรี?",
-    "th": "เมืองหลวงของประเทศคุณคืออะไร?",
+    "en": "I try to go back at least twice a year.",
+    "pron": "ไอ-ทราย-ทู-โก-แบ็ค-แอท-ลีสท์-ทไวซ์-อะ-เยียร์",
+    "th": "ฉันพยายามกลับไปอย่างน้อยปีละสองครั้ง",
     "audio": "audio/conv_8.mp3"
   },
   {
-    "en": "The capital of Thailand is Bangkok.",
-    "pron": "เดอะ-แคพ-ปิ-ทัล-ออฟ-ไทย-แลนด์-อีส-แบง-กอก.",
-    "th": "เมืองหลวงของประเทศไทยคือกรุงเทพมหานคร",
+    "en": "My hometown has changed a lot over the past few years.",
+    "pron": "มาย-โฮมทาวน์-แฮส-チェンジド-อะ-ล็อต-โอเวอร์-เดอะ-พาสท-ฟิว-เยียร์ส",
+    "th": "บ้านเกิดของฉันเปลี่ยนไปเยอะมากในช่วงไม่กี่ปีที่ผ่านมา",
     "audio": "audio/conv_9.mp3"
   }
 ];
@@ -453,10 +453,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: 10. Conditional Sentences (If-clauses) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 11. Relative Clauses (who, which, that, where) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          <b>Conditional Sentences (If-clauses)</b> คือ ประโยคเงื่อนไข ประกอบด้วย 2 ส่วน คือ If-clause (เงื่อนไข) และ Main clause (ผลลัพธ์)<br><br><b>1. Zero Conditional (ความจริงทั่วไป):</b><br><code>If + Present Simple, Present Simple</code><br>ใช้พูดถึงความจริงบนโลก เช่น If you heat ice, it melts.<br><br><b>2. First Conditional (เหตุการณ์ที่เป็นไปได้ในอนาคต):</b><br><code>If + Present Simple, Future Simple (will + V.1)</code><br>ใช้พูดถึงอนาคตที่คาดว่าจะเกิดขึ้น เช่น If it rains, I will stay home.<br><br><b>3. Second Conditional (เรื่องสมมติ ปัจจุบัน/อนาคต):</b><br><code>If + Past Simple, would + V.1</code><br>ใช้สมมติเรื่องที่ไม่จริงในตอนนี้ เช่น If I were you, I would go.<br><br><b>4. Third Conditional (เรื่องสมมติในอดีต ที่ผ่านไปแล้ว):</b><br><code>If + Past Perfect (had + V.3), would have + V.3</code><br>ใช้เสียดายเรื่องในอดีต เช่น If I had studied, I would have passed.
+          <b>สรุป Relative Clauses (who, which, that, where)</b><br><br><b>1. Who</b> ใช้แทนบุคคล (ทำหน้าที่เป็นประธานหรือกรรมของประโยค)<br><code>Example: The man who lives next door is a doctor.</code><br><br><b>2. Which</b> ใช้แทนสิ่งของหรือสัตว์<br><code>Example: The car which I bought yesterday is red.</code><br><br><b>3. That</b> ใช้แทนได้ทั้งคน สิ่งของ และสัตว์ (นิยมใช้ในภาษาพูด และห้ามใช้หลังเครื่องหมายจุลภาค <code>,</code> หรือหลังบุพบท)<br><code>Example: The book that is on the table is mine.</code><br><br><b>4. Where</b> ใช้แทนสถานที่<br><code>Example: This is the restaurant where we had our first date.</code>
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -525,14 +525,14 @@
       const max = vocabData.length + grammarData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 10 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 11 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>ฝึกครบ ${conversationData.length} ประโยค ✅</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
             <b>🎯 ก้าวต่อไป:</b><br>
             ระบบอัตโนมัติจะสร้างบทเรียนวันถัดไปให้พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar 10 ข้อ + Conversation 10 ประโยคพร้อมเสียง Native Speaker ครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 10 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 11 อีกรอบ</button>
         </div>
       `;
     }
