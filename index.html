@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 11</title>
+  <title>English Quest — Day 13</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 11</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (11. Relative Clauses (who, which, that, where)) → ด่าน 3: Conversation (10) → สรุปผล</p>
+      <h1>🎮 English Quest — Day 13</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (12. Gerunds & Infinitives (V-ing vs. to V)) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -90,312 +90,342 @@
 
     const vocabData = [
   {
-    "word": "always",
-    "level": "A1",
+    "word": "queen",
+    "level": "A2",
+    "pos": "n.",
+    "pron": "ควีน",
+    "th": "ราชินี",
     "opts": [
-      "เสมอ",
-      "ไม่เคย",
-      "บางครั้ง",
-      "หายาก"
+      "ราชินี",
+      "กษัตริย์",
+      "เจ้าชาย",
+      "เจ้าหญิง"
     ],
     "ans": 0,
-    "ex": "I always drink coffee in the morning."
+    "ex": "The queen walked into the grand ballroom."
   },
   {
-    "word": "market",
-    "level": "A1",
-    "opts": [
-      "โรงพยาบาล",
-      "ตลาด",
-      "ห้องสมุด",
-      "สถานีตำรวจ"
-    ],
-    "ans": 1,
-    "ex": "She buys fresh fruit at the market."
-  },
-  {
-    "word": "friend",
-    "level": "A1",
-    "opts": [
-      "ศัตรู",
-      "เพื่อน",
-      "ครู",
-      "หมอ"
-    ],
-    "ans": 1,
-    "ex": "He is my best friend from school."
-  },
-  {
-    "word": "travel",
+    "word": "president",
     "level": "A2",
+    "pos": "n.",
+    "pron": "เพรซ-ซิ-เดนต์",
+    "th": "ประธานาธิบดี",
     "opts": [
-      "ทำงาน",
-      "เดินทาง/ท่องเที่ยว",
-      "นอนหลับ",
-      "ทำอาหาร"
+      "นายกรัฐมนตรี",
+      "ประธานาธิบดี",
+      "ผู้ว่าราชการ",
+      "รัฐมนตรี"
     ],
     "ans": 1,
-    "ex": "They love to travel around the world."
+    "ex": "The president gave a speech on television."
   },
   {
-    "word": "weather",
+    "word": "major",
     "level": "A2",
+    "pos": "adj.",
+    "pron": "เม-เจอร์",
+    "th": "สำคัญมาก, ส่วนใหญ่",
     "opts": [
-      "สภาพอากาศ",
-      "นาฬิกา",
-      "รองเท้า",
-      "กระเป๋าเดินทาง"
+      "เล็กน้อย",
+      "รองลงมา",
+      "สำคัญมาก",
+      "ชั่วคราว"
     ],
-    "ans": 0,
-    "ex": "The weather today is very nice."
+    "ans": 2,
+    "ex": "This is a major problem for our company."
   },
   {
-    "word": "important",
+    "word": "tyre",
     "level": "B1",
+    "pos": "n.",
+    "pron": "ไทเออร์",
+    "th": "ยางรถยนต์",
     "opts": [
-      "ยาก",
-      "สำคัญ",
-      "ราคาถูก",
+      "ยางรถยนต์",
+      "ล้อแม็ก",
+      "เครื่องยนต์",
+      "เบรก"
+    ],
+    "ans": 0,
+    "ex": "I need to pump air into my bicycle tyre."
+  },
+  {
+    "word": "relaxing",
+    "level": "B1",
+    "pos": "adj.",
+    "pron": "รี-แลกซ-ซิง",
+    "th": "ที่ผ่อนคลาย",
+    "opts": [
+      "น่าเบื่อ",
+      "ตื่นเต้น",
+      "ที่ผ่อนคลาย",
+      "เหน็ดเหนื่อย"
+    ],
+    "ans": 2,
+    "ex": "Listening to music is very relaxing."
+  },
+  {
+    "word": "involved",
+    "level": "B1",
+    "pos": "adj.",
+    "pron": "อิน-วอลฟ์ด",
+    "th": "ที่เกี่ยวข้อง, พัวพัน",
+    "opts": [
+      "ที่เกี่ยวข้อง",
+      "ที่เป็นอิสระ",
+      "ที่ถูกเพิกเฉย",
+      "ที่ปฏิเสธ"
+    ],
+    "ans": 0,
+    "ex": "Many people were involved in the project."
+  },
+  {
+    "word": "marketing",
+    "level": "B1",
+    "pos": "n.",
+    "pron": "มาร์-เก็ต-ติ้ง",
+    "th": "การตลาด",
+    "opts": [
+      "การบัญชี",
+      "การผลิต",
+      "การตลาด",
+      "การเงิน"
+    ],
+    "ans": 2,
+    "ex": "She works in the marketing department."
+  },
+  {
+    "word": "criterion",
+    "level": "B2",
+    "pos": "n.",
+    "pron": "ไคร-ที-เรีย-อน",
+    "th": "เกณฑ์, มาตรฐานการตัดสิน",
+    "opts": [
+      "ผลลัพธ์",
+      "เกณฑ์",
+      "ปัญหา",
+      "คำแนะนำ"
+    ],
+    "ans": 1,
+    "ex": "Price is the main criterion for our decision."
+  },
+  {
+    "word": "decent",
+    "level": "B2",
+    "pos": "adj.",
+    "pron": "ดี-เซนต์",
+    "th": "เหมาะสม, ดีงาม, สมควร",
+    "opts": [
+      "แย่มาก",
+      "เหมาะสม",
+      "รวดเร็ว",
       "อันตราย"
     ],
     "ans": 1,
-    "ex": "This meeting is very important."
+    "ex": "He is looking for a decent job with a good salary."
   },
   {
-    "word": "ubiquitous",
-    "level": "C1",
+    "word": "engage",
+    "level": "B2",
+    "pos": "v.",
+    "pron": "อิน-เกจ",
+    "th": "มีส่วนร่วม, ดึงดูดความสนใจ",
     "opts": [
-      "มีอยู่ทั่วไปทุกหนทุกแห่ง",
-      "หายากยิ่ง",
-      "เป็นความลับ",
-      "รวดเร็ว"
-    ],
-    "ans": 0,
-    "ex": "Smartphones have become ubiquitous in modern society."
-  },
-  {
-    "word": "ephemeral",
-    "level": "C2",
-    "opts": [
-      "ถาวร",
-      "ชั่วคราว/มีอายุสั้น",
-      "มีพลังมาก",
-      "ซับซ้อน"
+      "ปฏิเสธ",
+      "มีส่วนร่วม",
+      "ทำลาย",
+      "หลบหนี"
     ],
     "ans": 1,
-    "ex": "Fame in the digital age can be quite ephemeral."
-  },
-  {
-    "word": "pusillanimous",
-    "level": "C2",
-    "opts": [
-      "กล้าหาญ",
-      "ขลาดกลัว/ใจเสาะ",
-      "ชาญฉลาด",
-      "ใจกว้าง"
-    ],
-    "ans": 1,
-    "ex": "His pusillanimous response to the crisis disappointed everyone."
-  },
-  {
-    "word": "perspicacious",
-    "level": "C2",
-    "opts": [
-      "มองการณ์ไกล/เฉียบแหลม",
-      "สับสนวุ่นวาย",
-      "ดื้อรั้น",
-      "เกียจคร้าน"
-    ],
-    "ans": 0,
-    "ex": "The perspicacious investor anticipated the market crash."
+    "ex": "It is important to engage students in classroom activities."
   }
 ];
 
     const grammarData = [
   {
-    "q": "The woman ___ lives next door is a teacher.",
+    "q": "She enjoys ___ books in her free time.",
     "opts": [
-      "who",
-      "which",
-      "where"
-    ],
-    "ans": 0,
-    "exp": "ตอบ 'who' เพราะต้องการคำสรรพนามเชื่อมความที่แทนคน (woman) และทำหน้าที่เป็นประธานของกริยา 'lives'",
-    "th": "ผู้หญิงคนที่อาศัยอยู่บ้านถัดไปเป็นครู",
-    "vocab": "woman = ผู้หญิง, next door = บ้านถัดไป, teacher = ครู"
-  },
-  {
-    "q": "This is the car ___ I bought last week.",
-    "opts": [
-      "who",
-      "where",
-      "which"
-    ],
-    "ans": 2,
-    "exp": "ตอบ 'which' เพราะใช้แทนสิ่งของ (car)",
-    "th": "นี่คือรถยนต์ที่ฉันซื้อเมื่อสัปดาห์ที่แล้ว",
-    "vocab": "car = รถยนต์, bought = ซื้อ (ช่อง 2), last week = สัปดาห์ที่แล้ว"
-  },
-  {
-    "q": "Show me the book ___ you are reading.",
-    "opts": [
-      "who",
-      "where",
-      "that"
-    ],
-    "ans": 2,
-    "exp": "ตอบ 'that' เพราะสามารถใช้แทนสิ่งของ (book) ได้ และในกรณีนี้ละไว้ในฐานที่เข้าใจได้หรือใช้ that ได้ถูกต้องตามหลักไวยากรณ์",
-    "th": "เอาหนังสือที่คุณกำลังอ่านให้ฉันดูหน่อย",
-    "vocab": "book = หนังสือ, reading = กำลังอ่าน"
-  },
-  {
-    "q": "I want to visit the city ___ my parents were born.",
-    "opts": [
-      "where",
-      "which",
-      "who"
-    ],
-    "ans": 0,
-    "exp": "ตอบ 'where' เพราะใช้แทนสถานที่ (city) ที่ระบุว่าเกิดเหตุการณ์ขึ้นที่นั่น",
-    "th": "ฉันอยากไปเยี่ยมเมืองที่พ่อแม่ของฉันเกิด",
-    "vocab": "city = เมือง, parents = พ่อแม่, born = เกิด"
-  },
-  {
-    "q": "The boy ___ won the competition is my cousin.",
-    "opts": [
-      "which",
-      "who",
-      "where"
+      "read",
+      "reading",
+      "to read"
     ],
     "ans": 1,
-    "exp": "ตอบ 'who' เพราะ 'boy' เป็นคน และทำหน้าที่เป็นประธานของคำว่า 'won'",
-    "th": "เด็กชายคนที่ชนะการแข่งขันคือลูกพี่ลูกน้องของฉัน",
-    "vocab": "boy = เด็กชาย, won = ชนะ, competition = การแข่งขัน, cousin = ลูกพี่ลูกน้อง"
+    "exp": "หลังคำกริยา enjoy ต้องตามด้วย Gerund (V-ing) เสมอ ดังนั้นจึงเลือก reading ข้อ read ผิดเพราะเป็น V.1 และ to read ผิดโครงสร้างหลัง enjoy",
+    "th": "เธอสนุกกับการอ่านหนังสือในเวลาว่างของเธอ",
+    "vocab": "enjoy = สนุกกับการ, free time = เวลาว่าง"
   },
   {
-    "q": "Is this the restaurant ___ we ate delicious sushi?",
+    "q": "They decided ___ a new car last week.",
     "opts": [
-      "which",
-      "that",
-      "where"
+      "buy",
+      "buying",
+      "to buy"
     ],
     "ans": 2,
-    "exp": "ตอบ 'where' เพราะแทนสถานที่ (restaurant) และเป็นจุดที่พวกเราไปทำกิจกรรมกินซูชิ",
-    "th": "นี่คือร้านอาหารที่เรากินซูชิอร่อยๆ ใช่ไหม",
-    "vocab": "restaurant = ร้านอาหาร, ate = กิน, delicious = อร่อย"
+    "exp": "หลังคำกริยา decide ต้องตามด้วย Infinitive with to (to + V.1) เสมอ จึงเลือก to buy ข้อ buy และ buying จึงผิดหลักไวยากรณ์",
+    "th": "พวกเขาตัดสินใจซื้อรถยนต์คันใหม่เมื่อสัปดาห์ที่แล้ว",
+    "vocab": "decide = ตัดสินใจ, last week = สัปดาห์ที่แล้ว"
   },
   {
-    "q": "The artist, ___ paintings are world-famous, is visiting Bangkok today.",
+    "q": "He is interested in ___ English online.",
     "opts": [
-      "whose",
-      "whom",
-      "who"
-    ],
-    "ans": 0,
-    "exp": "โจทย์หลอกระดับสูง! ข้อนี้แม้ไม่ได้อยู่ในตัวเลือกหลักเบื้องต้น แต่ต้องใช้ 'whose' แสดงความเป็นเจ้าของ (ภาพวาดของศิลปินท่านนั้น) ส่วนตัวเลือกอื่นๆ ผิดหลักไวยากรณ์ในกรณีนี้",
-    "th": "ศิลปินผู้ซึ่งมีผลงานภาพวาดโด่งดังระดับโลก กำลังมาเยือนกรุงเทพฯ วันนี้",
-    "vocab": "artist = ศิลปิน, paintings = ภาพวาด, world-famous = โด่งดังระดับโลก, visiting = เยือน"
-  },
-  {
-    "q": "The umbrella ___ I left on the bus this morning has gone.",
-    "opts": [
-      "where",
-      "who",
-      "that"
-    ],
-    "ans": 2,
-    "exp": "ถึงแม้ 'which' จะใช้ได้ แต่ในตัวเลือกมี 'that' ซึ่งถูกต้องตามหลักไวยากรณ์เช่นกัน (ใช้แทน umbrella) และคำว่า where/who ผิดประเภท",
-    "th": "ร่มคันที่ฉันลืมไว้บนรถเมล์เมื่อเชห้านี้หายไปแล้ว",
-    "vocab": "umbrella = ร่ม, left = ทิ้งไว้/ลืมไว้, bus = รถเมล์, gone = หายไป"
-  },
-  {
-    "q": "Only the students ___ completed the assignment can join the field trip.",
-    "opts": [
-      "who",
-      "whose",
-      "where"
-    ],
-    "ans": 0,
-    "exp": "ตอบ 'who' เนื่องจากขยาย 'students' (บุคคล) และทำหน้าที่เป็นประธานของ 'completed'",
-    "th": "เฉพาะนักเรียนผู้ซึ่งทำรายงานเสร็จแล้วเท่านั้นที่สามารถร่วมทัศนศึกษาได้",
-    "vocab": "students = นักเรียน, completed = ทำเสร็จ, assignment = การบ้าน/งานที่ได้รับมอบหมาย, field trip = ทัศนศึกษา"
-  },
-  {
-    "q": "The laboratory ___ they conduct experiments is strictly confidential.",
-    "opts": [
-      "which",
-      "where",
-      "that"
+      "learn",
+      "learning",
+      "to learn"
     ],
     "ans": 1,
-    "exp": "ตอบ 'where' เพราะเป็นสถานที่ (laboratory) ที่ใช้ทำกิจกรรมการทดลอง (conduct experiments) หากใช้ which ต้องมีคำบุพบทเช่น 'in which' แต่นี่ไม่มี in จึงต้องใช้ where",
-    "th": "ห้องปฏิบัติการที่พวกเขาทำการทดลองนั้นเป็นความลับสุดยอด",
-    "vocab": "laboratory = ห้องปฏิบัติการ, conduct experiments = ทำการทดลอง, strictly confidential = เป็นความลับสุดยอด"
+    "exp": "คำว่า in เป็น Preposition (บุพบท) กริยาที่ตามหลังบุพบทต้องอยู่ในรูป Gerund (V-ing) เสมอ ดังนั้นจึงตอบ learning",
+    "th": "เขามีความสนใจในการเรียนภาษาอังกฤษออนไลน์",
+    "vocab": "interested in = สนใจใน, online = ออนไลน์"
+  },
+  {
+    "q": "I went to the supermarket ___ some milk.",
+    "opts": [
+      "buy",
+      "buying",
+      "to buy"
+    ],
+    "ans": 2,
+    "exp": "ประโยคนี้ต้องการบอก \"จุดประสงค์\" ของการไปซูเปอร์มาร์เก็ต (ไปเพื่อซื้อ...) จึงต้องใช้ to + V.1 (to buy) แสดงความมุ่งหมาย",
+    "th": "ฉันไปซูเปอร์มาร์เก็ตเพื่อซื้อนมบางส่วน",
+    "vocab": "supermarket = ซูเปอร์มาร์เก็ต, milk = นม"
+  },
+  {
+    "q": "Would you mind ___ the window?",
+    "opts": [
+      "close",
+      "closing",
+      "to close"
+    ],
+    "ans": 1,
+    "exp": "สำนวน Would you mind ...? แปลว่า \"รังเกียจไหมที่จะ...\" ตามกฎต้องตามด้วย Gerund (V-ing) เสมอ จึงต้องตอบ closing",
+    "th": "คุณจะรังเกียจไหมที่จะช่วยปิดหน้าต่างหน่อย?",
+    "vocab": "would you mind = คุณจะรังเกียจไหมที่จะ, window = หน้าต่าง"
+  },
+  {
+    "q": "She hopes ___ a new job soon.",
+    "opts": [
+      "get",
+      "getting",
+      "to get"
+    ],
+    "ans": 2,
+    "exp": "หลังคำว่า hope (หวังว่า) ต้องตามด้วย Infinitive with to (to + V.1) เสมอ จึงเลือก to get",
+    "th": "เธอหวังว่าจะได้งานใหม่ในเร็วๆ นี้",
+    "vocab": "hope = หวังว่า, job = งาน, soon = ในเร็วๆ นี้"
+  },
+  {
+    "q": "While driving to work, he stopped ___ a cup of coffee.",
+    "opts": [
+      "buy",
+      "buying",
+      "to buy"
+    ],
+    "ans": 2,
+    "exp": "ระดับ B2 (ความต่างของ Stop): ข้อนี้หมายถึง \"หยุดขับรถชั่วคราว เพื่อไปซื้อกาแฟ\" (หยุดเพื่อทำสิ่งใหม่) จึงต้องใช้ stop + to V (to buy) หากใช้ buying จะแปลว่าเลิกซื้อกาแฟไปเลย ซึ่งผิดบริบท",
+    "th": "ระหว่างขับรถไปทำงาน เขาหยุดเพื่อซื้อกาแฟหนึ่งแก้ว",
+    "vocab": "while = ในขณะที่, driving = การขับรถ, cup of coffee = กาแฟหนึ่งแก้ว"
+  },
+  {
+    "q": "I remember ___ the door before leaving the house, but now it's unlocked!",
+    "opts": [
+      "lock",
+      "locking",
+      "to lock"
+    ],
+    "ans": 1,
+    "exp": "ระดับ B2 (ความต่างของ Remember): remember + V-ing ใช้จำเหตุการณ์ที่ \"ทำไปแล้วในอดีต\" ประโยคนี้บอกว่าจำได้ว่าเคยล็อกประตูไปแล้ว (ก่อนออกจากบ้าน) แต่ตอนนี้กลับปลดล็อกอยู่ จึงต้องใช้ locking ส่วน remember to lock จะหมายถึงจำได้ว่า \"ต้องทำ\" (ยังไม่ได้ทำ)",
+    "th": "ฉันจำได้ว่าล็อกประตูแล้วก่อนออกจากบ้าน แต่ตอนนี้มันกลับไม่ได้ล็อก!",
+    "vocab": "remember = จำได้, before = ก่อนที่จะ, leaving = ออกจาก, unlocked = ไม่ได้ล็อก"
+  },
+  {
+    "q": "My car needs ___, so I will take it to the garage this afternoon.",
+    "opts": [
+      "repair",
+      "repairing",
+      "to repair"
+    ],
+    "ans": 1,
+    "exp": "ระดับ B2 (Need + V-ing): เมื่อกริยา need ใช้กับสิ่งของ (My car) ตามด้วย V-ing จะมีความหมายในเชิง passive (ต้องการถูกซ่อมแซม) ซึ่งมีความหมายเท่ากับ needs to be repaired แต่ในที่นี้ไม่มีตัวเลือกนั้น จึงต้องเลือก repairing",
+    "th": "รถของฉันต้องได้รับการซ่อมแซม ดังนั้นฉันจะเอามันไปที่อู่ซ่อมรถบ่ายนี้",
+    "vocab": "need = ต้องการ, garage = อู่ซ่อมรถ, this afternoon = บ่ายนี้"
+  },
+  {
+    "q": "She tried ___ the heavy box, but it was too difficult for her.",
+    "opts": [
+      "lift",
+      "lifting",
+      "to lift"
+    ],
+    "ans": 2,
+    "exp": "ระดับ B2 (ความต่างของ Try): try + to V หมายถึง \"พยายามอย่างเต็มที่เพื่อทำสิ่งยากให้สำเร็จ\" ตรงกับบริบทว่าพยายามยกกล่องหนักแต่ยากเกินไป ส่วน try + V-ing จะหมายถึงการลองทำดูเป็นวิธีทดลอง",
+    "th": "เธอพยายามยกกล่องที่หนักนั้น แต่ว่ามันยากเกินไปสำหรับเธอ",
+    "vocab": "try = พยายาม, heavy = หนัก, box = กล่อง, difficult = ยาก"
   }
 ];
 
     // ด่าน 3: Conversation (10 ประโยคต่อวัน จากหมวดชีวิตประจำวัน)
-    const conversationCategory = "หมวดที่ 11: Talking about Your Hometown (การพูดคุยเกี่ยวกับบ้านเกิดของตนเอง)";
+    const conversationCategory = "หมวดที่ 13: Telling Time (การบอกเวลา)";
     const conversationData = [
   {
-    "en": "I was born and raised in a small coastal town in the south.",
-    "pron": "ไอ-วอส-บอร์น-แอนด์-เรซิด-อิน-อะ-สมอลล์-โคสทัล-ทาวน์-อิน-เดอะ-เซาท์",
-    "th": "ฉันเกิดและโตที่เมืองชายทะเลเล็กๆ ทางภาคใต้",
-    "audio": "audio/conv_0.mp3?v=day11"
+    "en": "Excuse me, what time is it?",
+    "pron": "อิคส์-คิวสฺ-มี - ว็อท-ทายมฺ-อิซ-อิต",
+    "th": "ขอโทษนะครับ/ค่ะ ตอนนี้กี่โมงแล้วคะ?",
+    "audio": "audio/conv_0.mp3?v=day13"
   },
   {
-    "en": "What is your hometown famous for?",
-    "pron": "ว็อท-อีส-ยัวร์-โฮมทาวน์-เฟมัส-ฟอร์",
-    "th": "บ้านเกิดของคุณมีชื่อเสียงเรื่องอะไร",
-    "audio": "audio/conv_1.mp3?v=day11"
+    "en": "It's a quarter past two.",
+    "pron": "อิทส์-อะ-ควอร์-เทอร์-พาสทฺ-ทู",
+    "th": "ตอนนี้บ่ายสองสิบห้านาทีแล้วครับ",
+    "audio": "audio/conv_1.mp3?v=day13"
   },
   {
-    "en": "It's well known for its beautiful beaches and delicious seafood.",
-    "pron": "อิทส์-เวลล์-โนวน์-ฟอร์-อิทส์-บิวทิฟูล-บีชเชส-แอนด์-ดิลิเชียส-ซีฟู้ด",
-    "th": "เป็นที่รู้จักกันดีในเรื่องชายหาดที่สวยงามและอาหารทะเลที่อร่อย",
-    "audio": "audio/conv_2.mp3?v=day11"
+    "en": "Could you tell me the time, please?",
+    "pron": "คูด-ยู-เทล-มี-ดะ-ทายมฺ - พลีส",
+    "th": "คุณช่วยบอกเวลาฉันหน่อยได้ไหมคะ?",
+    "audio": "audio/conv_2.mp3?v=day13"
   },
   {
-    "en": "How long have you lived away from your hometown?",
-    "pron": "ฮาว-ลอง-แฮฟ-ยู-ลิฟทด์-อะเวย์-ฟอร์ม-ยัวร์-โฮมทาวน์",
-    "th": "คุณย้ายออกจากบ้านเกิดมานานแค่ไหนแล้ว",
-    "audio": "audio/conv_3.mp3?v=day11"
+    "en": "Sure, it's half past ten.",
+    "pron": "ชูรฺ - อิทส์-ฮาล์ฟ-พาสทฺ-เท็น",
+    "th": "ได้เลยครับ ตอนนี้สิบโมงครึ่งแล้ว",
+    "audio": "audio/conv_3.mp3?v=day13"
   },
   {
-    "en": "I moved to Bangkok about five years ago for university.",
-    "pron": "ไอ-มูฟด์-ทู-แบงคอก-อะเบาท์-ไฟฟ์-เยียร์ส-อะโก-ฟอร์-ยูนิเวอร์ซิตี้",
-    "th": "ฉันย้ายมาอยู่กรุงเทพฯ ประมาณ 5 ปีแล้วเพื่อเรียนมหาวิทยาลัย",
-    "audio": "audio/conv_4.mp3?v=day11"
+    "en": "What time does the movie start?",
+    "pron": "ว็อท-ทายมฺ-ดัส-ดะ-มูฟวี-สตาร์ท",
+    "th": "ภาพยนตร์เริ่มฉายกี่โมงหรอครับ?",
+    "audio": "audio/conv_4.mp3?v=day13"
   },
   {
-    "en": "Do you miss your family and friends back home?",
-    "pron": "ดู-ยู-มิส-ยัวร์-แฟมิลี่-แอนด์-เฟรนด์ส-แบ็ค-โฮม",
-    "th": "คุณคิดถึงครอบครัวและเพื่อนๆ ที่บ้านเกิดบ้างไหม",
-    "audio": "audio/conv_5.mp3?v=day11"
+    "en": "It starts at ten to eight.",
+    "pron": "อิท-สตาร์ทสฺ-แอ็ท-เท็น-ทู-เอท",
+    "th": "มันเริ่มตอนแปดโมงขาดสิบนาที (เจ็ดโมงห้าสิบนาที) ครับ",
+    "audio": "audio/conv_5.mp3?v=day13"
   },
   {
-    "en": "Yes, I do, especially during the holidays.",
-    "pron": "เยส-ไอ-ดู-เอสเปเชียลลี-ดูริง-เดอะ-ฮอลิเดย์ส",
-    "th": "คิดถึงสิ โดยเฉพาะช่วงวันหยุดต่างๆ",
-    "audio": "audio/conv_6.mp3?v=day11"
+    "en": "Do you have the exact time?",
+    "pron": "ดู-ยู-แฮฟ-ดะ-อิกแซกทฺ-ทายมฺ",
+    "th": "คุณพอจะมีเวลาที่แน่นอนไหมคะ?",
+    "audio": "audio/conv_6.mp3?v=day13"
   },
   {
-    "en": "How often do you go back to visit?",
-    "pron": "ฮาว-ออฟเฟ่น-ดู-ยู-โก-แบ็ค-ทู-วิสิท",
-    "th": "คุณกลับไปเยี่ยมบ้านบ่อยแค่ไหน",
-    "audio": "audio/conv_7.mp3?v=day11"
+    "en": "My watch says it's three o'clock sharp.",
+    "pron": "มาย-วอทชฺ-เซส-อิทส์-ธรี-อะ-คล็อก-ชาร์ป",
+    "th": "นาฬิกาของฉันบอกว่าตอนนี้สามโมงตรงพอดีค่ะ",
+    "audio": "audio/conv_7.mp3?v=day13"
   },
   {
-    "en": "I try to go back at least twice a year.",
-    "pron": "ไอ-ทราย-ทู-โก-แบ็ค-แอท-ลีสท์-ทไวซ์-อะ-เยียร์",
-    "th": "ฉันพยายามกลับไปอย่างน้อยปีละสองครั้ง",
-    "audio": "audio/conv_8.mp3?v=day11"
+    "en": "We are running out of time.",
+    "pron": "วี-อาร์-รันนิง-เมาทฺ-ออฟ-ทายมฺ",
+    "th": "พวกเราเวลาเหลือน้อยแล้วนะ (เวลาใกล้หมดแล้ว)",
+    "audio": "audio/conv_8.mp3?v=day13"
   },
   {
-    "en": "My hometown has changed a lot over the past few years.",
-    "pron": "มาย-โฮมทาวน์-แฮส-チェンジド-อะ-ล็อต-โอเวอร์-เดอะ-พาสท-ฟิว-เยียร์ส",
-    "th": "บ้านเกิดของฉันเปลี่ยนไปเยอะมากในช่วงไม่กี่ปีที่ผ่านมา",
-    "audio": "audio/conv_9.mp3?v=day11"
+    "en": "Hurry up! The train leaves in five minutes.",
+    "pron": "เฮอร์-รี-อัพ - ดะ-เทรน-ลีฟสฺ-อิน-ไฟฟ์-มิน-อิทสฺ",
+    "th": "รีบหน่อย! รถไฟจะออกในอีกห้านาทีนี้แล้ว",
+    "audio": "audio/conv_9.mp3?v=day13"
   }
 ];
 
@@ -463,10 +493,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: 11. Relative Clauses (who, which, that, where) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 12. Gerunds & Infinitives (V-ing vs. to V) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          <b>สรุป Relative Clauses (who, which, that, where)</b><br><br><b>1. Who</b> ใช้แทนบุคคล (ทำหน้าที่เป็นประธานหรือกรรมของประโยค)<br><code>Example: The man who lives next door is a doctor.</code><br><br><b>2. Which</b> ใช้แทนสิ่งของหรือสัตว์<br><code>Example: The car which I bought yesterday is red.</code><br><br><b>3. That</b> ใช้แทนได้ทั้งคน สิ่งของ และสัตว์ (นิยมใช้ในภาษาพูด และห้ามใช้หลังเครื่องหมายจุลภาค <code>,</code> หรือหลังบุพบท)<br><code>Example: The book that is on the table is mine.</code><br><br><b>4. Where</b> ใช้แทนสถานที่<br><code>Example: This is the restaurant where we had our first date.</code>
+          <b>สรุปหลักไวยากรณ์: Gerunds & Infinitives (V-ing vs. to V)</b><br><br><b>1. Gerund (Verb + ing)</b> ใช้เมื่อคำนั้นทำหน้าที่เป็น "คำนาม" (การ...) มักใช้ในกรณีดังนี้:<br>- ตามหลังคำกริยาบางตัว เช่น <code>enjoy</code>, <code>finish</code>, <code>avoid</code>, <code>mind</code> (เช่น <em>I enjoy reading.</em>)<br>- ตามหลังคำบุพบท (Prepositions) เช่น in, on, about, for (เช่น <em>Thank you for helping me.</em>)<br>- ใช้เป็นประธานของประโยค (เช่น <em>Swimming is good for health.</em>)<br><br><b>2. Infinitive with to (to + Verb ช่อง 1)</b> มักใช้แสดงวัตถุประสงค์หรือตามหลังกริยาบางกลุ่ม:<br>- ตามหลังคำกริยา เช่น <code>want</code>, <code>hope</code>, <code>decide</code>, <code>need</code> (เช่น <em>I want to go home.</em>)<br>- ใช้บอกจุดประสงค์ "เพื่อที่จะ..." (เช่น <em>I study hard to pass the exam.</em>)<br><br><b>3. กริยาที่ใช้ได้ทั้ง 2 แบบ แต่ความหมายเปลี่ยน</b> เช่น <code>stop</code><br>- <code>stop + V-ing</code> = หยุดทำกิจกรรมนั้นโดยถาวร (เช่น <em>Stop smoking.</em>)<br>- <code>stop + to V</code> = หยุดกิจกรรมเดิมชั่วคราว เพื่อหันไปทำอีกอย่างหนึ่ง (เช่น <em>He stopped to smoke.</em>)
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -535,14 +565,14 @@
       const max = vocabData.length + grammarData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 11 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 13 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>ฝึกครบ ${conversationData.length} ประโยค ✅</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
             <b>🎯 ก้าวต่อไป:</b><br>
             ระบบอัตโนมัติจะสร้างบทเรียนวันถัดไปให้พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar 10 ข้อ + Conversation 10 ประโยคพร้อมเสียง Native Speaker ครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 11 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 13 อีกรอบ</button>
         </div>
       `;
     }
