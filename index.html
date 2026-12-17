@@ -46,7 +46,7 @@
   <div class="app">
     <div class="header">
       <h1>🎮 English Quest — Day 18</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (1. Tenses (Present / Past / Future)) → ด่าน 3: Conversation (10) → สรุปผล</p>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (1. Tenses — Continuous & Perfect (Present Continuous / Past Continuous / Present Perfect)) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -243,124 +243,124 @@
 
     const grammarData = [
   {
-    "q": "She ___ to work by bus every morning.",
+    "q": "Please be quiet. The baby ___ right now.",
     "opts": [
-      "go",
-      "goes",
-      "went"
+      "sleeps",
+      "is sleeping",
+      "has slept"
     ],
     "ans": 1,
-    "exp": "ตอบ goes เพราะประธานคือ She (เอกพจน์บุรุษที่ 3) และมีคีย์เวิร์ด 'every morning' บ่งบอกว่าเป็น Present Simple Tense (กิจวัตร) จึงต้องเติม s/es ที่กริยา (go เปลี่ยนเป็น goes) ข้อ go ผิดเพราะประธานเอกพจน์กริยาต้องเติม s ข้อ went ผิดเพราะเป็น Past Tense",
-    "th": "เธอไปทำงานโดยรถประจำทางทุกเช้า",
-    "vocab": "work = ทำงาน, bus = รถประจำทาง, every morning = ทุกเช้า"
+    "exp": "มีคำว่า right now และ Please be quiet บอกเหตุการณ์ที่กำลังเกิดขึ้น ณ ขณะนี้ จึงใช้ Present Continuous (is sleeping)",
+    "th": "กรุณาเงียบๆ หน่อย เด็กทารกกำลังหลับอยู่ในตอนนี้",
+    "vocab": "quiet = เงียบ, right now = ในตอนนี้"
   },
   {
-    "q": "They ___ a new car last week.",
+    "q": "I ___ in Bangkok since 2021.",
     "opts": [
-      "buy",
-      "buying",
-      "bought"
+      "am living",
+      "was living",
+      "have lived"
     ],
     "ans": 2,
-    "exp": "ตอบ bought เพราะมีคีย์เวิร์ด 'last week' (สัปดาห์ที่แล้ว) ซึ่งเป็นอดีต จึงต้องใช้ V.2 คือ bought ข้อ buy เป็น V.1 และ buying ผิดโครงสร้าง",
-    "th": "พวกเขาซื้อรถยนต์คันใหม่เมื่อสัปดาห์ที่แล้ว",
-    "vocab": "new = ใหม่, car = รถยนต์, last week = สัปดาห์ที่แล้ว"
+    "exp": "มีคำว่า since 2021 (ตั้งแต่ปี 2021 จนถึงปัจจุบัน) ต้องใช้ Present Perfect (have + V3) คือ have lived",
+    "th": "ฉันอาศัยอยู่ในกรุงเทพฯ ตั้งแต่ปี 2021",
+    "vocab": "since = ตั้งแต่, live = อาศัยอยู่"
   },
   {
-    "q": "I ___ visit my grandparents tomorrow.",
+    "q": "She ___ dinner when I called her last night.",
     "opts": [
-      "will",
-      "am",
-      "do"
+      "is cooking",
+      "was cooking",
+      "has cooked"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์ที่กำลังทำค้างอยู่ในอดีต (กำลังทำอาหาร) แล้วมีอีกเหตุการณ์แทรกเข้ามา (when I called) ใช้ Past Continuous (was cooking)",
+    "th": "เธอกำลังทำอาหารเย็นอยู่ตอนที่ฉันโทรหาเธอเมื่อคืนนี้",
+    "vocab": "dinner = อาหารเย็น, last night = เมื่อคืนนี้"
+  },
+  {
+    "q": "Have you ___ visited Japan before?",
+    "opts": [
+      "ever",
+      "yet",
+      "since"
     ],
     "ans": 0,
-    "exp": "ตอบ will เพราะมีคีย์เวิร์ด 'tomorrow' (พรุ่งนี้) ซึ่งเป็นอนาคต โครงสร้าง Future Simple คือ Subject + will + V.1 ส่วน am และ do ไม่เข้ากับโครงสร้างประโยคนี้",
-    "th": "ฉันจะไปเยี่ยมปู่ย่า/ตายายของฉันพรุ่งนี้",
-    "vocab": "visit = เยี่ยม, grandparents = ปู่ย่า/ตายาย, tomorrow = พรุ่งนี้"
+    "exp": "ในประโยคคำถาม Present Perfect ที่ถามถึงประสบการณ์ว่า \"เคย...ไหม\" ใช้ ever (Have you ever + V3?)",
+    "th": "คุณเคยไปเที่ยวประเทศญี่ปุ่นมาก่อนไหม",
+    "vocab": "ever = เคย, visit = ไปเยี่ยม/ไปเที่ยว"
   },
   {
-    "q": "He ___ English at the moment.",
+    "q": "We ___ for the bus for over thirty minutes.",
     "opts": [
-      "study",
-      "studies",
-      "is studying"
+      "wait",
+      "were waiting",
+      "have waited"
     ],
     "ans": 2,
-    "exp": "ตอบ is studying เพราะมีคีย์เวิร์ด 'at the moment' (ขณะนี้) แสดงว่ากำลังทำอยู่ ใช้ Present Continuous Tense (Subject + is/am/are + V.ing)",
-    "th": "เขากำลังเรียนภาษาอังกฤษอยู่ในขณะนี้",
-    "vocab": "study = เรียน, English = ภาษาอังกฤษ, at the moment = ขณะนี้"
+    "exp": "มีคำว่า for over thirty minutes บอกระยะเวลาต่อเนื่องจากอดีตจนถึงปัจจุบัน ใช้ Present Perfect (have waited)",
+    "th": "พวกเรารอรถเมล์มานานกว่าสามสิบนาทีแล้ว",
+    "vocab": "over = มากกว่า, thirty minutes = สามสิบนาที"
   },
   {
-    "q": "We ___ dinner when the phone rang.",
+    "q": "At 9 PM yesterday, they ___ a movie together.",
     "opts": [
-      "were having",
-      "had",
-      "have"
+      "are watching",
+      "were watching",
+      "have watched"
+    ],
+    "ans": 1,
+    "exp": "ระบุเวลาที่เจาะจงในอดีต (At 9 PM yesterday) เพื่อบอกว่า ณ เวลานั้นกำลังทำอะไรอยู่ ใช้ Past Continuous (were watching)",
+    "th": "ตอนสามทุ่มเมื่อวานนี้ พวกเขากำลังดูหนังด้วยกันอยู่",
+    "vocab": "together = ด้วยกัน, yesterday = เมื่อวานนี้"
+  },
+  {
+    "q": "He ___ his keys, so he cannot open the door now.",
+    "opts": [
+      "was losing",
+      "has lost",
+      "is losing"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์ที่เกิดในอดีตแต่ส่งผลมาถึงปัจจุบัน (ตอนนี้เปิดประตูไม่ได้) ต้องใช้ Present Perfect (has lost)",
+    "th": "เขาทำกุญแจหาย ดังนั้นตอนนี้เขาจึงเปิดประตูไม่ได้",
+    "vocab": "keys = กุญแจ, lose = ทำหาย"
+  },
+  {
+    "q": "While I ___ to work, it suddenly started to rain.",
+    "opts": [
+      "am driving",
+      "was driving",
+      "have driven"
+    ],
+    "ans": 1,
+    "exp": "หลัง While ในบริบทอดีต (started to rain) ใช้ Past Continuous (was driving) เพื่อบอกการกระทำที่กำลังดำเนินอยู่ตอนฝนตกลงมา",
+    "th": "ขณะที่ฉันกำลังขับรถไปทำงาน ฝนก็ตกลงมาอย่างกะทันหัน",
+    "vocab": "while = ในขณะที่, suddenly = อย่างกะทันหัน"
+  },
+  {
+    "q": "She has not finished her report ___.",
+    "opts": [
+      "already",
+      "yet",
+      "just"
+    ],
+    "ans": 1,
+    "exp": "ในประโยคปฏิเสธของ Present Perfect (has not + V3) ใช้ yet วางท้ายประโยค แปลว่า \"ยัง...ไม่เสร็จ\" (already/just ใช้ในประโยคบอกเล่า)",
+    "th": "เธอยังทำรายงานของเธอไม่เสร็จเลย",
+    "vocab": "finish = ทำเสร็จ, report = รายงาน, yet = ยัง (ใช้กับปฏิเสธ/คำถาม)"
+  },
+  {
+    "q": "I ___ my friend at the coffee shop at 5 PM today. We already confirmed.",
+    "opts": [
+      "am meeting",
+      "have met",
+      "was meeting"
     ],
     "ans": 0,
-    "exp": "ตอบ were having เพราะเป็นการเล่าเหตุการณ์กำลังเกิดขึ้นอยู่ในอดีต (Past Continuous) แล้วมีเหตุการณ์อื่นแทรกเข้ามา (the phone rang - V.2)",
-    "th": "พวกเรากำลังรับประทานอาหารเย็นอยู่ตอนที่โทรศัพท์ดังขึ้น",
-    "vocab": "dinner = อาหารเย็น, phone = โทรศัพท์, rang = ดังขึ้น (V.2 ของ ring)"
-  },
-  {
-    "q": "Water ___ at 100 degrees Celsius.",
-    "opts": [
-      "boil",
-      "boils",
-      "boiled"
-    ],
-    "ans": 1,
-    "exp": "ตอบ boils เพราะเป็นความจริงทางวิทยาศาสตร์ (Scientific Fact) ซึ่งต้องใช้ Present Simple Tense เสมอ ประธาน Water เป็นเอกพจน์นับไม่ได้ จึงใช้ boil เติม s",
-    "th": "น้ำเดือดที่อุณหภูมิ 100 องศาเซลเซียส",
-    "vocab": "water = น้ำ, boil = เดือด, degrees Celsius = องศาเซลเซียส"
-  },
-  {
-    "q": "By this time next year, she ___ her degree.",
-    "opts": [
-      "will finish",
-      "will have finished",
-      "finishes"
-    ],
-    "ans": 1,
-    "exp": "ตอบ will have finished (Future Perfect Tense) เพราะมีคีย์เวิร์ดระบุจุดสิ้นสุดชัดเจนในอนาคต 'By this time next year' (เวลานี้ในปีหน้า) หมายถึงเหตุการณ์จะเสร็จสมบูรณ์ในอนาคต ข้อ will finish เป็น Future Simple (ยังไม่เน้นความเสร็จสิ้นทันที ณ จุดนั้น) ส่วน finishes ผิดเวลา",
-    "th": "ภายในเวลานี้ของปีหน้า เธอจะเรียนจบปริญญาของเธอแล้ว",
-    "vocab": "by this time = ภายในเวลานี้, next year = ปีหน้า, degree = ปริญญา"
-  },
-  {
-    "q": "If I ___ about the traffic, I would have taken another route.",
-    "opts": [
-      "know",
-      "knew",
-      "had known"
-    ],
-    "ans": 2,
-    "exp": "ตอบ had known เป็น Conditional Sentence Type 3 (เหตุการณ์สมมติในอดีต) สังเกตจากประโยคหลักใช้ 'would have taken' ประโยคเงื่อนไขถัดมาจึงต้องใช้ Past Perfect (had + V.3)",
-    "th": "ถ้าฉันรู้เรื่องการจราจรล่วงหน้า ฉันคงจะใช้เส้นทางอื่นไปแล้ว",
-    "vocab": "traffic = การจราจร, take another route = ใช้เส้นทางอื่น"
-  },
-  {
-    "q": "Hardly ___ asleep when the doorbell rang.",
-    "opts": [
-      "had I fallen",
-      "I had fallen",
-      "did I fall"
-    ],
-    "ans": 0,
-    "exp": "Xตอบ had I fallen เพราะขึ้นต้นประโยคด้วยคำบอกปฏิเสธ/ความถี่น้อยมาก (Hardly) ต้องทำการสลับคำกริยาช่วยขึ้นมาหน้าประธาน (Inversion) รูปแบบคือ Hardly + had + S + V.3",
-    "th": "ฉันเพิ่งจะหลับไปได้ไม่นาน กริ่งประตูบ้านก็ดังขึ้น",
-    "vocab": "asleep = หลับ, doorbell = กริ่งประตู, rang = ดังขึ้น"
-  },
-  {
-    "q": "Scarcely ___ the station when the train left.",
-    "opts": [
-      "we reached",
-      "had we reached",
-      "did we reach"
-    ],
-    "ans": 1,
-    "exp": "ตอบ had we reached เพราะใช้โครงสร้าง Inversion เช่นเดียวกับข้อ Hardly เมื่อขึ้นต้นประโยคด้วย Scarcely (แทบจะไม่...) ตามด้วย Past Perfect (had + S + V.3) เพื่อบอกว่าเหตุการณ์หนึ่งเกิดตามหลังอีกเหตุการณ์ทันทีในอดีต",
-    "th": "พวกเราเพิ่งจะถึงสถานีรถไฟได้ไม่ทันไร รถไฟก็ออกตัวไปแล้ว",
-    "vocab": "reach = ไปถึง, station = สถานี, leave = ออกเดินทาง"
+    "exp": "Present Continuous (am meeting) ใช้กับแผนการในอนาคตอันใกล้ที่นัดหมายไว้แน่นอนแล้ว (already confirmed)",
+    "th": "ฉันมีนัดเจอเพื่อนที่ร้านกาแฟตอน 5 โมงเย็นวันนี้ พวกเรายืนยันเวลากันแล้ว",
+    "vocab": "confirm = ยืนยัน, coffee shop = ร้านกาแฟ"
   }
 ];
 
@@ -493,10 +493,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: 1. Tenses (Present / Past / Future) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 1. Tenses — Continuous & Perfect (Present Continuous / Past Continuous / Present Perfect) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          <b>สรุป Tenses พื้นฐาน (Present / Past / Future)</b><br><br><b>1. Present Simple Tense</b> (ใช้กับกิจวัตร ความจริงทั่วไป)<br>• โครงสร้าง: <code>Subject + V.1 (s/es)</code><br>• คีย์เวิร์ด: always, usually, every day<br><br><b>2. Past Simple Tense</b> (ใช้กับเหตุการณ์ในอดีตที่จบลงแล้ว)<br>• โครงสร้าง: <code>Subject + V.2</code><br>• คีย์เวิร์ด: yesterday, last week, ago<br><br><b>3. Future Simple Tense</b> (ใช้กับเหตุการณ์ที่จะเกิดขึ้นในอนาคต)<br>• โครงสร้าง: <code>Subject + will + V.1</code><br>• คีย์เวิร์ด: tomorrow, next year, soon
+          <b>3 Tenses หลักที่ต่อยอดจาก Simple Tense:</b><br>• <b>Present Continuous (is/am/are + V-ing)</b> = กำลังทำอยู่ตอนนี้ หรือแผนที่นัดไว้แน่นอน (<code>right now</code>, <code>at the moment</code>)<br>• <b>Past Continuous (was/were + V-ing)</b> = กำลังทำค้างอยู่ในอดีต มักมีเหตุการณ์สั้น (V2) แทรกเข้ามา (<code>while</code>, <code>at 8 PM yesterday</code>)<br>• <b>Present Perfect (have/has + V3)</b> = ทำตั้งแต่อดีตจนถึงปัจจุบัน หรือเคยทำ/เพิ่งทำเสร็จ (<code>since</code>, <code>for</code>, <code>already</code>, <code>yet</code>, <code>ever</code>)
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
