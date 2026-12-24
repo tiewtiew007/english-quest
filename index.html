@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Quest — Day 24</title>
+  <title>English Quest — Day 25</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -45,8 +45,8 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>🎮 English Quest — Day 24</h1>
-      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (2. Tense - อดีต (Past Simple / Continuous / Perfect / Perfect Continuous)) → ด่าน 3: Conversation (10) → สรุปผล</p>
+      <h1>🎮 English Quest — Day 25</h1>
+      <p>ด่าน 1: คำศัพท์ (10) → ด่าน 2: Grammar (1. Tense - ปัจจุบัน (Present Simple / Continuous / Perfect / Perfect Continuous)) → ด่าน 3: Conversation (10) → สรุปผล</p>
     </div>
 
     <div class="stages">
@@ -90,342 +90,342 @@
 
     const vocabData = [
   {
-    "word": "medical",
+    "word": "van",
     "level": "A2",
+    "pos": "n.",
+    "pron": "แวน",
+    "th": "รถตู้",
+    "opts": [
+      "รถตู้",
+      "รถบัส",
+      "รถไฟ",
+      "จักรยานยนต์"
+    ],
+    "ans": 0,
+    "ex": "We rented a van for our family trip."
+  },
+  {
+    "word": "size",
+    "level": "A2",
+    "pos": "n.",
+    "pron": "ไซส์",
+    "th": "ขนาด",
+    "opts": [
+      "น้ำหนัก",
+      "ขนาด",
+      "ราคา",
+      "ความเร็ว"
+    ],
+    "ans": 1,
+    "ex": "Do you have this shirt in a larger size?"
+  },
+  {
+    "word": "throw",
+    "level": "A2",
+    "pos": "v.",
+    "pron": "โธรว์",
+    "th": "ขว้าง, โยน",
+    "opts": [
+      "ดึง",
+      "ผลัก",
+      "ขว้าง, โยน",
+      "รับ"
+    ],
+    "ans": 2,
+    "ex": "Please throw the ball to me."
+  },
+  {
+    "word": "charge",
+    "level": "B1",
+    "pos": "n., v.",
+    "pron": "ชาร์จ",
+    "th": "ชาร์จแบตเตอรี่, คิดเงิน",
+    "opts": [
+      "ชาร์จแบตเตอรี่, คิดเงิน",
+      "จ่ายเงิน",
+      "ลดราคา",
+      "คืนสินค้า"
+    ],
+    "ans": 0,
+    "ex": "I need to charge my phone."
+  },
+  {
+    "word": "mild",
+    "level": "B1",
     "pos": "adj.",
-    "pron": "เมด-ดิ-คัล",
-    "th": "เกี่ยวกับแพทย์",
+    "pron": "มายด์",
+    "th": "อ่อนๆ, ไม่รุนแรง",
     "opts": [
-      "เกี่ยวกับแพทย์",
-      "เกี่ยวกับกฎหมาย",
-      "เกี่ยวกับการเงิน",
-      "เกี่ยวกับการศึกษา"
-    ],
-    "ans": 0,
-    "ex": "She needs medical attention."
-  },
-  {
-    "word": "athlete",
-    "level": "A2",
-    "pos": "n.",
-    "pron": "แอธ-ลีท",
-    "th": "นักกีฬา",
-    "opts": [
-      "ศิลปิน",
-      "นักกีฬา",
-      "วิศวกร",
-      "นักบิน"
-    ],
-    "ans": 1,
-    "ex": "The athlete won a gold medal."
-  },
-  {
-    "word": "since",
-    "level": "A2",
-    "pos": "prep., conj., adv.",
-    "pron": "ซินส์",
-    "th": "ตั้งแต่",
-    "opts": [
-      "ระหว่าง",
-      "จนกระทั่ง",
-      "ตั้งแต่",
-      "ก่อนที่"
+      "เผ็ด",
+      "เค็ม",
+      "อ่อนๆ, ไม่รุนแรง",
+      "ขม"
     ],
     "ans": 2,
-    "ex": "I have lived here since 2010."
+    "ex": "The weather today is quite mild."
   },
   {
-    "word": "eventually",
-    "level": "B1",
-    "pos": "adv.",
-    "pron": "อี-เวน-ชัว-ลี",
-    "th": "ในที่สุด",
-    "opts": [
-      "ทันที",
-      "บางครั้ง",
-      "ในที่สุด",
-      "อย่างรวดเร็ว"
-    ],
-    "ans": 2,
-    "ex": "Hard work will eventually pay off."
-  },
-  {
-    "word": "confident",
+    "word": "relaxed",
     "level": "B1",
     "pos": "adj.",
-    "pron": "คอน-ฟิ-เดนต์",
-    "th": "มั่นใจ",
+    "pron": "รี-แลกซด์",
+    "th": "ผ่อนคลาย",
     "opts": [
-      "ประหม่า",
-      "มั่นใจ",
-      "เหนื่อยล้า",
-      "สับสน"
+      "เครียด",
+      "ผ่อนคลาย",
+      "เหนื่อย",
+      "ตื่นเต้น"
     ],
     "ans": 1,
-    "ex": "She is confident about the test."
+    "ex": "I feel so relaxed on vacation."
   },
   {
-    "word": "election",
+    "word": "warning",
     "level": "B1",
     "pos": "n.",
-    "pron": "อิ-เล็ค-ชัน",
-    "th": "การเลือกตั้ง",
+    "pron": "วอร์-นิง",
+    "th": "คำเตือน",
     "opts": [
-      "การเลือกตั้ง",
-      "การประชุม",
-      "การประท้วง",
-      "การสัมภาษณ์"
-    ],
-    "ans": 0,
-    "ex": "The election will be held next month."
-  },
-  {
-    "word": "property",
-    "level": "B1",
-    "pos": "n.",
-    "pron": "พรอพ-เพอร์-ที",
-    "th": "ทรัพย์สิน",
-    "opts": [
-      "ความคิด",
-      "ปัญหา",
-      "ทรัพย์สิน",
-      "สัญญา"
+      "คำแนะนำ",
+      "คำชม",
+      "คำเตือน",
+      "คำถาม"
     ],
     "ans": 2,
-    "ex": "This building is private property."
+    "ex": "There was no warning before the storm."
   },
   {
-    "word": "reputation",
+    "word": "decoration",
     "level": "B2",
     "pos": "n.",
-    "pron": "เรพ-ยิว-เท-ชัน",
-    "th": "ชื่อเสียง",
+    "pron": "เดก-คะ-เร-ชัน",
+    "th": "การตกแต่ง, ของประดับ",
     "opts": [
-      "ความลับ",
-      "ชื่อเสียง",
-      "ความรับผิดชอบ",
-      "อันตราย"
+      "การทำความสะอาด",
+      "การตกแต่ง, ของประดับ",
+      "การก่อสร้าง",
+      "การทำลาย"
     ],
     "ans": 1,
-    "ex": "The company has a good reputation."
+    "ex": "The Christmas decoration looks amazing."
   },
   {
-    "word": "committee",
+    "word": "arise",
     "level": "B2",
-    "pos": "n.",
-    "pron": "คอห์ม-มิค-ที",
-    "th": "คณะกรรมการ",
+    "pos": "v.",
+    "pron": "อะ-ไรส์",
+    "th": "เกิดขึ้น, ปรากฏขึ้น",
     "opts": [
-      "คณะกรรมการ",
-      "พนักงาน",
-      "ลูกค้า",
-      "ผู้จัดการ"
+      "สิ้นสุด",
+      "ซ่อน",
+      "เกิดขึ้น, ปรากฏขึ้น",
+      "หลับ"
     ],
-    "ans": 0,
-    "ex": "The committee approved the plan."
+    "ans": 2,
+    "ex": "Let me know if any problems arise."
   },
   {
-    "word": "furthermore",
+    "word": "senior",
     "level": "B2",
-    "pos": "adv.",
-    "pron": "เฟอร์-เธอร์-มอร์",
-    "th": "ยิ่งไปกว่านั้น",
+    "pos": "adj.",
+    "pron": "ซี-เนียรฺ",
+    "th": "อาวุโส, รุ่นพี่",
     "opts": [
-      "อย่างไรก็ตาม",
-      "ยิ่งไปกว่านั้น",
-      "ดังนั้น",
-      "ในทางตรงกันข้าม"
+      "น้องใหม่",
+      "อาวุโส, รุ่นพี่",
+      "เด็ก",
+      "เท่ากัน"
     ],
     "ans": 1,
-    "ex": "The car is expensive; furthermore, it is too big."
+    "ex": "She is a senior manager in our company."
   }
 ];
 
     const grammarData = [
   {
-    "q": "I ___ dinner when the phone rang.",
+    "q": "She usually ___ coffee in the morning, but today she is drinking tea.",
     "opts": [
-      "cooked",
-      "was cooking",
-      "had cooked"
+      "drink",
+      "drinks",
+      "is drinking"
     ],
     "ans": 1,
-    "exp": "เลือก was cooking เพราะเป็นเหตุการณ์ที่กำลังดำเนินอยู่ (Past Continuous) แล้วมีเหตุการณ์โทรศัพท์ดังขึ้นมาแทรก (Past Simple)",
-    "th": "ฉันกำลังทำมื้อเย็นอยู่ตอนที่โทรศัพท์ดังขึ้น",
-    "vocab": "dinner = อาหารเย็น, ring = ดังขึ้น"
+    "exp": "ตอบ drinks เพราะมีคำว่า usually ซึ่งบ่งบอกถึงกิจวัตรประจำวัน ใช้ Present Simple (S + V.1) และประธานคือ She (เอกพจน์) กริยา drink จึงต้องเติม s เป็น drinks ส่วนข้ออื่นผิดเพราะไม่สอดคล้องกับโครงสร้างกิจวัตร",
+    "th": "เธอมักจะดื่มกาแฟในตอนเช้า แต่ว่าวันนี้เธอดื่มชา",
+    "vocab": "usually = มักจะ, morning = ตอนเช้า, drink = ดื่ม"
   },
   {
-    "q": "She walked to the park while the sun ___.",
+    "q": "Be quiet! The baby ___ right now.",
     "opts": [
-      "shone",
-      "was shining",
-      "shines"
+      "sleeps",
+      "is sleeping",
+      "has slept"
     ],
     "ans": 1,
-    "exp": "หลังคำว่า while มักใช้ Past Continuous เพื่อบอกเหตุการณ์ที่กำลังดำเนินต่อเนื่องในอดีต (was shining)",
-    "th": "เธอเดินไปที่สวนสาธารณะในขณะที่ดวงอาทิตย์กำลังส่องแสง",
-    "vocab": "walk = เดิน, sun = ดวงอาทิตย์, shine = ส่องแสง"
+    "exp": "ตอบ is sleeping เพราะมีประโยคคำสั่ง 'Be quiet!' และคีย์เวิร์ด 'right now' แสดงว่าเหตุการณ์กำลังเกิดขึ้นเฉพาะหน้า ใช้ Present Continuous (is/am/are + V.ing)",
+    "th": "เงียบๆ หน่อย! เด็กทารกกำลังนอนหลับอยู่ตอนนี้",
+    "vocab": "be quiet = เงียบๆ, baby = ทารก, right now = ตอนนี้"
   },
   {
-    "q": "They ___ their homework before the teacher arrived.",
+    "q": "I ___ this movie three times already.",
     "opts": [
-      "finish",
-      "finished",
-      "had finished"
+      "see",
+      "saw",
+      "have seen"
     ],
     "ans": 2,
-    "exp": "เป็นเหตุการณ์อดีตซ้อนอดีต การทำการบ้านเสร็จเกิดขึ้นก่อนที่คุณครูจะมาถึง จึงต้องใช้ Past Perfect (had + V.3)",
-    "th": "พวกเขาทำการบ้านเสร็จเรียบร้อยแล้วก่อนที่คุณครูจะมาถึง",
-    "vocab": "homework = การบ้าน, arrive = มาถึง"
+    "exp": "ตอบ have seen เพราะมีคีย์เวิร์ด 'already' และบอกประสบการณ์ที่ทำซ้ำๆ จนถึงปัจจุบัน ใช้ Present Perfect (have/has + V.3)",
+    "th": "ฉันดูภาพยนตร์เรื่องนี้มาสามรอบแล้ว",
+    "vocab": "movie = ภาพยนตร์, three times = สามครั้ง, already = เรียบร้อยแล้ว"
   },
   {
-    "q": "What ___ you doing at 8 PM yesterday?",
+    "q": "Water ___ at 100 degrees Celsius.",
     "opts": [
-      "did",
-      "were",
-      "was"
+      "boil",
+      "boils",
+      "is boiling"
     ],
     "ans": 1,
-    "exp": "ประธานคือ you ต้องใช้ were ร่วมกับ doing เพื่อสร้างประโยคคำถามใน Past Continuous ที่ระบุเวลาเจาะจงในอดีต",
-    "th": "คุณกำลังทำอะไรอยู่ตอน 2 ทุ่มเมื่อวานนี้?",
-    "vocab": "yesterday = เมื่อวานนี้"
+    "exp": "ตอบ boils เพราะเป็นความจริงทางวิทยาศาสตร์ (Scientific fact) ซึ่งต้องใช้ Present Simple Tense เสมอ และ Water นับเป็นนามนับไม่ได้ (เอกพจน์) จึงต้องใช้ boil เติม s",
+    "th": "น้ำเดือดที่อุณหภูมิ 100 องศาเซลเซียส",
+    "vocab": "water = น้ำ, boil = เดือด, degrees Celsius = องศาเซลเซียส"
   },
   {
-    "q": "He didn't ___ the movie because he was tired.",
+    "q": "They ___ for the bus for over an hour.",
     "opts": [
-      "enjoy",
-      "enjoyed",
-      "enjoying"
-    ],
-    "ans": 0,
-    "exp": "ในประโยคปฏิเสธของ Past Simple (didn't) กริยาแท้ต้องกลับมาเป็นรูปช่อง 1 (Infinitive without to) เสมอ",
-    "th": "เขาไม่สนุกกับภาพยนตร์เรื่องนั้นเพราะว่าเขาเหนื่อย",
-    "vocab": "movie = ภาพยนตร์, tired = เหนื่อย"
-  },
-  {
-    "q": "When I arrived at the station, the train ___.",
-    "opts": [
-      "left",
-      "had left",
-      "was leaving"
-    ],
-    "ans": 1,
-    "exp": "รถไฟออกไปก่อนแล้ว (had left) ก่อนที่ฉันจะไปถึงสถานี (arrived - V.2) จึงเป็นโครงสร้างอดีตซ้อนอดีต",
-    "th": "ตอนที่ฉันไปถึงสถานี รถไฟก็ได้ออกไปแล้ว",
-    "vocab": "arrive = ไปถึง, station = สถานี, leave = ออกเดินทาง"
-  },
-  {
-    "q": "Hardly ___ entered the room when the lights went out.",
-    "opts": [
-      "had we",
-      "we had",
-      "did we"
-    ],
-    "ans": 0,
-    "exp": "โจทย์ระดับ B2: สำนวน Hardly + had + subject + V.3 ... when + V.2 ใช้บอกว่าเพิ่งจะทำสิ่งนี้เสร็จทันที ก็มีอีกเหตุการณ์แทรกเข้ามา และต้องสลับประธานกับกริยาช่วย (Inversion)",
-    "th": "พวกเราเพิ่งจะก้าวเข้าห้องได้ไม่นาน ไฟก็ดับลง",
-    "vocab": "enter = เข้าไป, room = ห้อง, lights went out = ไฟดับ"
-  },
-  {
-    "q": "By the time she graduated, she ___ living in London for five years.",
-    "opts": [
-      "lived",
-      "had lived",
-      "had been living"
+      "wait",
+      "are waiting",
+      "have been waiting"
     ],
     "ans": 2,
-    "exp": "โจทย์ระดับ B2: เน้นระยะเวลาที่ต่อเนื่องยาวนานก่อนเหตุการณ์ในอดีต (By the time + V.2) จึงต้องใช้ Past Perfect Continuous (had been + V.ing)",
-    "th": "ตอนที่เธอเรียนจบ เธอก็อาศัยอยู่ในลอนดอนมาเป็นเวลา 5 ปีแล้ว",
-    "vocab": "graduate = เรียนจบ, live = อยู่อาศัย"
+    "exp": "ตอบ have been waiting เพราะมีคำว่า 'for over an hour' บอกระยะเวลาที่ทำต่อเนื่องจากอดีตจนถึงตอนนี้ ใช้ Present Perfect Continuous (have/has been + V.ing)",
+    "th": "พวกเขารอรถประจำทางมานานกว่าหนึ่งชั่วโมงแล้ว",
+    "vocab": "wait = รอ, bus = รถประจำทาง, over an hour = มากกว่าหนึ่งชั่วโมง"
   },
   {
-    "q": "Not only ___ late, but he also forgot his passport.",
+    "q": "Look at those dark clouds! It ___ to rain.",
+    "opts": [
+      "is going",
+      "goes",
+      "has gone"
+    ],
+    "ans": 0,
+    "exp": "ตอบ is going เพราะเป็นการคาดการณ์โดยมีหลักฐานปัจจุบันชัดเจน (เมฆดำครึ้ม) ใช้โครงสร้าง be going to ในบริบทปัจจุบัน",
+    "th": "ดูเมฆมืดพวกนั้นสิ! ฝนกำลังจะตกแล้ว",
+    "vocab": "look at = มองไปที่, dark clouds = เมฆดำ, rain = ฝนตก"
+  },
+  {
+    "q": "Hardly ___ the office when the phone started ringing.",
+    "opts": [
+      "do I enter",
+      "have I entered",
+      "did I enter"
+    ],
+    "ans": 1,
+    "exp": "ระดับ B2: เมื่อขึ้นต้นประโยคด้วยคำปฏิเสธหรือกึ่งปฏิเสธ เช่น Hardly ต้องมีการสลับที่ประธานกับกริยาช่วย (Inversion) และเหตุการณ์เพิ่งเสร็จสิ้นก่อนอีกเหตุการณ์แทรก ใช้ Present Perfect (Have I entered) หรือ Past Perfect",
+    "th": "ฉันเพิ่งจะก้าวเข้าออฟฟิศได้ไม่ทันไร โทรศัพท์ก็ดังขึ้นมา",
+    "vocab": "hardly = แทบจะไม่, enter = เข้ามา, office = สำนักงาน, ring = ดังขึ้น"
+  },
+  {
+    "q": "By the time you finish your report, I ___ my project.",
+    "opts": [
+      "will have finished",
+      "have finished",
+      "finish"
+    ],
+    "ans": 0,
+    "exp": "ระดับ B2: โครงสร้างประโยคบอกเหตุการณ์ที่จะเสร็จสิ้นสมบูรณ์ก่อนเวลาในอนาคต ใช้ Future Perfect (will have + V.3) แม้ประโยคบอกเวลาข้างหน้าจะใช้ Present Simple (finish)",
+    "th": "ก่อนที่คุณจะทำรายงานเสร็จ ฉันคงจะทำโปรเจกต์ของฉันเสร็จเรียบร้อยแล้ว",
+    "vocab": "by the time = ภายในเวลาที่, finish = เสร็จ, report = รายงาน, project = โครงการ"
+  },
+  {
+    "q": "It is high time you ___ what you really want to do with your life.",
+    "opts": [
+      "decide",
+      "decided",
+      "have decided"
+    ],
+    "ans": 1,
+    "exp": "ระดับ B2: สำนวน 'It is high time + ประธาน + V.2' เป็นไวยากรณ์ขั้นสูง แปลว่า 'ถึงเวลาอันสมควรแล้วที่...' แม้จะเป็นเหตุการณ์ที่สื่อถึงปัจจุบันหรืออนาคต แต่ไวยากรณ์บังคับใช้รูปอดีต (Past Simple)",
+    "th": "ถึงเวลาอันสมควรแล้วที่คุณควรตัดสินใจว่าคุณต้องการทำอะไรกับชีวิตจริงๆ",
+    "vocab": "high time = เวลาอันสมควร, decide = ตัดสินใจ, really = จริงๆ"
+  },
+  {
+    "q": "Not only ___ late, but he also forgot all the important documents.",
     "opts": [
       "was he",
       "he was",
-      "did he"
+      "has he been"
     ],
     "ans": 0,
-    "exp": "โจทย์ระดับ B2: เมื่อขึ้นต้นประโยคด้วย Negative/Limiting word เช่น Not only ต้องทำ Inversion (สลับกริยาช่วยหรือ Verb to be ไว้หน้าประธาน)",
-    "th": "เขาไม่เพียงแต่มาสายเท่านั้น แต่เขายังลืมพาสปอร์ตอีกด้วย",
-    "vocab": "late = สาย, forget = ลืม, passport = หนังสือเดินทาง"
-  },
-  {
-    "q": "Had I known about the traffic, I ___ another route.",
-    "opts": [
-      "will take",
-      "would take",
-      "would have taken"
-    ],
-    "ans": 2,
-    "exp": "โจทย์ระดับ B2: เป็น Conditional Sentence แบบที่ 3 (Type 3) ละคำว่า if แล้วใช้ Had ขึ้นต้นประโยค อนุภาคหลักจึงต้องใช้ would have + V.3",
-    "th": "ถ้าฉันรู้เรื่องการจราจรติดขัดตั้งแต่แรก ฉันคงจะเลือกใช้อีกเส้นทางหนึ่งไปแล้ว",
-    "vocab": "traffic = การจราจร, route = เส้นทาง"
+    "exp": "ระดับ B2: การใช้ Inversion (สลับประธานกับกริยา) หลังคำว่า 'Not only' ต้นประโยค และดูจากบริบทเหตุการณ์ในอดีต/ปัจจุบันเชื่อมโยงกัน ในที่นี้ใช้ Verb to be (was he) ตามโครงสร้าง Not only + V. to be + subject",
+    "th": "ไม่เพียงแต่เขามาสายเท่านั้น แต่เขายังลืมเอกสารสำคัญทั้งหมดอีกด้วย",
+    "vocab": "late = สาย, forget = ลืม, important = สำคัญ, documents = เอกสาร"
   }
 ];
 
     // ด่าน 3: Conversation (10 ประโยคต่อวัน จากหมวดชีวิตประจำวัน)
-    const conversationCategory = "หมวดที่ 24: Talking about Skills and Abilities (การพูดคุยเกี่ยวกับทักษะและความสามารถ)";
+    const conversationCategory = "หมวดที่ 25: Talking about Travel (การพูดคุยเกี่ยวกับการท่องเที่ยว)";
     const conversationData = [
   {
-    "en": "Are you good at playing any instruments?",
-    "pron": "อาร์-ยู-กู๊ด-แอด-เพลย์-อิง-เอน-อิน-ซทรู-เม้นทฺ",
-    "th": "คุณเก่งเรื่องการเล่นดนตรีอะไรบ้างไหม?",
-    "audio": "audio/conv_0.mp3?v=day24"
+    "en": "Excuse me, could you tell me where I can buy a ticket for the tour bus?",
+    "pron": "เอ็กซ์-คิวส์-มี, คูด-ยู-เทล-มี-แวร์-ไอ-คาท-บาย-อะ-ทิค-เกท-ฟอร์-ทะ-ทัวร์-บัส",
+    "th": "ขอโทษนะคะ/ครับ ช่วยบอกหน่อยได้ไหมว่าฉันจะซื้อตั๋วรถบัสทัวร์ได้ที่ไหน?",
+    "audio": "audio/conv_0.mp3?v=day25"
   },
   {
-    "en": "Yes, I can play the guitar pretty well.",
-    "pron": "เยส-ไอ-แคน-เพลย์-เดอะ-กี-ตาร์-พริท-ที-เวลล์",
-    "th": "ค่ะ ฉันเล่นกีตาร์ได้ค่อนข้างดีเลย",
-    "audio": "audio/conv_1.mp3?v=day24"
+    "en": "We are planning to rent a van for our road trip this weekend.",
+    "pron": "วี-อาร์-แพลน-นิง-ทู-เร้นท์-อะ-แวน-ฟอร์-อาร์-โรด-ทริป-ดิส-วีค-เอนด์",
+    "th": "พวกเราวางแผนที่จะเช่ารถตู้สำหรับทริปขับรถเที่ยวสุดสัปดาห์นี้",
+    "audio": "audio/conv_1.mp3?v=day25"
   },
   {
-    "en": "I've always wanted to learn how to swim.",
-    "pron": "ไอฟ-ออล-เวส-วอน-ทิด-ทู-เลิร์น-ฮาว-ทู-สวิม",
-    "th": "ฉันอยากเรียนว่ายน้ำมาโดยตลอดเลย",
-    "audio": "audio/conv_2.mp3?v=day24"
+    "en": "What is the baggage size limit for this flight?",
+    "pron": "ว็อท-อิส-ทะ-แบก-เกจ-ไซส์-ลิม-อิท-ฟอร์-ดิส-ไฟลท์",
+    "th": "ขีดจำกัดขนาดกระเป๋าเดินทางสำหรับเที่ยวบินนี้คือเท่าไหร่?",
+    "audio": "audio/conv_2.mp3?v=day25"
   },
   {
-    "en": "It's not that difficult once you get used to it.",
-    "pron": "อิทส-น็อต-แดท-ดิฟ-ฟิ-คัลทฺ-วันส-ยู-เก็ท-ยูส-ทู-อิท",
-    "th": "มันไม่ได้ยากขนาดนั้นหรอกเมื่อคุณเริ่มคุ้นเคยกับมัน",
-    "audio": "audio/conv_3.mp3?v=day24"
+    "en": "Please do not throw any trash out of the car window.",
+    "pron": "พลีส-ดู-น็อต-โธรว์-เอ็น-ีแทรช-เมาท์-ออฟ-ทะ-คาร์-วิน-โดว์",
+    "th": "โปรดอย่าทิ้งขยะใดๆ ออกนอกหน้าต่างรถยนต์",
+    "audio": "audio/conv_3.mp3?v=day25"
   },
   {
-    "en": "She has a natural talent for drawing.",
-    "pron": "ชี-เฮาส์-อะ-แนช-เชอ-รัล-แทล-เลินทฺ-ฟอร์-ดรอ-อิง",
-    "th": "เธอมีพรสวรรค์ตามธรรมชาติในการวาดรูป",
-    "audio": "audio/conv_4.mp3?v=day24"
+    "en": "Is there a place where I can charge my phone?",
+    "pron": "อิส-แธร์-อะ-เพลส-แวร์-ไอ-คาน-ชาร์จ-มาย-โฟน",
+    "th": "มีที่ไหนที่ฉันสามารถชาร์จโทรศัพท์มือถือได้บ้างไหม?",
+    "audio": "audio/conv_4.mp3?v=day25"
   },
   {
-    "en": "Can you speak any other languages?",
-    "pron": "แคน-ยู-สปีค-เอน-อัธ-เธอร์-แลง-กวิด-เจส",
-    "th": "คุณพูดภาษาอื่นได้อีกไหม?",
-    "audio": "audio/conv_5.mp3?v=day24"
+    "en": "The weather in Chiang Mai is quite mild during the winter months.",
+    "pron": "ทะ-เวท-เธอร์-อิน-เชียง-ใหม่-อิส-ไควท์-มายด์-ดู-ริง-ทะ-วิน-เทอร์-มันท์ส",
+    "th": "สภาพอากาศที่เชียงใหม่ค่อนข้างอ่อนโยน (ไม่หนาวจัด) ในช่วงเดือนฤดูหนาว",
+    "audio": "audio/conv_5.mp3?v=day25"
   },
   {
-    "en": "I can manage a basic conversation in Japanese.",
-    "pron": "ไอ-แคน-แมน-อิจ-อะ-เบส-ซิก-คอน-เวอร์-เซ-ชัน-อิน-แจพ-พา-นีส",
-    "th": "ฉันพอจะสื่อสารบทสนทนาง่ายๆ เป็นภาษาญี่ปุ่นได้บ้าง",
-    "audio": "audio/conv_6.mp3?v=day24"
+    "en": "I just want to sit back, relax, and enjoy the beautiful beach view.",
+    "pron": "ไอ-จัสท์-วอนท์-ทู-สิท-แบ็ค, รี-แลกซด์, แอนด์-เอน-จอย-ทะ-บิว-ทิ-ฟูล-บีท-วิว",
+    "th": "ฉันแค่อยากจะนั่งเอนหลัง ผ่อนคลาย และเพลิดเพลินกับวิวชายหาดที่สวยงาม",
+    "audio": "audio/conv_6.mp3?v=day25"
   },
   {
-    "en": "Practice makes perfect when learning a new skill.",
-    "pron": "แพรก-ทิส-เมคส-เพอร์-เฟ็คทฺ-เวน-เลิร์น-อิง-อะ-นิว-สกิลล์",
-    "th": "การฝึกฝนทำให้สมบูรณ์แบบเวลาเรียนรู้ทักษะใหม่ๆ",
-    "audio": "audio/conv_7.mp3?v=day24"
+    "en": "We received a weather warning about heavy rain this afternoon.",
+    "pron": "วี-รี-ซีฟด์-อะ-เวท-เธอร์-วอร์-นิง-อะ-เบาท์-เฮฟ-วี-เรน-ดิส-อาฟ-เตอร์-นูน",
+    "th": "พวกเราได้รับคำเตือนเรื่องสภาพอากาศเกี่ยวกับฝนตกหนักในช่วงบ่ายนี้",
+    "audio": "audio/conv_7.mp3?v=day25"
   },
   {
-    "en": "He lacks the experience needed for this job.",
-    "pron": "ฮี-แลคส-ดิ-เอกส-เปีย-เรียนส-นี-ดิด-ฟอร์-ดิส-จ็อบ",
-    "th": "เขาขาดประสบการณ์ที่จำเป็นสำหรับงานนี้",
-    "audio": "audio/conv_8.mp3?v=day24"
+    "en": "The hotel lobby has a wonderful traditional decoration for the festival.",
+    "pron": "ทะ-โฮ-เทล-ล็อบ-บี้-แฮส-อะ-วัน-เดอร์-ฟูล-ทรา-ดิ-ชัน-นอล-เดก-คะ-เร-ชัน-ฟอร์-ทะ-เฟส-ทิ-วัล",
+    "th": "ล็อบบี้ของโรงแรมมีการตกแต่งแบบดั้งเดิมที่ยอดเยี่ยมสำหรับเทศกาลนี้",
+    "audio": "audio/conv_8.mp3?v=day25"
   },
   {
-    "en": "I'm confident that you can do it.",
-    "pron": "ไอเอ็ม-คอน-ฟิ-เดนต์-แดท-ยู-แคน-ดู-อิท",
-    "th": "ฉันมั่นใจว่าคุณทำได้แน่นอน",
-    "audio": "audio/conv_9.mp3?v=day24"
+    "en": "If any unexpected issues arise during the trip, please call our guide.",
+    "pron": "อิฟ-เอ็น-ีอัน-เอ็กซ์-เปก-เทด-อิส-ชูส์-อะ-ไรส์-ดู-ริง-ทะ-ทริป, พลีส-คอล-อาร์-ไกด์",
+    "th": "หากมีปัญหาที่ไม่คาดคิดเกิดขึ้นระหว่างการเดินทาง โปรดโทรหาไกด์ของเรา",
+    "audio": "audio/conv_9.mp3?v=day25"
   }
 ];
 
@@ -493,10 +493,10 @@
       const pct = Math.round((qIdx / grammarData.length) * 100);
       document.getElementById("screen").innerHTML = `
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <span class="badge">ด่าน 2 • Grammar: 2. Tense - อดีต (Past Simple / Continuous / Perfect / Perfect Continuous) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
+        <span class="badge">ด่าน 2 • Grammar: 1. Tense - ปัจจุบัน (Present Simple / Continuous / Perfect / Perfect Continuous) • ข้อ ${qIdx + 1}/${grammarData.length}</span>
         <div class="lesson-box">
           <b>สรุปสั้นๆ:</b><br>
-          <b>สรุปสูตรโครงสร้าง Past Tenses (แบบเน้นสอบผ่านชัวร์)</b><br><br>1. <b>Past Simple (เหตุการณ์หลักสั้นๆ / เกิดแล้วจบไป)</b><br><code>Subject + V.2 (ed)</code><br>• เทคนิค: ใช้กับเหตุการณ์ที่เกิดขึ้นและจบลงในอดีต (มักมีคำบอกเวลา เช่น yesterday, last year)<br><br>2. <b>Past Continuous (เหตุการณ์กำลังดำเนินอยู่ตอนอดีต)</b><br><code>Subject + was/were + V.ing</code><br>• เทคนิค: มักใช้คู่กับ <code>While</code> (แปลว่า ในขณะที่... มักตามด้วย Past Continuous)<br><br>3. <b>Past Simple + Past Continuous (เหตุการณ์แทรก)</b><br>• สูตรฮิตออกสอบ: <code>While + Past Cont. , Past Simple</code> หรือ <code>Past Simple + when + Past Cont.</code><br>• เทคนิคจำ: <b>กำลังทำอยู่ (Past Cont.)</b> แล้วมีเหตุการณ์อื่น <b>เข้ามาแทรก (Past Simple)</b><br><br>4. <b>Past Perfect (อดีตซ้อนอดีต)</b><br><code>Subject + had + V.3</code><br>• จุดที่คนไทยชอบผิด: ใช้ Past Simple สองอันติดกัน แทนที่จะใช้ Past Perfect กับเหตุการณ์ที่เกิดก่อน<br>• เทคนิคสอบ: เหตุการณ์เกิดก่อนใช้ <code>had + V.3</code>, เกิดทีหลังใช้ <code>V.2</code> (มักใช้คู่กับ Before / After)
+          <b>สรุปไวยากรณ์: Tense ปัจจุบัน (Present Tenses) สไตล์ครูหวาน</b><br><br><b>1. Present Simple (S + V.1)</b><br>• ใช้กับ: ความจริงทั่วไป, กิจวัตร, ตารางเวลา<br>• คีย์เวิร์ด: always, usually, every day<br>• <i>จุดผิดบ่อย:</i> ประธานเอกพจน์ (He/She/It) กริยาต้องเติม s/es<br><br><b>2. Present Continuous (S + is/am/are + V.ing)</b><br>• ใช้กับ: กำลังทำอยู่ตอนนึงตอนใด, เหตุการณ์ชั่วคราว<br>• คีย์เวิร์ด: now, at the moment, right now<br><br><b>3. Present Perfect (S + have/has + V.3)</b><br>• ใช้กับ: เพิ่งจบ, ทำมาตั้งแต่อดีตถึงปัจจุบัน (since/for), ประสบการณ์<br>• คีย์เวิร์ด: already, yet, just, ever, never<br><br><b>4. Present Perfect Continuous (S + have/has + been + V.ing)</b><br>• ใช้กับ: เน้นความต่อเนื่องของเหตุการณ์ที่เริ่มจากอดีตและยังทำอยู่<br>• คีย์เวิร์ด: all day, for 3 hours (เน้นย้ำความต่อเนื่อง)
         </div>
         <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${item.q}</div>
         <div class="options">
@@ -565,14 +565,14 @@
       const max = vocabData.length + grammarData.length;
       document.getElementById("screen").innerHTML = `
         <div class="center">
-          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 24 แล้ว!</span>
+          <span class="badge">🎉 เคลียร์ครบทั้ง 3 ด่านของ Day 25 แล้ว!</span>
           <div class="score-big">${total} / ${max}</div>
           <p style="color:var(--muted)">คำศัพท์: <b>${vocabScore}/${vocabData.length}</b> • Grammar: <b>${grammarScore}/${grammarData.length}</b> • Conversation: <b>ฝึกครบ ${conversationData.length} ประโยค ✅</b></p>
           <div class="lesson-box" style="text-align:left; margin-top:18px;">
             <b>🎯 ก้าวต่อไป:</b><br>
             ระบบอัตโนมัติจะสร้างบทเรียนวันถัดไปให้พร้อมคำศัพท์ Oxford ใหม่ 10 คำ + Grammar 10 ข้อ + Conversation 10 ประโยคพร้อมเสียง Native Speaker ครับ!
           </div>
-          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 24 อีกรอบ</button>
+          <button class="btn" onclick="stage=1;qIdx=0;vocabScore=0;grammarScore=0;renderVocab()">🔄 เล่น Day 25 อีกรอบ</button>
         </div>
       `;
     }
